@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import EditableMediaSlot from '@/components/EditableMediaSlot.astro';
 import { getLocalizedArticles, getLocalizedRoadmap68 } from '@/lib/localized-data';
 import { SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
 import { UI_LABELS } from '@/data/ui-labels';
@@ -16,6 +17,10 @@ const ui = UI_LABELS[locale];
 const localizedArticles = getLocalizedArticles(locale);
 const localizedRoadmap = getLocalizedRoadmap68(locale);
 
+const leadStory = localizedArticles[0];
+const topBriefs = localizedArticles.slice(1, 5);
+const feedArticles = localizedArticles.slice(5);
+
 const l1Roadmap = localizedRoadmap.filter((a) => a.layer === 1);
 const l2Roadmap = localizedRoadmap.filter((a) => a.layer === 2);
 const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
@@ -24,25 +29,101 @@ const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
 <BaseLayout locale={locale} title={ui.analisisHub.metaTitle} description={ui.analisisHub.metaDesc}>
   <section class="analisis-hub">
     <div class="container">
-      <div class="analisis-head">
-        <span class="pill-badge">
-          <span class="amber-dot" aria-hidden="true"></span>
-          <span>{ui.analisisHub.badge}</span>
-        </span>
+      <!-- Newsroom Masthead -->
+      <header class="newsroom-masthead">
+        <div class="newsroom-masthead__top">
+          <span class="pill-badge">
+            <span class="amber-dot" aria-hidden="true"></span>
+            <span>{ui.analisisHub.badge}</span>
+          </span>
+          <span class="newsroom-count num-tabular">{localizedArticles.length} / 68 {ui.analisisHub.liveBadge}</span>
+        </div>
         <h1 class="analisis-title display-text">{ui.analisisHub.title}</h1>
         <p class="analisis-sub">{ui.analisisHub.subtitle}</p>
-      </div>
 
-      <!-- 3 Published Flagship Articles -->
-      <section class="flagship-articles">
-        <h2 class="group-heading">{ui.analisisHub.flagshipHeading}</h2>
-        <div class="flagship-grid">
-          {localizedArticles.slice(0, 3).map((art) => (
-            <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="bento-card bento-card--interactive art-card">
+        <!-- Newsroom Category Filter Bar -->
+        <div class="newsroom-filters" role="tablist" aria-label="Filter Layer">
+          <button type="button" class="filter-tab is-active" data-layer-filter="all">{ui.newsroom.allFilter}</button>
+          <button type="button" class="filter-tab" data-layer-filter="1">{ui.newsroom.l1Filter}</button>
+          <button type="button" class="filter-tab" data-layer-filter="2">{ui.newsroom.l2Filter}</button>
+          <button type="button" class="filter-tab" data-layer-filter="3">{ui.newsroom.l3Filter}</button>
+        </div>
+      </header>
+
+      <!-- Above-the-Fold Newsroom Lead + Top Briefs Wire -->
+      <section class="newsroom-hero-grid" aria-label={ui.newsroom.leadBadge}>
+        {leadStory && (
+          <a
+            href={localizedPath(locale, `/analisis/${leadStory.slug}/`)}
+            class="bento-card bento-card--interactive lead-story-card"
+          >
+            <div class="lead-story-card__media">
+              <EditableMediaSlot
+                slotId="newsroom-lead-visual"
+                alt={leadStory.title}
+                aspectRatio="16 / 9"
+                loading="eager"
+              />
+            </div>
+            <div class="lead-story-card__body">
               <div class="art-card__top">
                 <span class="pill-badge">
                   <span class="amber-dot" aria-hidden="true"></span>
-                  <span>{art.layerLabel}</span>
+                  <span>{ui.newsroom.leadBadge} • {leadStory.layerLabel}</span>
+                </span>
+                <span class="num-tabular art-card__time">{leadStory.readTime}</span>
+              </div>
+              <h2 class="lead-story-card__title display-text">{leadStory.title}</h2>
+              <p class="lead-story-card__deck">{leadStory.standfirst}</p>
+              <div class="lead-story-card__regs">
+                {leadStory.regulationBasis.slice(0, 3).map((reg) => (
+                  <span class="portal-tag">{reg}</span>
+                ))}
+              </div>
+              <div class="art-card__foot">
+                <span>{ui.analisisHub.readMore}</span>
+                <span class="dir-flip" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        )}
+
+        <aside class="bento-card bento-card--subtle top-briefs-rail">
+          <div class="top-briefs-rail__head">
+            <h2 class="top-briefs-rail__title">{ui.newsroom.topBriefs}</h2>
+            <span class="amber-dot" aria-hidden="true"></span>
+          </div>
+          <div class="top-briefs-list">
+            {topBriefs.map((art) => (
+              <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="brief-wire-item">
+                <div class="brief-wire-item__meta">
+                  <span class="brief-wire-item__cluster num-tabular">{ui.servicesHub.clusterPrefix} {art.clusterCode}</span>
+                  <span class="brief-wire-item__time num-tabular">{art.readTime}</span>
+                </div>
+                <h3 class="brief-wire-item__title">{art.title}</h3>
+                <p class="brief-wire-item__deck">{art.standfirst}</p>
+              </a>
+            ))}
+          </div>
+        </aside>
+      </section>
+
+      <!-- Categorized News Feed Grid -->
+      <section class="newsroom-feed-section">
+        <div class="newsroom-feed-head">
+          <h2 class="group-heading">{ui.newsroom.moreBriefs}</h2>
+        </div>
+        <div class="newsroom-feed-grid" id="newsroom-feed-grid">
+          {feedArticles.map((art, idx) => (
+            <a
+              href={localizedPath(locale, `/analisis/${art.slug}/`)}
+              class:list={['bento-card bento-card--interactive art-card feed-item', { 'is-collapsed': idx >= 12 }]}
+              data-layer={String(art.layer)}
+            >
+              <div class="art-card__top">
+                <span class="pill-badge">
+                  <span class="amber-dot" aria-hidden="true"></span>
+                  <span class="num-tabular">{ui.servicesHub.clusterPrefix} {art.clusterCode}</span>
                 </span>
                 <span class="num-tabular art-card__time">{art.readTime}</span>
               </div>
@@ -55,6 +136,14 @@ const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
             </a>
           ))}
         </div>
+
+        {feedArticles.length > 12 && (
+          <div class="newsroom-show-more">
+            <button type="button" class="btn btn--outline" id="show-all-articles-btn">
+              <span>{ui.newsroom.showAllBtn} ({localizedArticles.length})</span>
+            </button>
+          </div>
+        )}
       </section>
 
       <!-- 68-Article Complete A-to-Z Roadmap -->
@@ -124,29 +213,244 @@ const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
   </section>
 </BaseLayout>
 
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-layer-filter]');
+  const feedItems = document.querySelectorAll<HTMLElement>('#newsroom-feed-grid .feed-item');
+  const showAllBtn = document.getElementById('show-all-articles-btn');
+
+  let expanded = false;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      const layer = tab.dataset.layerFilter || 'all';
+      feedItems.forEach((item, idx) => {
+        const match = layer === 'all' || item.dataset.layer === layer;
+        if (!match) {
+          item.style.display = 'none';
+        } else {
+          item.style.display = '';
+          if (layer !== 'all' || expanded || idx < 12) {
+            item.classList.remove('is-collapsed');
+          } else {
+            item.classList.add('is-collapsed');
+          }
+        }
+      });
+      if (showAllBtn) {
+        showAllBtn.style.display = layer === 'all' && !expanded ? '' : 'none';
+      }
+    });
+  });
+
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', () => {
+      expanded = true;
+      feedItems.forEach((item) => item.classList.remove('is-collapsed'));
+      showAllBtn.style.display = 'none';
+    });
+  }
+</script>
+
 <style>
   .analisis-hub {
     padding-block: var(--section-gap-tight);
   }
 
-  .analisis-head {
+  .newsroom-masthead {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
-    max-width: 800px;
-    margin-bottom: 2.5rem;
+    gap: 0.9rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--color-ink-primary);
+  }
+
+  .newsroom-masthead__top {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .newsroom-count {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
   }
 
   .analisis-title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.12;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    line-height: 1.1;
   }
 
   .analisis-sub {
     font-size: 1.02rem;
     color: var(--color-ink-body);
-    max-width: 70ch;
+    max-width: 72ch;
+  }
+
+  .newsroom-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+  }
+
+  .filter-tab {
+    padding: 0.45rem 0.95rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-ink-body);
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-hairline);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .filter-tab:hover {
+    border-color: var(--color-ink-primary);
+    color: var(--color-ink-primary);
+  }
+
+  .filter-tab.is-active {
+    background-color: var(--color-ink-primary);
+    border-color: var(--color-ink-primary);
+    color: var(--color-ink-inverse);
+  }
+
+  .newsroom-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--bento-gap-lg);
+    align-items: stretch;
+    margin-bottom: 3rem;
+  }
+
+  .lead-story-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .lead-story-card__media {
+    width: 100%;
+    border-radius: var(--radius-bento-sm);
+    overflow: hidden;
+  }
+
+  .lead-story-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex-grow: 1;
+  }
+
+  .lead-story-card__title {
+    font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+    line-height: 1.2;
+  }
+
+  .lead-story-card__deck {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-ink-body);
+  }
+
+  .lead-story-card__regs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+  }
+
+  .top-briefs-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .top-briefs-rail__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border-hairline);
+  }
+
+  .top-briefs-rail__title {
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .top-briefs-list {
+    display: flex;
+    flex-direction: column;
+    divide-y: 1px;
+  }
+
+  .brief-wire-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--color-border-hairline);
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.15s ease;
+  }
+
+  .brief-wire-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .brief-wire-item:hover .brief-wire-item__title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .brief-wire-item__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+  }
+
+  .brief-wire-item__cluster {
+    font-weight: 800;
+    color: var(--color-amber-text);
+  }
+
+  .brief-wire-item__time {
+    color: var(--color-ink-muted);
+  }
+
+  .brief-wire-item__title {
+    font-size: 0.96rem;
+    line-height: 1.35;
+    color: var(--color-ink-primary);
+  }
+
+  .brief-wire-item__deck {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--color-ink-body);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .newsroom-feed-section {
+    margin-bottom: 3.5rem;
   }
 
   .group-heading {
@@ -154,11 +458,7 @@ const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
     margin-bottom: 1.1rem;
   }
 
-  .flagship-articles {
-    margin-bottom: 3rem;
-  }
-
-  .flagship-grid {
+  .newsroom-feed-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-rows: 1fr;
@@ -169,6 +469,10 @@ const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
+  }
+
+  .art-card.is-collapsed {
+    display: none;
   }
 
   .art-card__top {
@@ -186,13 +490,17 @@ const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
   }
 
   .art-card__title {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     line-height: 1.35;
   }
 
   .art-card__deck {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     color: var(--color-ink-body);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
     flex-grow: 1;
   }
 
@@ -205,6 +513,12 @@ const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--color-ink-primary);
+  }
+
+  .newsroom-show-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.75rem;
   }
 
   .roadmap-section {
@@ -287,8 +601,18 @@ const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
     text-decoration: none;
   }
 
-  @media (max-width: 960px) {
-    .flagship-grid,
+  @media (max-width: 1024px) {
+    .newsroom-hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .newsroom-feed-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .newsroom-feed-grid,
     .roadmap-layers,
     .roadmap-list--two-col {
       grid-template-columns: 1fr;

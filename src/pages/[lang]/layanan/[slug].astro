@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EditableMediaSlot from '@/components/EditableMediaSlot.astro';
 import { CLUSTERS } from '@/data/clusters';
-import { getLocalizedClusters, getLocalizedClusterBySlug } from '@/lib/localized-data';
+import { getLocalizedClusters, getLocalizedClusterBySlug, getLocalizedArticles } from '@/lib/localized-data';
 import { LOCALE_META, SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
 import { TRANSLATIONS } from '@/data/translations';
 import { UI_LABELS } from '@/data/ui-labels';
@@ -26,6 +26,9 @@ const ui = UI_LABELS[locale];
 const meta = LOCALE_META[locale];
 
 const relatedClusters = allClusters.filter((c) => cluster.relatedSlugs.includes(c.slug));
+const relatedArticles = getLocalizedArticles(locale)
+  .filter((a) => a.clusterCode === cluster.code)
+  .slice(0, 6);
 
 const serviceSchema = {
   '@context': 'https://schema.org',
@@ -95,14 +98,18 @@ const faqSchema = {
           </div>
 
           <div class="cluster-hero__actions">
+            <a href={localizedPath(locale, `/konsultasi/?cluster=${cluster.slug}`)} class="btn btn--primary">
+              <span>{ui.clusterProcess.consultBtn}</span>
+              <span class="dir-flip" aria-hidden="true">↗</span>
+            </a>
             <a
               href="https://wa.me/6285104330000"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn--primary"
+              class="btn btn--outline"
             >
+              <span class="amber-dot" aria-hidden="true"></span>
               <span>{t.hero.ctaSecondary}</span>
-              <span class="dir-flip" aria-hidden="true">↗</span>
             </a>
             <a href={localizedPath(locale, `/simulasi/${cluster.simulationSlug}/`)} class="btn btn--outline">
               <span>{cluster.simulationLabel}</span>
@@ -119,6 +126,57 @@ const faqSchema = {
           />
         </div>
       </div>
+
+      <!-- Dedicated Regulations & 4-Stage Execution Process -->
+      <section class="cluster-section">
+        <div class="section-head-compact">
+          <span class="pill-badge">
+            <span class="amber-dot" aria-hidden="true"></span>
+            <span>{ui.clusterProcess.sectionBadge}</span>
+          </span>
+          <h2 class="block-heading-lg display-text">{ui.clusterProcess.sectionTitle}</h2>
+        </div>
+
+        <div class="process-bento-grid">
+          <div class="bento-card bento-card--subtle process-docs-card">
+            <h3 class="block-heading">{ui.clusterProcess.docsHeading}</h3>
+            <div class="process-sub-block">
+              <span class="process-sub-label">{ui.clusterProcess.regsHeading}</span>
+              <ul class="process-reg-list">
+                {cluster.regulations.map((reg) => (
+                  <li>
+                    <span class="amber-dot" aria-hidden="true"></span>
+                    <span>{reg}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="process-sub-block">
+              <span class="process-sub-label">{ui.clusterProcess.portalsLabel}</span>
+              <div class="cluster-hero__portals">
+                {cluster.portals.map((p) => (
+                  <span class="portal-chip">{p}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card process-steps-card">
+            <h3 class="block-heading">{ui.clusterProcess.processHeading}</h3>
+            <div class="process-steps-list">
+              {ui.clusterProcess.steps.map((step) => (
+                <div class="process-step-row">
+                  <span class="process-step-num num-tabular">{step.num}</span>
+                  <div>
+                    <h4 class="process-step-title">{step.title}</h4>
+                    <p class="process-step-desc">{step.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- Technical Points & Regulations Grid -->
       <div class="cluster-details-grid">
@@ -220,6 +278,35 @@ const faqSchema = {
           </div>
         </div>
       </section>
+      <!-- Related Analysis Articles for This Cluster -->
+      {relatedArticles.length > 0 && (
+        <section class="cluster-section">
+          <div class="section-head-compact">
+            <span class="pill-badge">
+              <span class="amber-dot" aria-hidden="true"></span>
+              <span>{ui.homeEditorial.badge}</span>
+            </span>
+            <h2 class="block-heading-lg display-text">{ui.clusterProcess.articlesHeading}</h2>
+          </div>
+
+          <div class="cluster-articles-grid">
+            {relatedArticles.map((art) => (
+              <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="bento-card bento-card--interactive cluster-art-card">
+                <div class="cluster-art-card__meta">
+                  <span class="num-tabular">{art.layerLabel}</span>
+                  <span class="num-tabular">{art.readTime}</span>
+                </div>
+                <h3 class="cluster-art-card__title">{art.title}</h3>
+                <p class="cluster-art-card__deck">{art.standfirst}</p>
+                <span class="cluster-art-card__link">
+                  <span>{ui.homeEditorial.readArticle}</span>
+                  <span class="dir-flip" aria-hidden="true">→</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   </article>
 </BaseLayout>
@@ -445,11 +532,146 @@ const faqSchema = {
     flex-shrink: 0;
   }
 
+  .process-bento-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--bento-gap-lg);
+    align-items: stretch;
+  }
+
+  .process-docs-card,
+  .process-steps-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .process-sub-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .process-sub-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+  }
+
+  .process-reg-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink-primary);
+  }
+
+  .process-reg-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .process-steps-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .process-step-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.85rem;
+    border-radius: var(--radius-bento-sm);
+    border: 1px solid var(--color-border-hairline);
+    background-color: var(--color-bg-subtle);
+  }
+
+  .process-step-num {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-amber-text);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .process-step-title {
+    font-size: 0.92rem;
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+    color: var(--color-ink-primary);
+  }
+
+  .process-step-desc {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--color-ink-body);
+  }
+
+  .cluster-articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--bento-gap);
+  }
+
+  .cluster-art-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .cluster-art-card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+
+  .cluster-art-card__title {
+    font-size: 0.98rem;
+    line-height: 1.35;
+    color: var(--color-ink-primary);
+  }
+
+  .cluster-art-card__deck {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--color-ink-body);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-grow: 1;
+  }
+
+  .cluster-art-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border-hairline);
+  }
+
   @media (max-width: 900px) {
     .cluster-hero,
     .cluster-details-grid,
     .faq-grid,
-    .links-grid {
+    .links-grid,
+    .process-bento-grid,
+    .process-steps-list,
+    .cluster-articles-grid {
       grid-template-columns: 1fr;
     }
   }

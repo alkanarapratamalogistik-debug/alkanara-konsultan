@@ -5,7 +5,7 @@ import DarkBand from '@/components/DarkBand.astro';
 import { LOCALE_META, SUPPORTED_LOCALES, localizedPath, type Locale } from '@/lib/i18n';
 import { TRANSLATIONS } from '@/data/translations';
 import { UI_LABELS } from '@/data/ui-labels';
-import { getLocalizedClusters, getLocalizedSectors } from '@/lib/localized-data';
+import { getLocalizedClusters, getLocalizedSectors, getLocalizedArticles } from '@/lib/localized-data';
 
 interface Props {
   locale: Locale;
@@ -16,6 +16,9 @@ const t = TRANSLATIONS[locale];
 const ui = UI_LABELS[locale];
 const allClusters = getLocalizedClusters(locale);
 const allSectors = getLocalizedSectors(locale);
+const allArticles = getLocalizedArticles(locale);
+const featuredArticles = allArticles.slice(0, 3);
+const wireArticles = allArticles.slice(3, 9);
 ---
 
 <BaseLayout locale={locale} title={t.metaTitle} description={t.metaDescription}>
@@ -231,6 +234,67 @@ const allSectors = getLocalizedSectors(locale);
     subtitle={t.darkBand.subtitle}
     cards={t.darkBand.cards}
   />
+
+  <!-- Editorial & Analysis Newsroom Showcase Panel -->
+  <section class="section">
+    <div class="container">
+      <div class="editorial-showcase-head">
+        <div>
+          <span class="pill-badge">
+            <span class="amber-dot" aria-hidden="true"></span>
+            <span>{ui.homeEditorial.badge}</span>
+          </span>
+          <h2 class="section-title display-text" style="margin-top: 0.75rem;">{ui.homeEditorial.title}</h2>
+          <p class="section-subtitle" style="margin-top: 0.5rem;">{ui.homeEditorial.subtitle}</p>
+        </div>
+        <a href={localizedPath(locale, '/analisis/')} class="btn btn--primary editorial-explore-btn">
+          <span>{ui.homeEditorial.exploreBtn}</span>
+          <span class="dir-flip" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="editorial-showcase-grid">
+        <div class="editorial-featured-cards">
+          {featuredArticles.map((art) => (
+            <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="bento-card bento-card--interactive editorial-mini-card">
+              <div class="editorial-mini-card__top">
+                <span class="mini-cluster-card__code num-tabular">{ui.servicesHub.clusterPrefix} {art.clusterCode}</span>
+                <span class="editorial-mini-card__time num-tabular">{art.readTime}</span>
+              </div>
+              <h3 class="editorial-mini-card__title">{art.title}</h3>
+              <p class="editorial-mini-card__deck">{art.standfirst}</p>
+              <span class="editorial-mini-card__cta">
+                <span>{ui.homeEditorial.readArticle}</span>
+                <span class="dir-flip" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <aside class="bento-card bento-card--subtle editorial-wire-panel">
+          <div class="editorial-wire-panel__head">
+            <h3 class="editorial-wire-panel__title">{ui.homeEditorial.wireHeading}</h3>
+            <span class="amber-dot" aria-hidden="true"></span>
+          </div>
+          <ul class="editorial-wire-list">
+            {wireArticles.map((art) => (
+              <li>
+                <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="editorial-wire-link">
+                  <span class="editorial-wire-code num-tabular">{art.clusterCode}</span>
+                  <span class="editorial-wire-title">{art.title}</span>
+                  <span class="dir-flip editorial-wire-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={localizedPath(locale, '/analisis/')} class="editorial-wire-explore">
+            <span>{ui.homeEditorial.exploreBtn} ({allArticles.length})</span>
+            <span class="dir-flip" aria-hidden="true">→</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
 
   <!-- Ecosystem Integration Bento -->
   <section class="section">
@@ -747,11 +811,179 @@ const allSectors = getLocalizedSectors(locale);
     color: var(--color-ink-inverse);
   }
 
+  .editorial-showcase-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .editorial-explore-btn {
+    flex-shrink: 0;
+  }
+
+  .editorial-showcase-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--bento-gap-lg);
+    align-items: stretch;
+  }
+
+  .editorial-featured-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--bento-gap);
+  }
+
+  .editorial-mini-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: clamp(1rem, 1.4vw, 1.25rem);
+  }
+
+  .editorial-mini-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .editorial-mini-card__time {
+    font-size: 0.72rem;
+    color: var(--color-ink-muted);
+    font-weight: 600;
+  }
+
+  .editorial-mini-card__title {
+    font-size: 0.96rem;
+    line-height: 1.35;
+    color: var(--color-ink-primary);
+  }
+
+  .editorial-mini-card__deck {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--color-ink-body);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-grow: 1;
+  }
+
+  .editorial-mini-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border-hairline);
+  }
+
+  .editorial-wire-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .editorial-wire-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--color-border-hairline);
+  }
+
+  .editorial-wire-panel__title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--color-ink-primary);
+  }
+
+  .editorial-wire-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .editorial-wire-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--color-border-hairline);
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.84rem;
+    line-height: 1.38;
+  }
+
+  .editorial-wire-list li:last-child .editorial-wire-link {
+    border-bottom: none;
+  }
+
+  .editorial-wire-link:hover .editorial-wire-title {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .editorial-wire-code {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--color-amber-text);
+    background-color: var(--color-bg-page);
+    border: 1px solid var(--color-border-hairline);
+    border-radius: 4px;
+    padding: 0.1rem 0.38rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .editorial-wire-title {
+    flex-grow: 1;
+    font-weight: 600;
+    color: var(--color-ink-primary);
+  }
+
+  .editorial-wire-arrow {
+    color: var(--color-ink-muted);
+    flex-shrink: 0;
+  }
+
+  .editorial-wire-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+    text-decoration: none;
+    padding-top: 0.4rem;
+  }
+
+  .editorial-wire-explore:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   @media (max-width: 1024px) {
     .hero-bento,
     .pillars-bento,
-    .ecosystem-bento {
+    .ecosystem-bento,
+    .editorial-showcase-grid {
       grid-template-columns: 1fr;
+    }
+
+    .editorial-featured-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     :global(.pillars-media-slot) {
@@ -769,7 +1001,8 @@ const allSectors = getLocalizedSectors(locale);
     .hero-bento__stats,
     .pillars-bento__cards,
     .layers-grid,
-    .all-clusters-grid {
+    .all-clusters-grid,
+    .editorial-featured-cards {
       grid-template-columns: 1fr;
     }
   }

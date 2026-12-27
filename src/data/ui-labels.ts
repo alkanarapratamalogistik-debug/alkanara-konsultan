@@ -148,6 +148,35 @@ export interface UiLabels {
     notesPlaceholder: string;
     submitBtn: string;
   };
+  homeEditorial: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    exploreBtn: string;
+    wireHeading: string;
+    readArticle: string;
+  };
+  newsroom: {
+    allFilter: string;
+    l1Filter: string;
+    l2Filter: string;
+    l3Filter: string;
+    leadBadge: string;
+    topBriefs: string;
+    moreBriefs: string;
+    showAllBtn: string;
+  };
+  clusterProcess: {
+    sectionBadge: string;
+    sectionTitle: string;
+    docsHeading: string;
+    portalsLabel: string;
+    regsHeading: string;
+    processHeading: string;
+    steps: Array<{ num: string; title: string; desc: string }>;
+    consultBtn: string;
+    articlesHeading: string;
+  };
   preFooter: {
     eyebrow: string;
     title: string;
@@ -307,6 +336,56 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesPlaceholder: 'Contoh: Impor mesin bekas BMTB dari Jepang, atau pendirian pabrik PMA di Jawa Barat...',
       submitBtn: 'Kirim ke WhatsApp (+62 851-0433-0000)',
     },
+    homeEditorial: {
+          "badge": "Pusat Analisis & Editorial",
+          "title": "Wawasan Regulasi, Playbook Industri & Studi Kasus.",
+          "subtitle": "61+ kajian mendalam dari meja kerja praktisi perizinan CV Alkanara untuk membantu direksi dan tim legal mengambil keputusan kepatuhan yang tepat.",
+          "exploreBtn": "Explore Semua Analisis",
+          "wireHeading": "Sorotan Artikel Analisis Lainnya",
+          "readArticle": "Baca Artikel"
+    },
+    newsroom: {
+          "allFilter": "Semua Artikel",
+          "l1Filter": "Lapisan 1: Makro & Fondasi",
+          "l2Filter": "Lapisan 2: Subjek Tunggal",
+          "l3Filter": "Lapisan 3: Industry Playbook",
+          "leadBadge": "Sorotan Utama",
+          "topBriefs": "Ringkasan Utama",
+          "moreBriefs": "Arsip Kajian & Berita Regulasi Terbaru",
+          "showAllBtn": "Tampilkan Semua Artikel"
+    },
+    clusterProcess: {
+          "sectionBadge": "Cakupan Peraturan & Alur Kerja",
+          "sectionTitle": "Dasar Regulasi, Portal & Proses Pengurusan Dokumen",
+          "docsHeading": "Dasar Peraturan & Sistem Terkait",
+          "portalsLabel": "Portal Pemerintah yang Ditangani",
+          "regsHeading": "Dasar Hukum Utama",
+          "processHeading": "4 Tahap Proses Pendampingan CV Alkanara",
+          "steps": [
+                {
+                      "num": "01",
+                      "title": "Pra-Penapisan & Audit Berkas",
+                      "desc": "Verifikasi KBLI 2025, HS Code, status tata ruang/modal, dan kelengkapan dokumen awal perusahaan."
+                },
+                {
+                      "num": "02",
+                      "title": "Penyusunan & Sinkronisasi Dossier",
+                      "desc": "Penyiapan berkas teknis, akta, pertek, dan surat pernyataan sesuai standar portal kementerian terkait."
+                },
+                {
+                      "num": "03",
+                      "title": "Pengajuan & Pengawalan Verifikasi",
+                      "desc": "Submit permohonan lintas portal resmi serta pengawalan klarifikasi teknis hingga persetujuan terbit."
+                },
+                {
+                      "num": "04",
+                      "title": "Serah Terima Izin & Kepatuhan Lanjutan",
+                      "desc": "Penyerahan dokumen izin resmi beserta panduan pelaporan berkala (LKPM/realisasi/SLA)."
+                }
+          ],
+          "consultBtn": "Ajukan Pengurusan Klaster Ini",
+          "articlesHeading": "Artikel Analisis & Playbook Terkait Klaster Ini"
+    },
     preFooter: {
       eyebrow: "PENDAMPINGAN PENUH PENGURUSAN IZIN",
       title: "Butuh Tim Profesional Mengurus Perizinan Perusahaan Anda Hingga Terbit?",
@@ -463,6 +542,56 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesLabel: 'Summary of Needs / HS Code / KBLI (Optional)',
       notesPlaceholder: 'e.g. Importing used machinery (BMTB) from Japan, or setting up a PMA factory in West Java...',
       submitBtn: 'Send via WhatsApp (+62 851-0433-0000)',
+    },
+    homeEditorial: {
+          "badge": "Editorial & Regulatory Desk",
+          "title": "Regulatory Briefs, Industry Playbooks & Field Case Studies.",
+          "subtitle": "61+ in-depth briefs authored by CV Alkanara’s licensing practitioners to help executives and legal teams navigate compliance.",
+          "exploreBtn": "Explore All Analysis",
+          "wireHeading": "More Regulatory Briefs",
+          "readArticle": "Read Brief"
+    },
+    newsroom: {
+          "allFilter": "All Briefs",
+          "l1Filter": "Layer 1: Macro & Foundation",
+          "l2Filter": "Layer 2: Single Subject",
+          "l3Filter": "Layer 3: Industry Playbooks",
+          "leadBadge": "Lead Story",
+          "topBriefs": "Top Briefs",
+          "moreBriefs": "Latest Regulatory News & Briefs",
+          "showAllBtn": "Show All Articles"
+    },
+    clusterProcess: {
+          "sectionBadge": "Regulations & Execution Workflow",
+          "sectionTitle": "Legal Basis, Government Portals & 4-Stage Filing Process",
+          "docsHeading": "Applicable Regulations & Portals",
+          "portalsLabel": "Government Portals Handled",
+          "regsHeading": "Primary Legal Basis",
+          "processHeading": "4-Stage CV Alkanara Execution Process",
+          "steps": [
+                {
+                      "num": "01",
+                      "title": "Pre-Screening & Document Audit",
+                      "desc": "Verify KBLI 2025, HS Codes, spatial/capital eligibility, and initial corporate documents."
+                },
+                {
+                      "num": "02",
+                      "title": "Dossier Drafting & Alignment",
+                      "desc": "Prepare technical filings, deeds, technical considerations (Pertek), and declarations."
+                },
+                {
+                      "num": "03",
+                      "title": "Cross-Portal Submission & Follow-Up",
+                      "desc": "Submit applications across official portals and manage ministerial verification through approval."
+                },
+                {
+                      "num": "04",
+                      "title": "Permit Handover & Ongoing Compliance",
+                      "desc": "Deliver issued official permits with post-issuance reporting guidance (LKPM/realization/SLA)."
+                }
+          ],
+          "consultBtn": "Request Handling for This Cluster",
+          "articlesHeading": "Related Analysis & Playbooks for This Cluster"
     },
     preFooter: {
       eyebrow: "FULL-SERVICE PERMIT EXECUTION",
@@ -621,6 +750,56 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesPlaceholder: '例如：从中国进口二手机械 (BMTB)，或在西爪哇设立 PMA 工厂...',
       submitBtn: '发送至 WhatsApp (+62 851-0433-0000)',
     },
+    homeEditorial: {
+          "badge": "政策研究与深度专栏",
+          "title": "印尼法规解析、行业实操手册与实战案例。",
+          "subtitle": "由 CV Alkanara 一线许可顾问撰写的 61+ 篇深度研究报告，助力企业高管与法务团队精准决策。",
+          "exploreBtn": "浏览全部深度分析",
+          "wireHeading": "更多法规快讯与专题",
+          "readArticle": "阅读全文"
+    },
+    newsroom: {
+          "allFilter": "全部文章",
+          "l1Filter": "第1层：宏观与基础法规",
+          "l2Filter": "第2层：单一主题深度解析",
+          "l3Filter": "第3层：行业实操手册",
+          "leadBadge": "头条深度",
+          "topBriefs": "重点快讯",
+          "moreBriefs": "最新法规动态与专题报道",
+          "showAllBtn": "展开全部文章"
+    },
+    clusterProcess: {
+          "sectionBadge": "法规依据与办理流程",
+          "sectionTitle": "适用法规、政府门户与四步代办流程",
+          "docsHeading": "适用法规与对接系统",
+          "portalsLabel": "代办对接的政府门户",
+          "regsHeading": "主要法律依据",
+          "processHeading": "CV Alkanara 四步专业代办流程",
+          "steps": [
+                {
+                      "num": "01",
+                      "title": "预审评估与文件核查",
+                      "desc": "核验 KBLI 2025、HS 编码、空间规划/资本要求及企业基础文件。"
+                },
+                {
+                      "num": "02",
+                      "title": "申报文件编制与对齐",
+                      "desc": "按各部委门户标准起草技术申请书、公证契约、技术意见书 (Pertek) 及声明函。"
+                },
+                {
+                      "num": "03",
+                      "title": "跨门户申报与审核跟进",
+                      "desc": "在官方系统提交申请并全程跟进技术澄清与审批，直至获批签发。"
+                },
+                {
+                      "num": "04",
+                      "title": "证照交付与后续合规",
+                      "desc": "交付官方正式证照，并附带后续定期申报指引（LKPM/进口实绩/SLA）。"
+                }
+          ],
+          "consultBtn": "申请本集群许可代办",
+          "articlesHeading": "本集群相关深度分析与实操手册"
+    },
     preFooter: {
       eyebrow: "全流程许可代办服务",
       title: "需要专业团队为您准备文件、提交申报并办妥公司证照吗？",
@@ -777,6 +956,56 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesLabel: 'ملخص الاحتياجات / رمز HS / KBLI (اختياري)',
       notesPlaceholder: 'مثال: استيراد آلات أو تأسيس مصنع PT PMA في جاوة الغربية...',
       submitBtn: 'إرسال عبر واتساب (+62 851-0433-0000)',
+    },
+    homeEditorial: {
+          "badge": "مركز التحليل والنشرات التنظيمية",
+          "title": "دراسات تنظيمية، أدلة قطاعات ودراسات حالة ميدانية.",
+          "subtitle": "أكثر من 61 دراسة معمقة من إعداد ممارسي التراخيص في CV Alkanara لدعم قرارات الامتثال المؤسسي.",
+          "exploreBtn": "استكشف جميع التحليلات",
+          "wireHeading": "مقالات تحليلية أخرى",
+          "readArticle": "اقرأ المقال"
+    },
+    newsroom: {
+          "allFilter": "جميع المقالات",
+          "l1Filter": "الطبقة 1: الإطار العام",
+          "l2Filter": "الطبقة 2: موضوعات متخصصة",
+          "l3Filter": "الطبقة 3: أدلة القطاعات",
+          "leadBadge": "التحليل الرئيسي",
+          "topBriefs": "أبرز الموجزات",
+          "moreBriefs": "أحدث التقارير والتحليلات التنظيمية",
+          "showAllBtn": "عرض جميع المقالات"
+    },
+    clusterProcess: {
+          "sectionBadge": "اللوائح ومسار التنفيذ",
+          "sectionTitle": "الأساس القانوني، البوابات الحكومية ومراحل الإنجاز الـ 4",
+          "docsHeading": "اللوائح والأنظمة ذات الصلة",
+          "portalsLabel": "البوابات الحكومية المشمولة",
+          "regsHeading": "الأساس القانوني الرئيسي",
+          "processHeading": "مراحل المرافقة الأربع لدى CV Alkanara",
+          "steps": [
+                {
+                      "num": "01",
+                      "title": "الفحص المسبق وتدقيق الملفات",
+                      "desc": "التحقق من رموز KBLI 2025 وHS Code والأهلية المكانية والمستندات الأساسية."
+                },
+                {
+                      "num": "02",
+                      "title": "إعداد ومواءمة الملف الفني",
+                      "desc": "تجهيز الطلبات الفنية والعقود والموافقات الفنية وفق متطلبات الوزارات."
+                },
+                {
+                      "num": "03",
+                      "title": "التقديم عبر البوابات والمتابعة",
+                      "desc": "رفع الطلبات ومتابعة المراجعات الفنية حتى صدور الموافقة الرسمية."
+                },
+                {
+                      "num": "04",
+                      "title": "تسليم التراخيص والامتثال اللاحق",
+                      "desc": "تسليم التراخيص الرسمية مع إرشادات التقارير الدورية (LKPM والالتزامات)."
+                }
+          ],
+          "consultBtn": "اطلب تخليص هذه المجموعة",
+          "articlesHeading": "تحليلات وأدلة مرتبطة بهذه المجموعة"
     },
     preFooter: {
       eyebrow: "تنفيذ متكامل لمعاملات التراخيص",
@@ -935,6 +1164,56 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesPlaceholder: '例：日本からの工作機械輸入 (BMTB)、西ジャワでのPMA工場設立など...',
       submitBtn: 'WhatsApp で送信 (+62 851-0433-0000)',
     },
+    homeEditorial: {
+          "badge": "規制分析・エディトリアル",
+          "title": "インドネシア規制ブリーフ・業界プレイブック・実務事例。",
+          "subtitle": "CV Alkanaraの許認可実務チームが執筆した61本以上の詳細分析レポートで、経営陣・法務の意思決定を支援します。",
+          "exploreBtn": "すべての分析を見る",
+          "wireHeading": "その他の注目レポート",
+          "readArticle": "記事を読む"
+    },
+    newsroom: {
+          "allFilter": "すべての記事",
+          "l1Filter": "第1層：マクロ・基盤規制",
+          "l2Filter": "第2層：個別テーマ解説",
+          "l3Filter": "第3層：業界プレイブック",
+          "leadBadge": "トップ特集",
+          "topBriefs": "主要ブリーフ",
+          "moreBriefs": "最新の規制ニュース・分析一覧",
+          "showAllBtn": "すべての記事を表示"
+    },
+    clusterProcess: {
+          "sectionBadge": "関連法規・申請プロセス",
+          "sectionTitle": "根拠法令・政府ポータル・4段階の申請代行プロセス",
+          "docsHeading": "適用法令・対象ポータル",
+          "portalsLabel": "対応する政府ポータル",
+          "regsHeading": "主な法的根拠",
+          "processHeading": "CV Alkanaraの4段階代行プロセス",
+          "steps": [
+                {
+                      "num": "01",
+                      "title": "事前スクリーニング・書類精査",
+                      "desc": "KBLI 2025、HSコード、立地・資本要件および既存書類の適合性を確認します。"
+                },
+                {
+                      "num": "02",
+                      "title": "申請書類の作成・整合性調整",
+                      "desc": "各省庁の基準に沿った技術書類、定款、技術意見書（Pertek）等を作成します。"
+                },
+                {
+                      "num": "03",
+                      "title": "ポータル申請・審査フォロー",
+                      "desc": "公式ポータルへ提出し、技術審査や照会対応を発行まで一貫して管理します。"
+                },
+                {
+                      "num": "04",
+                      "title": "許可証の納品・継続コンプライアンス",
+                      "desc": "取得した公式許可証を納品し、定期報告（LKPM・実績報告等）をご案内します。"
+                }
+          ],
+          "consultBtn": "このクラスターの代行を相談する",
+          "articlesHeading": "このクラスターに関連する分析記事・プレイブック"
+    },
     preFooter: {
       eyebrow: "許認可の書類作成から取得まで一括代行",
       title: "貴社の許認可書類の作成・申請・取得を専任チームに任せませんか？",
@@ -1091,6 +1370,56 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesLabel: '요청 사항 / HS 코드 / KBLI (선택)',
       notesPlaceholder: '예: 한국발 중고기계(BMTB) 수입 또는 서부자바 PMA 공장 설립...',
       submitBtn: 'WhatsApp으로 전송 (+62 851-0433-0000)',
+    },
+    homeEditorial: {
+          "badge": "규제 분석 및 에디토리얼",
+          "title": "인도네시아 규제 브리핑, 산업 플레이북 및 현장 사례.",
+          "subtitle": "CV Alkanara 인허가 실무팀이 작성한 61편 이상의 심층 분석 리포트로 경영진과 법무팀의 컴플라이언스 의사결정을 지원합니다.",
+          "exploreBtn": "전체 분석 탐색하기",
+          "wireHeading": "주요 분석 리포트 더보기",
+          "readArticle": "기사 읽기"
+    },
+    newsroom: {
+          "allFilter": "전체 기사",
+          "l1Filter": "1단계: 거시 및 기반 규제",
+          "l2Filter": "2단계: 단일 주제 심층 분석",
+          "l3Filter": "3단계: 산업별 플레이북",
+          "leadBadge": "주요 특집",
+          "topBriefs": "핵심 브리핑",
+          "moreBriefs": "최신 규제 뉴스 및 분석 아카이브",
+          "showAllBtn": "전체 기사 보기"
+    },
+    clusterProcess: {
+          "sectionBadge": "관련 법규 및 진행 절차",
+          "sectionTitle": "법적 근거, 정부 포털 및 4단계 대행 프로세스",
+          "docsHeading": "적용 법규 및 연계 포털",
+          "portalsLabel": "대행 처리 정부 포털",
+          "regsHeading": "주요 법적 근거",
+          "processHeading": "CV Alkanara 4단계 인허가 대행 절차",
+          "steps": [
+                {
+                      "num": "01",
+                      "title": "사전 스크리닝 및 서류 검토",
+                      "desc": "KBLI 2025, HS 코드, 입지·자본 요건 및 기초 법인 서류를 정밀 검토합니다."
+                },
+                {
+                      "num": "02",
+                      "title": "신청 서류 작성 및 정합성 확보",
+                      "desc": "관계 부처 기준에 맞춰 기술 서류, 정관, 기술검토서(Pertek) 등을 작성합니다."
+                },
+                {
+                      "num": "03",
+                      "title": "포털 접수 및 심사 밀착 대응",
+                      "desc": "공식 포털에 접수하고 기술 보완 및 승인 단계까지 전 과정을 추적 관리합니다."
+                },
+                {
+                      "num": "04",
+                      "title": "허가증 인도 및 사후 컴플라이언스",
+                      "desc": "공식 허가증을 인도하고 정기 보고(LKPM·수입실적 등) 가이드를 제공합니다."
+                }
+          ],
+          "consultBtn": "이 클러스터 대행 신청하기",
+          "articlesHeading": "이 클러스터 관련 분석 기사 및 플레이북"
     },
     preFooter: {
       eyebrow: "인허가 서류 작성 및 발급 전담 대행",
@@ -1249,6 +1578,56 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesPlaceholder: 'VD: Nhập khẩu máy móc đã qua sử dụng (BMTB) hoặc thành lập nhà máy PMA tại Tây Java...',
       submitBtn: 'Gửi qua WhatsApp (+62 851-0433-0000)',
     },
+    homeEditorial: {
+          "badge": "Phân tích & Chuyên mục Pháp lý",
+          "title": "Báo cáo Pháp lý, Cẩm nang Ngành & Tình huống Thực tế.",
+          "subtitle": "Hơn 61 bài phân tích chuyên sâu từ đội ngũ hành nghề của CV Alkanara giúp ban lãnh đạo và pháp chế ra quyết định tuân thủ chính xác.",
+          "exploreBtn": "Khám phá Tất cả Phân tích",
+          "wireHeading": "Các Bài Phân tích Nổi bật Khác",
+          "readArticle": "Đọc bài viết"
+    },
+    newsroom: {
+          "allFilter": "Tất cả Bài viết",
+          "l1Filter": "Tầng 1: Vĩ mô & Nền tảng",
+          "l2Filter": "Tầng 2: Chuyên đề Chuyên sâu",
+          "l3Filter": "Tầng 3: Cẩm nang Ngành",
+          "leadBadge": "Tiêu điểm Chính",
+          "topBriefs": "Tin Tổng hợp",
+          "moreBriefs": "Bản tin & Phân tích Quy định Mới nhất",
+          "showAllBtn": "Hiển thị Tất cả Bài viết"
+    },
+    clusterProcess: {
+          "sectionBadge": "Quy định & Quy trình Thực hiện",
+          "sectionTitle": "Cơ sở Pháp lý, Cổng Chính phủ & Quy trình 4 Bước",
+          "docsHeading": "Quy định Áp dụng & Cổng Liên kết",
+          "portalsLabel": "Cổng Chính phủ Trực tiếp Xử lý",
+          "regsHeading": "Cơ sở Pháp lý Chính",
+          "processHeading": "Quy trình Đồng hành 4 Bước tại CV Alkanara",
+          "steps": [
+                {
+                      "num": "01",
+                      "title": "Sàng lọc & Kiểm tra Hồ sơ",
+                      "desc": "Xác minh mã KBLI 2025, mã HS, điều kiện quy hoạch/vốn và hồ sơ pháp nhân ban đầu."
+                },
+                {
+                      "num": "02",
+                      "title": "Soạn thảo & Đồng bộ Hồ sơ",
+                      "desc": "Chuẩn bị hồ sơ kỹ thuật, điều lệ, văn bản kỹ thuật (Pertek) theo chuẩn từng bộ ngành."
+                },
+                {
+                      "num": "03",
+                      "title": "Nộp Đa cổng & Bám sát Thẩm định",
+                      "desc": "Nộp hồ sơ trên cổng chính phủ và xử lý giải trình kỹ thuật cho đến khi cấp phép."
+                },
+                {
+                      "num": "04",
+                      "title": "Bàn giao Giấy phép & Tuân thủ Định kỳ",
+                      "desc": "Bàn giao giấy phép chính thức kèm hướng dẫn báo cáo định kỳ (LKPM/nhập khẩu)."
+                }
+          ],
+          "consultBtn": "Yêu cầu Xử lý Cụm Này",
+          "articlesHeading": "Bài Phân tích & Cẩm nang Liên quan Cụm Này"
+    },
     preFooter: {
       eyebrow: "THỰC HIỆN TRỌN GÓI HỒ SƠ PHÁP LÝ",
       title: "Cần Đội ngũ Chuyên trách Soạn hồ sơ & Xin cấp Giấy phép cho Doanh nghiệp?",
@@ -1406,6 +1785,56 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesPlaceholder: 'Ej.: Importación de maquinaria usada (BMTB) o apertura de fábrica PMA en Java Occidental...',
       submitBtn: 'Enviar por WhatsApp (+62 851-0433-0000)',
     },
+    homeEditorial: {
+          "badge": "Centro Editorial y Regulatorio",
+          "title": "Análisis Regulatorios, Playbooks Sectoriales y Casos Prácticos.",
+          "subtitle": "Más de 61 informes técnicos redactados por especialistas de CV Alkanara para respaldar decisiones de cumplimiento directivo.",
+          "exploreBtn": "Explorar Todos los Análisis",
+          "wireHeading": "Más Informes Regulatorios",
+          "readArticle": "Leer Artículo"
+    },
+    newsroom: {
+          "allFilter": "Todos",
+          "l1Filter": "Capa 1: Marco General",
+          "l2Filter": "Capa 2: Tema Específico",
+          "l3Filter": "Capa 3: Playbooks Sectoriales",
+          "leadBadge": "Nota Principal",
+          "topBriefs": "Destacados",
+          "moreBriefs": "Últimos Informes y Noticias Regulatorias",
+          "showAllBtn": "Mostrar Todos los Artículos"
+    },
+    clusterProcess: {
+          "sectionBadge": "Normativa y Flujo de Gestión",
+          "sectionTitle": "Base Legal, Portales Oficiales y Proceso en 4 Etapas",
+          "docsHeading": "Regulaciones Aplicables y Portales",
+          "portalsLabel": "Portales Gubernamentales Gestionados",
+          "regsHeading": "Marco Legal Principal",
+          "processHeading": "Proceso de Gestión en 4 Etapas de CV Alkanara",
+          "steps": [
+                {
+                      "num": "01",
+                      "title": "Pre-evaluación y Auditoría Documental",
+                      "desc": "Verificación de KBLI 2025, códigos HS, elegibilidad espacial/capital y documentos base."
+                },
+                {
+                      "num": "02",
+                      "title": "Redacción y Alineación de Expediente",
+                      "desc": "Preparación de expedientes técnicos, escrituras, Pertek y declaraciones oficiales."
+                },
+                {
+                      "num": "03",
+                      "title": "Presentación en Portales y Seguimiento",
+                      "desc": "Ingreso de solicitudes y gestión de observaciones técnicas hasta la emisión oficial."
+                },
+                {
+                      "num": "04",
+                      "title": "Entrega de Licencias y Cumplimiento",
+                      "desc": "Entrega del permiso emitido con guía de reportes periódicos (LKPM y realización)."
+                }
+          ],
+          "consultBtn": "Solicitar Gestión para Este Clúster",
+          "articlesHeading": "Análisis y Playbooks Relacionados con Este Clúster"
+    },
     preFooter: {
       eyebrow: "GESTIÓN INTEGRAL DE PERMISOS",
       title: "¿Necesita un Equipo Dedicado para Preparar, Tramitar y Obtener sus Licencias?",
@@ -1562,6 +1991,56 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesLabel: 'Resumo / Código HS / KBLI (Opcional)',
       notesPlaceholder: 'Ex.: Importação de maquinaria usada (BMTB) ou abertura de fábrica PMA em Java Ocidental...',
       submitBtn: 'Enviar via WhatsApp (+62 851-0433-0000)',
+    },
+    homeEditorial: {
+          "badge": "Editorial & Inteligência Regulatória",
+          "title": "Estudos Regulatórios, Playbooks Setoriais e Casos Práticos.",
+          "subtitle": "Mais de 61 estudos aprofundados elaborados pelos especialistas da CV Alkanara para orientar decisões de conformidade.",
+          "exploreBtn": "Explorar Todas as Análises",
+          "wireHeading": "Mais Estudos Regulatórios",
+          "readArticle": "Ler Artigo"
+    },
+    newsroom: {
+          "allFilter": "Todos",
+          "l1Filter": "Camada 1: Macro & Base",
+          "l2Filter": "Camada 2: Tema Específico",
+          "l3Filter": "Camada 3: Playbooks Setoriais",
+          "leadBadge": "Manchete Principal",
+          "topBriefs": "Destaques",
+          "moreBriefs": "Últimas Análises e Notícias Regulatórias",
+          "showAllBtn": "Mostrar Todos os Artigos"
+    },
+    clusterProcess: {
+          "sectionBadge": "Regulamentação e Fluxo de Trabalho",
+          "sectionTitle": "Base Legal, Portais Oficiais e Processo em 4 Etapas",
+          "docsHeading": "Normas Aplicáveis e Portais",
+          "portalsLabel": "Portais Governamentais Gerenciados",
+          "regsHeading": "Base Legal Principal",
+          "processHeading": "Processo de Execução em 4 Etapas da CV Alkanara",
+          "steps": [
+                {
+                      "num": "01",
+                      "title": "Pré-triagem e Auditoria Documental",
+                      "desc": "Verificação de KBLI 2025, códigos HS, elegibilidade territorial/capital e documentos iniciais."
+                },
+                {
+                      "num": "02",
+                      "title": "Elaboração e Alinhamento de Dossiê",
+                      "desc": "Preparação de dossiês técnicos, atos societários, pareceres (Pertek) e declarações."
+                },
+                {
+                      "num": "03",
+                      "title": "Protocolo nos Portais e Acompanhamento",
+                      "desc": "Submissão nos portais oficiais e gestão de exigências técnicas até a emissão."
+                },
+                {
+                      "num": "04",
+                      "title": "Entrega das Licenças e Conformidade",
+                      "desc": "Entrega das licenças emitidas com orientação de relatórios periódicos (LKPM e afins)."
+                }
+          ],
+          "consultBtn": "Solicitar Gestão Deste Cluster",
+          "articlesHeading": "Análises e Playbooks Relacionados a Este Cluster"
     },
     preFooter: {
       eyebrow: "EXECUÇÃO COMPLETA DE LICENCIAMENTO",
