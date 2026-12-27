@@ -4,14 +4,14 @@ interface Props {
 }
 
 const { variant = 'light' } = Astro.props;
-const src = variant === 'dark' ? '/brand/logo-putih.png' : '/brand/logo-hitam.png';
 ---
 
-<span class="brand-logo no-flip" dir="ltr" lang="en">
+<span class:list={['brand-logo no-flip', { 'brand-logo--dark': variant === 'dark' }]} dir="ltr" lang="en">
   <img
-    src={src}
+    src="/brand/logo-hitam.png"
     alt="Alkanara Konsultan"
     class="brand-logo__img"
+    width="134"
     height="32"
     decoding="async"
   />
@@ -24,13 +24,18 @@ const src = variant === 'dark' ? '/brand/logo-putih.png' : '/brand/logo-hitam.pn
     user-select: none;
     direction: ltr;
     unicode-bidi: isolate;
+    flex-shrink: 0;
   }
 
   .brand-logo__img {
     display: block;
     height: 30px;
     width: auto;
-    max-width: 170px;
+    max-width: none;
     object-fit: contain;
+  }
+
+  .brand-logo--dark .brand-logo__img {
+    filter: brightness(0) invert(1);
   }
 </style>
