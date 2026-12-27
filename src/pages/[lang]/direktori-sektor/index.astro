@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { SECTORS_22_PLUS_4 } from '@/data/sectors';
+import { getLocalizedSectors } from '@/lib/localized-data';
 import { LOCALE_META, SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
 import { UI_LABELS } from '@/data/ui-labels';
 
@@ -14,10 +14,11 @@ const { lang } = Astro.params;
 const locale: Locale = isValidLocale(lang) ? lang : 'id';
 const ui = UI_LABELS[locale];
 const meta = LOCALE_META[locale];
+const localizedSectors = getLocalizedSectors(locale);
 
-const utama15 = SECTORS_22_PLUS_4.filter((s) => s.group === 'utama_15');
-const tambahan7 = SECTORS_22_PLUS_4.filter((s) => s.group === 'tambahan_7');
-const nonOss4 = SECTORS_22_PLUS_4.filter((s) => s.group === 'non_oss_4');
+const utama15 = localizedSectors.filter((s) => s.group === 'utama_15');
+const tambahan7 = localizedSectors.filter((s) => s.group === 'tambahan_7');
+const nonOss4 = localizedSectors.filter((s) => s.group === 'non_oss_4');
 
 const itemListSchema = {
   '@context': 'https://schema.org',
@@ -26,8 +27,8 @@ const itemListSchema = {
   inLanguage: meta.schemaLang,
   mainEntity: {
     '@type': 'ItemList',
-    numberOfItems: SECTORS_22_PLUS_4.length,
-    itemListElement: SECTORS_22_PLUS_4.map((s, idx) => ({
+    numberOfItems: localizedSectors.length,
+    itemListElement: localizedSectors.map((s, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       name: s.name,

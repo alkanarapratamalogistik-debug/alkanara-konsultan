@@ -1,0 +1,542 @@
+[
+  {
+    "code": "01",
+    "complexity": "Cao • Tháp Kiểm soát 5 Giai đoạn",
+    "focusSummary": "Quy trình nhập khẩu từ đầu đến cuối theo Permendag số 16/2025 sửa đổi bổ sung bởi số 18/2026, Sinas NK và Tiền kiểm tra H-5 nhằm tránh luồng đỏ và phí lưu bãi (demurrage).",
+    "relatedClusterLabel": "Cụm 01: Xuất–Nhập khẩu, Lartas & Hải quan",
+    "steps": [
+      {
+        "checklist": [
+          "NIB đang hoạt động với mã ngành KBLI 2025 phù hợp với hàng hóa",
+          "Trạng thái API-P hoặc API-U đã được xác minh trên hệ thống OSS-RBA",
+          "Xác nhận Trạng thái Người nộp thuế (KSWP) hợp lệ trên Coretax DJP"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Sẵn sàng chuyển sang bước xác định Mã HS & PKSI",
+            "id": "api-p",
+            "label": "API-P (Nhà sản xuất / Người sử dụng Trực tiếp)",
+            "outcomeText": "Đáp ứng điều kiện nộp hồ sơ xin Ý kiến Kỹ thuật (Pertek) của Bộ Công nghiệp (Kemenperin) và Giấy phép Nhập khẩu (PI) đối với BMTB cũng như nguyên liệu sản xuất cho chính doanh nghiệp.",
+            "outcomeTitle": "Lộ trình Hợp pháp cho Máy móc Đã qua sử dụng (BMTB) & Nguyên liệu thô"
+          },
+          {
+            "extraSla": "Bắt buộc chuyển đổi sang API-P (chuyển đổi một chiều) nếu muốn nhập khẩu BMTB",
+            "id": "api-u",
+            "label": "API-U (Nhà nhập khẩu Phổ thông / Thương mại)",
+            "outcomeText": "API-U chỉ được phép nhập khẩu hàng hóa mới để kinh doanh thương mại. Hồ sơ xin cấp PI cho máy móc đã qua sử dụng (BMTB) bằng API-U sẽ bị từ chối tự động.",
+            "outcomeTitle": "Cảnh báo Chặn Quy định đối với BMTB"
+          }
+        ],
+        "decisionPrompt": "Chọn trạng thái Mã số Nhà nhập khẩu (API) của doanh nghiệp bạn:",
+        "narrative": "Trước khi đặt hàng từ nhà cung cấp nước ngoài, hãy đảm bảo NIB của bạn có trạng thái Mã số Nhà nhập khẩu (API) phù hợp. Kể từ Permendag 16/2025, việc chuyển đổi trạng thái API chỉ có thể thực hiện một chiều (từ API-U sang API-P), và API-U bị cấm nhập khẩu máy móc đã qua sử dụng (BMTB).",
+        "num": "01",
+        "redFlag": "API-U (Nhà nhập khẩu Phổ thông/Thương mại) bị cấm nhập khẩu Tư liệu sản xuất Đã qua sử dụng (BMTB/Máy móc cũ). Phải sử dụng API-P với tư cách người sử dụng trực tiếp.",
+        "regulation": "Permendag 16/2025 sửa đổi bổ sung bởi 18/2026 • PP 28/2025",
+        "shortLabel": "Xác thực API",
+        "sla": "1–3 Ngày làm việc (Xác minh KBLI 2025 & KSWP)",
+        "title": "Giai đoạn 1 — Xác thực Danh tính & Trạng thái API (OSS-RBA)"
+      },
+      {
+        "checklist": [
+          "Danh mục Mã HS 8 chữ số theo BTKI đã được xác thực trên INSW",
+          "Thông số kỹ thuật, catalog và tài liệu giới thiệu máy móc/sản phẩm",
+          "Văn bản PKSI từ DJBC (nếu hàng hóa có thông số kỹ thuật phức tạp)"
+        ],
+        "narrative": "Sai sót trong việc xác định Mã HS chiếm tới 40% nguyên nhân chậm trễ tại cảng. Đối với hàng công nghiệp mới hoặc có thông số kỹ thuật phức tạp, hãy nộp hồ sơ xin Xác định Trước Phân loại Hàng hóa Trước khi Nhập khẩu (PKSI) để tránh chênh lệch thuế suất và thông báo truy thu thuế nhập khẩu (notul).",
+        "num": "02",
+        "redFlag": "Không nên dựa vào Mã HS ước tính từ nhà cung cấp nước ngoài; chỉ cần sai lệch 1 chữ số theo BTKI có thể làm thay đổi trạng thái từ hàng không thuộc diện Lartas thành hàng bắt buộc có PI & LS.",
+        "regulation": "BTKI 2022/2026 • Quy định PKSI của Tổng cục Hải quan (DJBC)",
+        "shortLabel": "Mã HS & PKSI",
+        "sla": "1 Ngày (Kiểm tra Lartas trên INSW) • 30 Ngày (PKSI của DJBC)",
+        "title": "Giai đoạn 2 — Xác định Mã HS 8 chữ số & PKSI (CEISA / INSW)"
+      },
+      {
+        "checklist": [
+          "Tài khoản SIINas đang hoạt động & tuân thủ báo cáo quý gần nhất",
+          "Kế hoạch Nhu cầu hằng năm trên Sinas NK (đối với hàng hóa bắt buộc theo NK)",
+          "Ý kiến Kỹ thuật (Pertek) của Bộ Công nghiệp được cấp dưới dạng điện tử"
+        ],
+        "narrative": "Theo Điều 135 PP 28/2025, giấy phép nhập khẩu không phải là PB-UMKU trên hệ thống OSS. Các mặt hàng chiến lược như sắt thép, dệt may (TPT), lốp xe và BMTB bắt buộc phải có Ý kiến Kỹ thuật (Pertek) trên SIINas hoặc nộp Kế hoạch Nhu cầu trên Sinas NK trước khi được cấp phép.",
+        "num": "03",
+        "redFlag": "Tuyệt đối không ký lịch giao hàng (shipment) trước khi hạn ngạch Sinas NK và Pertek được phê duyệt, vì hàng hóa đã gửi đi mà không có PI sẽ có nguy cơ bị buộc tái xuất hoặc tiêu hủy.",
+        "regulation": "Điều 135 PP 28/2025 • Quy định Bộ trưởng Công nghiệp (Permenperin) theo ngành",
+        "shortLabel": "Pertek & Sinas NK",
+        "sla": "5–14 Ngày làm việc (Thẩm định Pertek & Hạn ngạch NK)",
+        "title": "Giai đoạn 3 — Pertek của Bộ Công nghiệp & Hạn ngạch Cân đối Hàng hóa (Sinas NK)"
+      },
+      {
+        "checklist": [
+          "Giấy phép Nhập khẩu (PI) đang có hiệu lực trên INATRADE & kết nối với SINSW",
+          "Ảnh chụp nhãn mác vật lý (nameplate) của máy (tuổi máy đúng giới hạn quy định)",
+          "Báo cáo Giám định (LS) từ Liên danh KSO Sucofindo/Surveyor Indonesia tại nước xếp hàng"
+        ],
+        "narrative": "Sau khi Pertek được chuyển điện tử vào SINSW–INATRADE, Giấy phép Nhập khẩu (PI) sẽ được ban hành. Riêng đối với BMTB và các mặt hàng bắt buộc kiểm tra kỹ thuật (dệt may TPT, sắt thép, lốp xe), bắt buộc phải thực hiện kiểm tra thực tế bởi Giám định viên tại nước xếp hàng (LS) trước khi tàu khởi hành.",
+        "num": "04",
+        "redFlag": "Đối với BMTB, tuổi máy được tính theo nhãn mác vật lý (nameplate) gắn trên máy, không tính theo năm ghi trên hóa đơn (invoice). Theo Permendag 18/2026, LS vẫn có thể được cấp nếu tàu đã cập cảng đích trước khi thời hạn hiệu lực của PI kết thúc.",
+        "regulation": "Permendag số 18/2026 (Nới lỏng quy định LS)",
+        "shortLabel": "PI & Giám định (LS)",
+        "sla": "3–5 Ngày làm việc (Cấp PI) • 5–7 Ngày (Thẩm định LS tại Nước xếp hàng)",
+        "title": "Giai đoạn 4 — Cấp Giấy phép Nhập khẩu (PI) & Báo cáo Giám định (LS)"
+      },
+      {
+        "checklist": [
+          "Kiểm tra đối chiếu tính đồng nhất giữa Invoice, Packing List, B/L, C/O hoặc Form E, LS & PI (H-5)",
+          "Khai báo PIB & nộp thuế điện tử e-Billing qua MPN G3 (0% phí phụ thu)",
+          "Nhận SPPB & ghi nhận lịch nộp báo cáo thực hiện vào ngày 15 tháng kế tiếp"
+        ],
+        "narrative": "Năm ngày trước khi tàu cập cảng (H-5), toàn bộ bộ chứng từ (Hóa đơn thương mại, Phiếu đóng gói, Vận đơn B/L, Form E/C/O, LS, PI) phải được kiểm tra đối chiếu trước khi nộp tờ khai nhập khẩu (PIB) trên CEISA 4.0 để được cấp Lệnh Giải phóng Hàng (SPPB) theo luồng xanh. Sau khi thông quan, nhà nhập khẩu bắt buộc báo cáo tình hình thực hiện nhập khẩu chậm nhất vào ngày 15 của tháng kế tiếp.",
+        "num": "05",
+        "redFlag": "Theo Permendag 18/2026, việc chậm nộp báo cáo vào ngày 15 sẽ lập tức kích hoạt lệnh đình chỉ giấy phép đối với cùng loại hàng hóa, ngay cả khi PI trước đó đã hết hạn. Sử dụng cơ chế Tự nguyện Khai báo/Nộp thuế (Voluntary Declaration/Payment theo PMK 89/2026) nếu cần điều chỉnh.",
+        "regulation": "Permendag 18/2026 • Thông tư Bộ Tài chính (PMK) số 89/2026",
+        "shortLabel": "Tiền kiểm H-5 & PIB",
+        "sla": "Tiền kiểm H-5 • Báo cáo Thực hiện Chậm nhất Ngày 15",
+        "title": "Giai đoạn 5 — Tiền kiểm tra H-5, Tờ khai PIB & Báo cáo Thực hiện Ngày 15"
+      }
+    ],
+    "title": "Mô phỏng Nhập khẩu Hàng hóa Quản lý Chuyên ngành (Lartas) & Máy móc Đã qua sử dụng (BMTB)",
+    "totalTime": "14–30 Ngày làm việc (Từ Tiền vận chuyển đến Thông quan SPPB)"
+  },
+  {
+    "code": "02",
+    "complexity": "Cao • Tháp Kiểm soát 5 Giai đoạn",
+    "focusSummary": "Trình tự pháp lý cho nhà đầu tư nước ngoài từ chứng thư công chứng đến khi nhà máy sẵn sàng vận hành sản xuất theo PP 28/2025, Permeninves 5/2025 sửa đổi bổ sung bởi 7/2026 và Permenperin 37/2025.",
+    "relatedClusterLabel": "Cụm 02: Thành lập PT PMA & Đầu tư",
+    "steps": [
+      {
+        "checklist": [
+          "Tối thiểu 2 cổ đông (không có thỏa thuận đứng tên hộ nominee)",
+          "Mã ngành nghề kinh doanh KBLI 2025 gồm 5 chữ số (Quy định BPS 7/2025)",
+          "Vốn góp tối thiểu 2,5 tỷ IDR + kế hoạch đầu tư >10 tỷ IDR/KBLI/địa điểm"
+        ],
+        "narrative": "PT PMA bắt buộc phải có tối thiểu 2 cổ đông, áp dụng riêng cho quy mô doanh nghiệp lớn, và nghiêm cấm sử dụng thỏa thuận đứng tên hộ (nominee). Đảm bảo mã ngành nghề kinh doanh sử dụng KBLI 2025 và đăng ký Mã số thuế doanh nghiệp (NPWP) qua cổng Coretax DJP.",
+        "num": "01",
+        "redFlag": "Vốn phát hành và vốn góp tối thiểu là 2,5 tỷ IDR cho mỗi công ty (duy trì trong 12 tháng), nhưng cam kết kế hoạch đầu tư vẫn bắt buộc phải lớn hơn 10 tỷ IDR cho mỗi mã KBLI 5 chữ số tại mỗi địa điểm (không bao gồm đất và nhà xưởng).",
+        "regulation": "Permeninves/BKPM 5/2025 sửa đổi bổ sung bởi 7/2026 (Điều 26)",
+        "shortLabel": "Chứng thư & Vốn PMA",
+        "sla": "3–7 Ngày làm việc (Chứng thư, Quyết định của Bộ Tư pháp Kemenkum & NPWP Coretax)",
+        "title": "Giai đoạn 1 — Cơ cấu Cổ phần, KBLI 2025 & Chứng thư Công chứng (AHU Online)"
+      },
+      {
+        "checklist": [
+          "Bằng chứng quyền sử dụng/thuê đất & tọa độ đa giác định dạng SHP",
+          "Văn bản xác nhận của ban quản lý Khu Công nghiệp hoặc chứng cứ đáp ứng 9 tiêu chí ngoại lệ",
+          "Xác nhận KKPR hoặc PKKPR được cấp từ hệ thống OSS-RBA"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Rút ngắn đáng kể thời gian phê duyệt môi trường",
+            "id": "dalam-ki",
+            "label": "Bên trong Khu Công nghiệp",
+            "outcomeText": "Đáp ứng điều kiện bắt buộc về địa điểm công nghiệp và chỉ cần lập báo cáo RKL-RPL Chi tiết được ban quản lý khu công nghiệp phê duyệt qua Amdalnet.",
+            "outcomeTitle": "Lộ trình Nhanh (Fast-Track KKPR & RKL-RPL Chi tiết)"
+          },
+          {
+            "extraSla": "Sàng lọc quy hoạch không gian & cấp PKKPR trong 25 ngày làm việc",
+            "id": "luar-ki",
+            "label": "Bên ngoài Khu Công nghiệp",
+            "outcomeText": "Phải chứng minh đáp ứng tiêu chí ngoại lệ (ví dụ: KBLI thuộc Phụ lục III về nguyên liệu thô/địa điểm đặc thù hoặc công nghiệp quy mô vừa không thuộc diện AMDAL) trước khi được cấp PKKPR.",
+            "outcomeTitle": "Bắt buộc Đạt Sàng lọc 9 Tiêu chí Permenperin 37/2025"
+          }
+        ],
+        "decisionPrompt": "Chọn địa điểm dự kiến đặt nhà máy PT PMA của bạn:",
+        "narrative": "Đối với dự án sản xuất, pháp luật Indonesia bắt buộc nhà máy phải đặt trong Khu Công nghiệp. Ngoại lệ đặt ngoài khu công nghiệp chỉ được cấp nếu đáp ứng 9 tiêu chí tại Permenperin 37/2025 (bao gồm 142 mục KBLI nguyên liệu thô/địa điểm đặc thù tại Phụ lục III).",
+        "num": "02",
+        "redFlag": "Không nên mua hoặc thuê đất nhà xưởng ngoài Khu Công nghiệp trước khi vượt qua bước sàng lọc 9 tiêu chí ngoại lệ theo Permenperin 37/2025 và xác thực quy hoạch chi tiết RDTR.",
+        "regulation": "Permenperin 37/2025 • PP 28/2025",
+        "shortLabel": "Địa điểm & KKPR",
+        "sla": "1 Ngày (KKPR có RDTR) • 25 Ngày làm việc (PKKPR Không có RDTR, Cơ chế Im lặng là Đồng ý)",
+        "title": "Giai đoạn 2 — Sàng lọc Địa điểm: Khu Công nghiệp so với Trường hợp Ngoại lệ & KKPR"
+      },
+      {
+        "checklist": [
+          "Sàng lọc hồ sơ môi trường SPPL / UKL-UPL (PKPLH) / AMDAL (SKKL) / RKL-RPL Chi tiết",
+          "Nộp song song hồ sơ Pertek Nước thải, Khí thải & Andalalin (nếu bắt buộc)",
+          "Hồ sơ Rintek TPS Chất thải B3 được tích hợp đầy đủ"
+        ],
+        "narrative": "Kể từ PP 28/2025, các Ý kiến Kỹ thuật (Pertek) về Nước thải, Khí thải và Đánh giá Tác động Giao thông (Andalalin) có thể xử lý song song với UKL-UPL hoặc AMDAL trên Amdalnet—trong khi việc lưu giữ chất thải nguy hại (B3) tự phát sinh chỉ cần lập Hồ sơ Kỹ thuật Chi tiết (Rintek) Kho lưu giữ tạm TPS B3 mà không cần Pertek.",
+        "num": "03",
+        "redFlag": "Nhà máy chỉ lưu giữ tạm thời chất thải nguy hại B3 do chính hoạt động sản xuất của mình phát sinh không cần xin Pertek hay Giấy chứng nhận Vận hành Tiêu chuẩn (SLO) Chất thải B3; chỉ cần lập Rintek TPS B3.",
+        "regulation": "PP số 28/2025 • Bộ phận Một cửa (PTSP) KLH/BPLH",
+        "shortLabel": "Amdalnet & Pertek",
+        "sla": "14–90 Ngày làm việc (RKL-RPL Chi tiết / UKL-UPL / AMDAL song song)",
+        "title": "Giai đoạn 3 — Chấp thuận Môi trường & Xử lý Song song Pertek (Amdalnet)"
+      },
+      {
+        "checklist": [
+          "Giấy phép Xây dựng Công trình (PBG) được cấp trên SIMBG",
+          "Danh mục máy móc mới (Masterlist BKPM) được phê duyệt trước khi giao hàng",
+          "Đáp ứng các tiêu chuẩn An toàn và Vệ sinh Lao động (K3) trong xây dựng"
+        ],
+        "narrative": "Trước khi xây dựng hoặc cải tạo nhà máy, bắt buộc phải có Giấy phép Xây dựng Công trình (PBG) thông qua hệ thống SIMBG. Ngay trong giai đoạn xây dựng này, doanh nghiệp có thể nộp hồ sơ xin ưu đãi Danh mục Miễn thuế (Masterlist) của BKPM qua OSS để được miễn thuế nhập khẩu đối với máy móc và thiết bị sản xuất mới.",
+        "num": "04",
+        "redFlag": "Ưu đãi miễn thuế nhập khẩu theo Masterlist BKPM chỉ áp dụng cho máy móc và thiết bị mới được nhập khẩu trong giai đoạn xây dựng/mở rộng, không áp dụng cho máy móc đã qua sử dụng.",
+        "regulation": "PP 28/2025 • Hướng dẫn Masterlist BKPM",
+        "shortLabel": "PBG & Masterlist",
+        "sla": "28 Ngày làm việc (PBG) • 14 Ngày làm việc (Masterlist Máy móc Mới)",
+        "title": "Giai đoạn 4 — Xây dựng (PBG trên SIMBG) & Ưu đãi Nhập khẩu Máy móc (Masterlist)"
+      },
+      {
+        "checklist": [
+          "Giấy chứng nhận Đủ điều kiện Công năng (SLF) được cấp trên SIMBG",
+          "Tài khoản SIINas hoạt động & Giấy chứng nhận Tiêu chuẩn/Giấy phép đã được xác minh",
+          "Lịch nộp báo cáo LKPM hằng quý (đồng bộ Coretax) & báo cáo SIINas được kích hoạt"
+        ],
+        "narrative": "Giấy phép Kinh doanh Công nghiệp (IUI) cũ đã bị bãi bỏ theo Permenperin 37/2025. Nhà máy mới bắt buộc phải có tài khoản SIINas, được cấp Giấy chứng nhận Đủ điều kiện Công năng Công trình (SLF), hoàn tất xác minh Giấy chứng nhận Tiêu chuẩn/Giấy phép (số lần chỉnh sửa tối đa 2 lần, mỗi lần 10 ngày làm việc), đồng thời nộp báo cáo LKPM & SIINas hằng quý.",
+        "num": "05",
+        "redFlag": "Giới hạn chỉnh sửa hồ sơ xác minh SIINas tối đa là 2 lần, mỗi lần 10 ngày làm việc; nhà máy không hoạt động sản xuất trong 3 năm liên tiếp có thể bị thu hồi giấy phép (Điều 21).",
+        "regulation": "Điều 13 & 21 Permenperin 37/2025 • Báo cáo LKPM trên OSS",
+        "shortLabel": "SIINas, SLF & LKPM",
+        "sla": "10 Ngày làm việc/Chu kỳ Xác minh • Báo cáo Hằng quý",
+        "title": "Giai đoạn 5 — Xác minh SIINas, Cấp SLF & Báo cáo Định kỳ Liên tục"
+      }
+    ],
+    "title": "Mô phỏng Thành lập Công ty Vốn Đầu tư Nước ngoài (PT PMA) & Thiết lập Nhà máy Mới (Từ Đầu đến Cuối)",
+    "totalTime": "3–6 Tháng (Từ Chứng thư Công chứng đến SIINas & SLF)"
+  },
+  {
+    "code": "03",
+    "complexity": "Trung bình–Cao • Tháp Kiểm soát 5 Giai đoạn",
+    "focusSummary": "Trình tự bắt buộc đối với nhà xuất khẩu hoặc nhà sản xuất thực phẩm, mỹ phẩm, thiết bị y tế và hàng hóa bắt buộc chứng nhận SNI để sản phẩm không bị ách tắc khi lưu hành.",
+    "relatedClusterLabel": "Cụm 06: Y tế, BPOM, Halal, SNI Bắt buộc & K3L",
+    "steps": [
+      {
+        "checklist": [
+          "Tra cứu khả năng trùng lặp/tương tự nhãn hiệu trên Cơ sở dữ liệu DJKI",
+          "Xác định nhóm hàng hóa/dịch vụ (theo Phân loại Nice)",
+          "Có giấy biên nhận nộp đơn hoặc văn bằng bảo hộ nhãn hiệu do DJKI cấp"
+        ],
+        "narrative": "Sai lầm phổ biến nhất của chủ sở hữu nhãn hiệu nước ngoài lẫn nội địa là làm thủ tục BPOM hoặc SPPT SNI trước khi đăng ký nhãn hiệu tại Cục Sở hữu Trí tuệ (DJKI). Indonesia áp dụng nguyên tắc nộp đơn đầu tiên (first-to-file): ai đăng ký trước sẽ là chủ sở hữu hợp pháp.",
+        "num": "01",
+        "redFlag": "Mức phí PNBP nhãn hiệu theo PP 30/2026 (hiệu lực từ tháng 8/2026) là 2,8 triệu IDR/nhóm (thông thường) và 500 nghìn IDR/nhóm (doanh nghiệp siêu nhỏ và nhỏ - UMK). Bắt buộc phải có biên nhận nộp đơn nhãn hiệu trước khi làm thủ tục SNI hoặc nhượng quyền.",
+        "regulation": "PP số 30 Năm 2026 (Biểu phí PNBP Nhãn hiệu)",
+        "shortLabel": "Nhãn hiệu DJKI",
+        "sla": "1 Ngày (Giấy biên nhận Tiếp nhận Đơn) • ~9 Tháng (Văn bằng Bảo hộ)",
+        "title": "Giai đoạn 1 — Ưu tiên Đăng ký Nhãn hiệu (Nguyên tắc Nộp đơn Đầu tiên) tại DJKI"
+      },
+      {
+        "checklist": [
+          "Sơ đồ mặt bằng cơ sở & quy trình thao tác chuẩn (SOP) về vệ sinh/phân phối",
+          "Chứng nhận CPPOB/GMP hoặc CDAKB/CPAKB đã được cấp"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Chuyển tiếp sang bước đăng ký e-BPOM MD/ML",
+            "id": "pangan-kosmetik",
+            "label": "Thực phẩm Chế biến / Mỹ phẩm (BPOM)",
+            "outcomeText": "Yêu cầu văn bản đề xuất đạt chuẩn cơ sở từ Balai POM địa phương hoặc chứng nhận GMP/Giấy chứng nhận Lưu hành Tự do (CFS) đã hợp pháp hóa Apostille đối với sản phẩm nhập khẩu.",
+            "outcomeTitle": "Thẩm định Cơ sở CPPOB / GMP & Chi cục Kiểm nghiệm (Balai POM)"
+          },
+          {
+            "extraSla": "Chuyển tiếp sang bước đăng ký trên Regalkes Kemenkes",
+            "id": "alkes-pkrt",
+            "label": "Thiết bị Y tế / Vật tư Y tế Gia dụng PKRT (Kemenkes)",
+            "outcomeText": "Hồ sơ xin cấp NIE Thiết bị Y tế Phân loại A–D trên Regalkes chỉ có thể được xử lý sau khi đã được cấp chứng nhận CDAKB/CPAKB.",
+            "outcomeTitle": "Bắt buộc Có Chứng nhận CDAKB / CPAKB Trước tiên"
+          }
+        ],
+        "decisionPrompt": "Chọn nhóm sản phẩm dự kiến đưa ra lưu hành:",
+        "narrative": "Trước khi đăng ký cấp số lưu hành cho sản phẩm, nhà xưởng sản xuất hoặc kho hàng của nhà nhập khẩu phải được thẩm định đạt tiêu chuẩn Thực hành Sản xuất Tốt hoặc Phân phối Tốt.",
+        "num": "02",
+        "redFlag": "Không nộp hồ sơ xin Số Đăng ký Lưu hành (NIE) Thiết bị Y tế trên Regalkes trước khi có chứng nhận CDAKB (đối với nhà phân phối) hoặc CPAKB (đối với nhà sản xuất).",
+        "regulation": "CPPOB / GMP • CDAKB / CPAKB của Bộ Y tế (Kemenkes)",
+        "shortLabel": "Cơ sở Sản xuất",
+        "sla": "14–30 Ngày làm việc (Thẩm định Cơ sở)",
+        "title": "Giai đoạn 2 — Chứng nhận Cơ sở Sản xuất / Phân phối"
+      },
+      {
+        "checklist": [
+          "Công thức thành phần, kết quả kiểm nghiệm phòng thí nghiệm và mẫu nhãn bằng tiếng Indonesia",
+          "Số Đăng ký Lưu hành (NIE) MD/ML hoặc Phiếu Công bố Mỹ phẩm được cấp",
+          "Nộp hồ sơ xin SKI trên e-BPOM cho từng lô hàng nhập khẩu"
+        ],
+        "narrative": "Nộp hồ sơ đăng ký thực phẩm chế biến MD/ML (hiệu lực 5 năm; phí PNBP theo PP 15/2026 từ 200 nghìn đến 3 triệu IDR/mặt hàng, miễn phí 0 IDR cho UMK) hoặc công bố mỹ phẩm. Đối với hàng nhập khẩu, mỗi lô hàng vận chuyển bắt buộc phải có Giấy xác nhận Nhập khẩu (SKI) trên e-BPOM.",
+        "num": "03",
+        "redFlag": "Mỗi lô hàng nhập khẩu thuộc diện quản lý của BPOM bắt buộc phải có Giấy xác nhận Nhập khẩu (SKI) cho từng chuyến hàng trước khi hàng cập cảng.",
+        "regulation": "PP số 15 Năm 2026 (Biểu phí PNBP của BPOM)",
+        "shortLabel": "e-BPOM / Regalkes",
+        "sla": "15–45 Ngày làm việc (Đánh giá Hồ sơ Lưu hành)",
+        "title": "Giai đoạn 3 — Đăng ký Giấy phép Lưu hành Sản phẩm (e-BPOM / Regalkes)"
+      },
+      {
+        "checklist": [
+          "Xác định lộ trình Tự công bố (Self-Declare cho UMK) hoặc Thông thường (qua LPH)",
+          "Bộ hồ sơ Hệ thống Bảo đảm Sản phẩm Halal (SJPH)",
+          "Chứng nhận Halal của BPJPH hoặc Số Đăng ký Halal Nước ngoài được cấp"
+        ],
+        "narrative": "Kiểm tra danh mục sản phẩm của bạn đối chiếu với lộ trình điều chỉnh thời hạn bắt buộc chứng nhận Halal theo PP số 40 Năm 2026. Thực phẩm/đồ uống sản xuất trong nước của doanh nghiệp ngoài diện UMK bắt buộc phải có chứng nhận Halal, trong khi nhóm sản phẩm của UMK, hàng nhập khẩu, mỹ phẩm, thực phẩm bổ sung và hàng tiêu dùng được gia hạn lộ trình đến tháng 10/2028.",
+        "num": "04",
+        "redFlag": "Chứng nhận Halal nước ngoài do tổ chức Halal đối tác (HCB) cấp không tự động có hiệu lực tại Indonesia—bắt buộc phải đăng ký lại trên hệ thống SIHALAL của BPJPH.",
+        "regulation": "PP số 40 Năm 2026 (Sửa đổi PP 42/2024)",
+        "shortLabel": "Halal BPJPH",
+        "sla": "21–45 Ngày làm việc (Thẩm định LPH & Phán quyết Fatwa / Đăng ký Chứng nhận Nước ngoài)",
+        "title": "Giai đoạn 4 — Tuân thủ Quy định Bắt buộc Chứng nhận Halal (SIHALAL BPJPH & PP 40/2026)"
+      },
+      {
+        "checklist": [
+          "Đánh giá nhà máy (trong/ngoài nước) & thử nghiệm mẫu tại phòng lab thuộc LSPro được KAN công nhận",
+          "Giấy chứng nhận Sử dụng Dấu SNI (SPPT SNI) & NPB được cấp qua OSS-RBA",
+          "Đăng ký mã số K3L (nếu thuộc danh mục 42 mặt hàng K3L)"
+        ],
+        "narrative": "Nếu sản phẩm thuộc danh mục 132 mặt hàng bắt buộc đạt chuẩn SNI (lốp xe, thép, đồ chơi, dây cáp, thiết bị điện gia dụng), bắt buộc phải trải qua đánh giá của Tổ chức Chứng nhận Sản phẩm (LSPro) được KAN công nhận và xin Số Đăng ký Hàng hóa (NPB) trên OSS (SLA 3 ngày làm việc). Đối với 42 mặt hàng thuộc diện An toàn, Sức khỏe, Môi trường và An ninh (K3L), phải đăng ký mã số K3L trước khi lưu thông.",
+        "num": "05",
+        "redFlag": "Hàng hóa thuộc diện bắt buộc SNI được nhập khẩu mà không có Số Đăng ký Hàng hóa (NPB) sẽ không được chấp thuận thông quan giải phóng hàng trên CEISA 4.0.",
+        "regulation": "Permendag số 33/2025 • 132 Hàng hóa SNI Bắt buộc & 42 Hàng hóa K3L",
+        "shortLabel": "SNI, NPB & K3L",
+        "sla": "3 Ngày làm việc (Cấp NPB sau khi có SPPT SNI)",
+        "title": "Giai đoạn 5 — SPPT SNI Bắt buộc, NPB & Đăng ký K3L (Permendag 33/2025)"
+      }
+    ],
+    "title": "Mô phỏng Giấy phép Lưu hành Sản phẩm Tiêu dùng (Nhãn hiệu, BPOM, Halal & SNI)",
+    "totalTime": "1–4 Tháng (Từ Đăng ký Nhãn hiệu đến Giấy phép Lưu hành & NPB)"
+  },
+  {
+    "code": "04",
+    "complexity": "Trung bình • Tháp Kiểm soát 5 Giai đoạn",
+    "focusSummary": "Thay đổi quy trình nộp RPTKA sang hệ thống OSS (tháng 11/2026), Luật số 27/2026, sự khác biệt giữa Thị thực Lao động và Thị thực Nhà đầu tư, cùng kiểm định thiết bị nặng tại nhà máy.",
+    "relatedClusterLabel": "Cụm 09: Lao động, SLO K3 & Xuất nhập cảnh TKA",
+    "steps": [
+      {
+        "checklist": [
+          "Xác nhận báo cáo WLKP đang hoạt động trên SIAPkerja/OSS",
+          "Quyết định chỉ định Lao động Indonesia Kèm cặp",
+          "Nội quy Lao động đã được cơ quan chức năng phê duyệt (nếu có từ 10 lao động trở lên)"
+        ],
+        "narrative": "Trước khi sử dụng lao động nước ngoài hay trong nước, doanh nghiệp bắt buộc phải thực hiện Báo cáo Lao động Bắt buộc tại Doanh nghiệp (WLKP) trên SIAPkerja/OSS, đồng thời chỉ định Lao động Indonesia Kèm cặp (TKI Pendamping) cho chương trình chuyển giao tri thức.",
+        "num": "01",
+        "redFlag": "Hồ sơ xin cấp RPTKA sẽ bị hệ thống chặn tự động nếu trạng thái WLKP của doanh nghiệp không hoạt động hoặc chưa được gia hạn định kỳ vào tháng 12.",
+        "regulation": "Luật số 27 Năm 2026 • Nội quy Lao động Doanh nghiệp",
+        "shortLabel": "WLKP & Nhân sự kèm cặp",
+        "sla": "1–3 Ngày làm việc (Nộp báo cáo WLKP)",
+        "title": "Giai đoạn 1 — Tuân thủ Ban đầu của Doanh nghiệp (WLKP & Lao động Indonesia Kèm cặp)"
+      },
+      {
+        "checklist": [
+          "Dự thảo RPTKA & hợp đồng lao động của TKA đã được tải lên OSS",
+          "Hoàn tất thanh toán mã hóa đơn DKPTKA mức 100 USD/vị trí/tháng",
+          "Văn bản phê duyệt RPTKA được cấp dưới dạng điện tử"
+        ],
+        "narrative": "Từ ngày 23 tháng 11 năm 2026, việc phê duyệt Kế hoạch Sử dụng Lao động Nước ngoài (RPTKA) được chuyển sang hệ thống OSS dưới khung pháp lý của Luật số 27 Năm 2026. Sau khi RPTKA được duyệt, doanh nghiệp phải nộp trước khoản Quỹ Bồi thường Sử dụng Lao động Nước ngoài (DKPTKA) là 100 USD/vị trí/tháng.",
+        "num": "02",
+        "redFlag": "Đảm bảo chức danh của TKA phù hợp với sơ đồ tổ chức và không nằm trong danh mục các vị trí công việc cấm sử dụng lao động nước ngoài.",
+        "regulation": "Luật số 27 Năm 2026 (Hiệu lực từ 23/11/2026)",
+        "shortLabel": "RPTKA qua OSS",
+        "sla": "4–7 Ngày làm việc (Phê duyệt RPTKA)",
+        "title": "Giai đoạn 2 — Nộp Hồ sơ RPTKA qua OSS & Thanh toán Phí DKPTKA"
+      },
+      {
+        "checklist": [
+          "Hộ chiếu còn hạn tối thiểu 18 tháng",
+          "RPTKA đã được cấp (đối với E23) hoặc chứng từ sở hữu cổ phần ≥10 tỷ IDR (đối với E28 miễn RPTKA)"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Được xử lý sau khi có RPTKA & hoàn tất nộp DKPTKA",
+            "id": "e23-kerja",
+            "label": "Giám đốc / Chuyên gia Kỹ thuật (e-Visa Lao động E23)",
+            "outcomeText": "Phù hợp cho chuyên gia kỹ thuật nhà máy hoặc thành viên ban giám đốc có giá trị cổ phần sở hữu dưới 10 tỷ IDR.",
+            "outcomeTitle": "Bắt buộc Có RPTKA & Nộp DKPTKA 100 USD/tháng"
+          },
+          {
+            "extraSla": "Kiểm tra lại giá trị cổ phần sở hữu trên Chứng thư & Quyết định của AHU",
+            "id": "e28-investor",
+            "label": "Cổ đông Nhà đầu tư (e-Visa E28)",
+            "outcomeText": "Nếu cổ phần cá nhân ghi nhận trên chứng thư & hệ thống AHU dưới 10 tỷ IDR, nhà đầu tư không được miễn RPTKA và bắt buộc phải chuyển sang diện E23.",
+            "outcomeTitle": "Chỉ Được Miễn RPTKA Nếu Cổ phần Cá nhân ≥10 Tỷ IDR"
+          }
+        ],
+        "decisionPrompt": "Chọn hồ sơ của người nước ngoài xin cấp thị thực tại doanh nghiệp bạn:",
+        "narrative": "Việc lựa chọn mã thị thực quyết định nghĩa vụ xin RPTKA và điều kiện giá trị cổ phần sở hữu cá nhân đối với cổ đông cũng như thành viên ban giám đốc nước ngoài tại PT PMA.",
+        "num": "03",
+        "redFlag": "Cái bẫy kinh điển của PT PMA: mặc dù vốn góp tối thiểu của công ty đã giảm xuống 2,5 tỷ IDR, điều kiện được miễn RPTKA đối với Thẻ tạm trú Nhà đầu tư (Investor KITAS - E28) vẫn bắt buộc cá nhân phải sở hữu cổ phần tối thiểu 10 tỷ IDR.",
+        "regulation": "Quy định Xuất nhập cảnh & Permeninves 5/2025",
+        "shortLabel": "e-Visa E23 vs E28",
+        "sla": "5–7 Ngày làm việc (Cấp e-Visa)",
+        "title": "Giai đoạn 3 — Lựa chọn Loại Thị thực: Lao động (e-Visa E23) so với Nhà đầu tư (e-Visa E28)"
+      },
+      {
+        "checklist": [
+          "Sử dụng e-Visa E23/E28 để nhập cảnh vào lãnh thổ Indonesia",
+          "Chụp ảnh & lấy dữ liệu sinh trắc học tại cơ quan xuất nhập cảnh nơi cư trú",
+          "Hoàn tất cấp e-ITAS & SKTT"
+        ],
+        "narrative": "Sau khi RPTKA và DKPTKA được xác thực thông qua kết nối API giữa Bộ Lao động (Kemenaker) và Cục Xuất nhập cảnh, e-Visa sẽ được cấp. Khi nhập cảnh vào Indonesia và hoàn tất lấy sinh trắc học tại văn phòng xuất nhập cảnh, người lao động sẽ được cấp e-ITAS (giấy phép tạm trú điện tử thay thế thẻ cứng).",
+        "num": "04",
+        "redFlag": "Đừng quên làm thủ tục cấp Giấy xác nhận Nơi cư trú (SKTT) tại Cơ quan Hộ tịch (Dukcapil) và trình báo hiện diện của TKA sau khi nhận e-ITAS.",
+        "regulation": "Luật Xuất nhập cảnh",
+        "shortLabel": "e-ITAS & Trình báo",
+        "sla": "3–7 Ngày làm việc (Sau khi Nhập cảnh & Lấy Sinh trắc học)",
+        "title": "Giai đoạn 4 — Cấp e-ITAS & Trình báo Hiện diện của TKA"
+      },
+      {
+        "checklist": [
+          "Kiểm tra & thử nghiệm kỹ thuật do đơn vị PJK3 được cấp phép thực hiện",
+          "Giấy xác nhận Suket K3 / SIA cho Thiết bị Nặng & Máy móc được Disnaker cấp tỉnh ban hành",
+          "Giấy phép SIO của người vận hành còn hiệu lực"
+        ],
+        "narrative": "Đối với nhà máy hoặc dự án vận hành xe nâng (forklift), cần cẩu (crane), máy xúc (excavator), nồi hơi (boiler) hoặc bình chịu áp lực, bắt buộc phải được Đơn vị Dịch vụ K3 (PJK3) có chứng chỉ thực hiện kiểm định để Sở Lao động (Disnaker) cấp tỉnh cấp Giấy xác nhận Đủ điều kiện K3 (Suket K3 / SIA).",
+        "num": "05",
+        "redFlag": "Người vận hành xe nâng/cần cẩu cũng bắt buộc phải có Giấy phép Người vận hành (SIO) còn hiệu lực, không chỉ dừng lại ở giấy chứng nhận kiểm định của bản thân thiết bị.",
+        "regulation": "Permenaker 8/2020 • 38/2016 • 11/2026",
+        "shortLabel": "Chứng nhận K3 Thiết bị",
+        "sla": "7–14 Ngày làm việc (Kiểm định PJK3 & Cấp Suket K3)",
+        "title": "Giai đoạn 5 — Tuân thủ An toàn K3 đối với Thiết bị Sản xuất & Thiết bị Nặng (Suket K3 / SIA)"
+      }
+    ],
+    "title": "Mô phỏng Thủ tục Lao động Nước ngoài TKA (RPTKA, e-Visa & e-ITAS) và An toàn K3 Nhà máy",
+    "totalTime": "14–30 Ngày làm việc"
+  },
+  {
+    "code": "05",
+    "complexity": "Trung bình • Tháp Kiểm soát 4 Giai đoạn",
+    "focusSummary": "Hướng dẫn dành cho doanh nghiệp công nghệ, thương mại điện tử và nhà nhập khẩu thiết bị điện tử nhằm tránh bị Bộ Thông tin và Kỹ thuật số (Komdigi) chặn truy cập và xử phạt theo UU PDP.",
+    "relatedClusterLabel": "Cụm 08: Kỹ thuật số, PSE Komdigi, Postel & Dữ liệu Không gian Địa lý",
+    "steps": [
+      {
+        "checklist": [
+          "NIB đang hoạt động với mã KBLI kỹ thuật số/thương mại điện tử",
+          "Cơ cấu pháp nhân PT Nội địa / PT PMA hoặc Văn phòng Đại diện Thương mại Điện tử (KP3A PMSE) hợp lệ"
+        ],
+        "narrative": "Đảm bảo mã KBLI cho cổng thông tin điện tử (web portal), ứng dụng di động hoặc kinh doanh thiết bị viễn thông đã được ghi nhận trong NIB với đúng mã KBLI 2025.",
+        "num": "01",
+        "redFlag": "Nền tảng thương mại điện tử / sàn giao dịch (marketplace) bắt buộc phải sử dụng mã KBLI cổng thông tin điện tử thương mại (63122), vốn có các yêu cầu riêng về PB-UMKU và TDPSE.",
+        "regulation": "PP 28/2025 • KBLI 2025",
+        "shortLabel": "KBLI Kỹ thuật số",
+        "sla": "1–2 Ngày làm việc",
+        "title": "Giai đoạn 1 — Xác định Mã KBLI Kỹ thuật số & NIB (OSS-RBA)"
+      },
+      {
+        "checklist": [
+          "Đăng ký hệ thống điện tử riêng biệt cho website và ứng dụng di động",
+          "Giấy chứng nhận Đăng ký PSE (TDPSE) được cấp cho toàn bộ các nền tảng đang vận hành"
+        ],
+        "narrative": "Các nền tảng số trong nước cũng như nước ngoài phục vụ thị trường Indonesia bắt buộc phải đăng ký PSE Khu vực Tư nhân qua OSS–Komdigi (miễn phí). Website và ứng dụng di động hoạt động độc lập phải được đăng ký riêng biệt từng nền tảng.",
+        "num": "02",
+        "redFlag": "Việc không đăng ký đầy đủ từng hệ thống điện tử (website và ứng dụng tách rời) có thể dẫn đến biện pháp cắt quyền truy cập trực tiếp (blocking) mà không cần cảnh báo theo lộ trình.",
+        "regulation": "PP 28/2025 • Hướng dẫn PSE của Komdigi",
+        "shortLabel": "TDPSE Komdigi",
+        "sla": "1–3 Ngày làm việc (Cấp TDPSE)",
+        "title": "Giai đoạn 2 — Đăng ký Nhà cung cấp Hệ thống Điện tử Khu vực Tư nhân (TDPSE Komdigi)"
+      },
+      {
+        "checklist": [
+          "Báo cáo kết quả thử nghiệm (LHU) từ phòng lab trong/ngoài nước được công nhận",
+          "Chứng nhận Postel/DJID được cấp (có giá trị nhập khẩu trong 3 năm)",
+          "Tải lên ảnh chụp Tem nhãn QR chậm nhất 30 ngày làm việc sau khi cấp"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Có hiệu lực cho hoạt động nhập khẩu trong 3 năm",
+            "id": "wireless",
+            "label": "Có — Có Tính năng Không dây / Tần số Vô tuyến (RF)",
+            "outcomeText": "Bắt buộc phải đạt thử nghiệm phổ tần/tương thích điện từ (EMC), nộp phí PNBP từ 12 triệu IDR, có chứng nhận DJID trước khi nhập khẩu và báo cáo Tem nhãn QR trong vòng 30 ngày làm việc.",
+            "outcomeTitle": "Bắt buộc Thực hiện 7 Bước Chứng nhận Postel/DJID"
+          },
+          {
+            "extraSla": "Tra cứu danh mục Lartas theo Mã HS trên INSW",
+            "id": "non-wireless",
+            "label": "Không — Thiết bị Có dây / Thụ động",
+            "outcomeText": "Không cần chứng nhận Postel/DJID, nhưng vẫn phải kiểm tra xem thiết bị có thuộc danh mục 132 hàng hóa bắt buộc SNI hoặc 42 hàng hóa K3L hay không.",
+            "outcomeTitle": "Miễn Chứng nhận Postel, Kiểm tra Nghĩa vụ SNI & K3L"
+          }
+        ],
+        "decisionPrompt": "Thiết bị điện tử có tích hợp tính năng Bluetooth / Wi-Fi / Di động không?",
+        "narrative": "Mọi thiết bị không dây được nhập khẩu hoặc sản xuất đều phải vượt qua quy trình 7 bước chứng nhận Postel (DJID) theo Permenkominfo 3/2024: thử nghiệm tại phòng lab được công nhận, thẩm định hồ sơ (1 ngày làm việc), nộp phí PNBP (từ 12 triệu IDR) cho đến bước tải lên ảnh chụp Tem nhãn QR.",
+        "num": "03",
+        "redFlag": "Đơn vị nắm giữ chứng nhận Postel/DJID bắt buộc phải tải ảnh minh chứng việc dán Tem nhãn QR lên thiết bị chậm nhất trong vòng 30 ngày làm việc kể từ ngày cấp chứng nhận.",
+        "regulation": "Permenkominfo số 3 Năm 2024",
+        "shortLabel": "Postel / DJID",
+        "sla": "1 Ngày (Thẩm định Hồ sơ) • 14–21 Ngày (Thử nghiệm Lab & Cấp Chứng nhận)",
+        "title": "Giai đoạn 3 — Chứng nhận Hợp quy Thiết bị Viễn thông / Không dây (Postel DJID)"
+      },
+      {
+        "checklist": [
+          "Lập báo cáo Đánh giá Tác động Bảo vệ Dữ liệu (DPIA)",
+          "Bổ nhiệm Nhân viên Bảo vệ Dữ liệu (DPO) độc lập",
+          "Cập nhật Thỏa thuận Xử lý Dữ liệu (DPA) & cơ chế chuyển dữ liệu xuyên biên giới"
+        ],
+        "narrative": "Trước khi kết thúc giai đoạn chuyển tiếp vào ngày 16 tháng 1 năm 2027, Bên Kiểm soát Dữ liệu Cá nhân bắt buộc phải thực hiện Đánh giá Tác động Bảo vệ Dữ liệu (DPIA), bổ nhiệm Nhân viên Bảo vệ Dữ liệu (DPO) độc lập đối với hoạt động xử lý quy mô lớn và thiết lập cơ chế chuyển dữ liệu xuyên biên giới.",
+        "num": "04",
+        "redFlag": "Mức phạt hành chính đối với hành vi vi phạm UU PDP có thể lên tới 2% doanh thu hằng năm, kèm nghĩa vụ thông báo sự cố rò rỉ dữ liệu trong vòng 3×24 giờ.",
+        "regulation": "PP PDP số 33 Năm 2026 (Chuyển tiếp đến hết 16/01/2027)",
+        "shortLabel": "UU PDP 33/2026",
+        "sla": "2–4 Tuần (Đánh giá DPIA & Hợp đồng với Bên Xử lý Dữ liệu)",
+        "title": "Giai đoạn 4 — Tuân thủ Bảo vệ Dữ liệu Cá nhân (PP PDP số 33/2026)"
+      }
+    ],
+    "title": "Mô phỏng Tuân thủ Kỹ thuật số, Thiết bị Không dây & Luật Bảo vệ Dữ liệu Cá nhân (UU PDP)",
+    "totalTime": "2–6 Tuần"
+  },
+  {
+    "code": "06",
+    "complexity": "Cao • Đa Cơ quan Quản lý",
+    "focusSummary": "Sự khác biệt về quy trình cấp phép cho các lĩnh vực rủi ro cao (SIUJPT, Vận tải Chất thải B3, ESDM, BAPETEN) và 4 lĩnh vực tài chính/hàng hóa phái sinh nằm ngoài OSS (OJK, BI, Bappebti).",
+    "relatedClusterLabel": "Cụm 13: Lĩnh vực Ngoài OSS (OJK, BI & Bappebti)",
+    "steps": [
+      {
+        "checklist": [
+          "Chứng thư thành lập & Quyết định của Kemenkum phù hợp với lĩnh vực đặc thù",
+          "NIB được cấp từ OSS-RBA làm định danh pháp lý cơ bản"
+        ],
+        "narrative": "Mọi tổ chức kinh doanh—bao gồm ngân hàng, fintech, giao nhận vận tải (freight forwarding), khai khoáng và cơ sở bức xạ—đều vẫn bắt đầu từ việc xin cấp NIB trên OSS-RBA với mã KBLI 2025 chính xác.",
+        "num": "01",
+        "redFlag": "NIB đối với lĩnh vực tài chính (OJK, BI, Bappebti) không phải là giấy phép hoạt động; doanh nghiệp bị nghiêm cấm huy động vốn hoặc giao dịch thương mại trước khi giấy phép của cơ quan quản lý chuyên ngành được ban hành.",
+        "regulation": "PP số 28 Năm 2025",
+        "shortLabel": "Nền tảng NIB",
+        "sla": "1–2 Ngày làm việc",
+        "title": "Giai đoạn 1 — Cấp Định danh Cơ bản NIB trên Hệ thống OSS-RBA"
+      },
+      {
+        "checklist": [
+          "Xác định đúng lộ trình cơ quan thẩm quyền theo mã KBLI 2025",
+          "Đáp ứng yêu cầu vốn góp / ký quỹ bảo đảm / chứng chỉ kỹ thuật chuyên ngành"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Ước tính 30–45 ngày làm việc",
+            "id": "jalur-a-transport",
+            "label": "Lộ trình A: Vận tải SIUJPT (KBLI 52311) & Vận chuyển Chất thải B3",
+            "outcomeText": "Giấy phép dịch vụ vận tải SIUJPT chuyển sang KBLI 52311: vốn điều lệ 1,2 tỷ IDR, hợp đồng thuê văn phòng tối thiểu 2 năm, chứng nhận ISO 9001, nhân sự chuyên môn có chứng chỉ và bắt buộc liên doanh (joint venture) đối với PMA. Vận chuyển chất thải B3 bắt buộc có văn bản chấp thuận của KLH/BPLH (quỹ bảo đảm tối thiểu 5 tỷ IDR) trước khi xin Thẻ Giám sát (KPS) trên SPIONAM.",
+            "outcomeTitle": "Quy định Mới theo Permenhub PM 1/2026 & SPIONAM"
+          },
+          {
+            "extraSla": "Ước tính 1–3 tháng",
+            "id": "jalur-b-esdm-bapeten",
+            "label": "Lộ trình B: Dịch vụ Khai khoáng (ESDM) & Bức xạ (BAPETEN)",
+            "outcomeText": "Dịch vụ thi công khai khoáng bắt buộc có Giấy phép Dịch vụ Khai khoáng (IUJP) (dịch vụ tư vấn chỉ cần Giấy chứng nhận Tiêu chuẩn). Thiết bị bức xạ y tế/kiểm tra không phá hủy (NDT) công nghiệp bắt buộc có giấy phép của BAPETEN (BALIS 2.5) kèm tính toán che chắn bức xạ (shielding) & Nhân viên An toàn Bức xạ (PPR).",
+            "outcomeTitle": "Giấy phép IUJP (PP 39/2025) & Hệ thống BALIS 2.5 (1–3 Tháng)"
+          },
+          {
+            "extraSla": "Ước tính 60–120 ngày làm việc",
+            "id": "jalur-c-luar-oss",
+            "label": "Lộ trình C: Tài chính OJK, Ngân hàng Trung ương BI & Bappebti (Ngoài OSS)",
+            "outcomeText": "Fintech/tài chính/Hợp tác xã Open Loop được xử lý trên SPRINT của OJK; hệ thống thanh toán (PJP) tuân theo Gói Hoạt động 1A/1B/2/3 tại Ngân hàng Trung ương Indonesia (BI); giao dịch hàng hóa phái sinh & Biên lai Kho hàng (Resi Gudang) chịu sự quản lý của Bappebti (bắt buộc đáp ứng 6 tiêu chuẩn SNI về kho bãi).",
+            "outcomeTitle": "Cổng SPRINT OJK, Quy định PBI 10/2025 của BI & Perbappebti 2/2026"
+          }
+        ],
+        "decisionPrompt": "Chọn lộ trình lĩnh vực đặc thù mà doanh nghiệp bạn sẽ triển khai:",
+        "narrative": "Sau khi có NIB, quy trình cấp phép sẽ phân nhánh sang các cổng thông tin kỹ thuật của bộ chuyên ngành hoặc cơ quan quản lý độc lập nằm ngoài hệ thống OSS.",
+        "num": "02",
+        "redFlag": "Mỗi lộ trình có yêu cầu riêng về vốn điều lệ, ký quỹ bảo đảm môi trường hoặc gói hoạt động (paket aktivitas) khác nhau và không thể thay thế lẫn nhau.",
+        "regulation": "PM 1/2026 • PP 39/2025 • PBI 10/2025 • Perbappebti 2/2026",
+        "shortLabel": "Lộ trình Cơ quan",
+        "sla": "30–90 Ngày làm việc",
+        "title": "Giai đoạn 2 — Lựa chọn Lộ trình Cơ quan Quản lý Đặc thù (Vận tải, ESDM hoặc Ngoài OSS)"
+      },
+      {
+        "checklist": [
+          "Giấy phép hoạt động chuyên ngành chính thức được cấp ngoài OSS hoặc tích hợp với OSS",
+          "Hệ thống báo cáo tuân thủ định kỳ & Hồ sơ TP Doc (nếu có giao dịch liên kết) được kích hoạt"
+        ],
+        "narrative": "Sau khi hoàn tất thẩm định kỹ thuật, đánh giá năng lực và sự phù hợp (fit-and-proper test) hoặc kiểm tra thực địa, cơ quan quản lý sẽ cấp giấy phép hoạt động chính thức. Doanh nghiệp bắt buộc duy trì việc tuân thủ báo cáo định kỳ (OJK/BI/MODI/BALIS/SPIONAM) cũng như kiểm toán thuế và Hồ sơ Xác định Giá Giao dịch Liên kết (TP Doc).",
+        "num": "03",
+        "redFlag": "Mọi thay đổi về cổ đông, thành viên ban giám đốc hoặc gói hoạt động trên giấy phép của OJK và Ngân hàng Trung ương Indonesia (BI) đều bắt buộc phải báo cáo và được phê duyệt trước khi có hiệu lực.",
+        "regulation": "Tuân thủ Chuyên ngành & PMK 172/2023 (Hồ sơ TP Doc)",
+        "shortLabel": "Cấp phép & Kiểm toán",
+        "sla": "Liên tục (Hằng tháng / Hằng quý)",
+        "title": "Giai đoạn 3 — Cấp Giấy phép Chuyên ngành & Tuân thủ Báo cáo Định kỳ"
+      }
+    ],
+    "title": "Mô phỏng Lĩnh vực Đặc thù (Vận tải, Năng lượng-Khoáng sản/Hạt nhân & Tài chính Ngoài OSS)",
+    "totalTime": "1–4 Tháng (Tùy thuộc Cơ quan Quản lý Chuyên ngành)"
+  }
+]

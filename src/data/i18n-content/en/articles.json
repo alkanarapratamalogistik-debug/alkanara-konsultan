@@ -1,0 +1,744 @@
+{
+  "articles": [
+    {
+      "caseStudy": {
+        "result": "OSS validation succeeded without repeated rejections, and the 25-business-day spatial planning queue was eliminated through shared-building verification.",
+        "rootCause": "The internal team submitted the legacy KBLI code (52291) in OSS without updating the notarial deed to KBLI 2025 and applied for an independent PKKPR even though the office building already held master permits.",
+        "scenario": "A PT PMA freight forwarding and warehousing company incorporated in 2023 expanded its business lines in mid-2026 by leasing a new office in Jakarta and adding a warehouse in Cikarang.",
+        "solutionSteps": [
+          "Amended the deed of association in AHU Online to the KBLI 2025 code (52311) with an investment plan exceeding IDR 10 billion per KBLI.",
+          "Invoked Article 13 of PP 28/2025 using the master KKPR, PL, PBG, and SLF held by the Jakarta building management.",
+          "Prepared a Detailed RKL-RPL in Amdalnet approved by the Cikarang Industrial Estate management."
+        ],
+        "title": "KBLI 2025 Conversion Errors & Article 13 Exemption in a Foreign-Owned (PT PMA) Logistics Company"
+      },
+      "comparisonTable": {
+        "caption": "Comparison of the Old Regime (PP 5/2021) vs. the New Regime (PP 28/2025 & KBLI 2025)",
+        "headers": [
+          "Regulatory Parameter",
+          "Old Regime (PP 5/2021 & KBLI 2020)",
+          "New Regime (PP 28/2025 & KBLI 2025)",
+          "Key Operational Impact"
+        ],
+        "rows": [
+          [
+            "PBBR Sector Coverage",
+            "16 primary sectors",
+            "22 PBBR sectors + 4 non-OSS sectors (OJK, BI, Bappebti, Commodities)",
+            "Brings Creative Economy, Manpower, Geospatial, Electronic System Operators (PSE), Cooperatives, and Environment into OSS"
+          ],
+          [
+            "KBLI Classification",
+            "KBLI 2020",
+            "KBLI 2025 (22 Categories A–V, aligned with ISIC Rev. 5)",
+            "Mandatory conversion for every new incorporation or deed/OSS amendment effective June 15, 2026"
+          ],
+          [
+            "Processing Time Certainty (SLA)",
+            "Many permits lacked automatic deadlines",
+            "Explicit SLAs and the Positive Fictitious mechanism (Article 225)",
+            "Onshore KKPR assessments (25 business days) are issued automatically if the deadline lapses"
+          ],
+          [
+            "Violation Sanctions",
+            "Scattered across sectoral and legacy BKPM rules",
+            "6 tiers of administrative sanctions (Article 355) via OSS",
+            "Ranging from written warnings to revocation of NIB, Basic Requirements, PB, and PB-UMKU"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "Government Regulation (PP) No. 28 of 2025 officially repeals PP No. 5 of 2021 and took full effect in the OSS-RBA system on October 5, 2025, expanding the scope of Risk-Based Business Licensing (PBBR) from 16 to 22 sectors plus 4 non-OSS sectors. Since June 15, 2026, all new applications and business data amendments in OSS and AHU Online must convert business activity codes to KBLI 2025, which comprises 22 categories (A–V).",
+        "keyTakeaways": [
+          "Clarifies the sequence of the 4 Legal Layers: Basic Requirements (Persyaratan Dasar), Business Licensing (PB), PB-UMKU, and Transactional/Non-OSS Permits.",
+          "Locks in Service Level Agreements (SLAs) via the positive fictitious (deemed-approval) mechanism (Article 225) for Onshore Spatial Utilization Conformity (KKPR Darat, 25 business days) and Marine Spatial Utilization Conformity (KKPRL Laut, 31 days).",
+          "Grants exemptions from Basic Requirements for tenants of shared buildings/industrial estates (Article 13) and enables self-declaration for micro enterprises (Article 32).",
+          "Establishes a unified 6-tier administrative sanction framework enforced through OSS (Article 355)."
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "No. Pursuant to Article 549(b) and Article 550(a) of PP 28/2025, business licenses issued before June 5, 2025, as well as before June 15, 2026, remain valid. Conversion to KBLI 2025 is required when amending the deed of association, adding a new KBLI code, or expanding project locations.",
+          "question": "Do NIBs and business licenses issued prior to PP 28/2025 and KBLI 2025 automatically expire?"
+        },
+        {
+          "answer": "Only if the building management already holds valid and active master KKPR, Environmental Approval, PBG, and SLF permits (Article 13 of PP 28/2025). Request copies of these master permits before signing a lease agreement.",
+          "question": "Are all branch offices or office building tenants exempt from obtaining KKPR and PBG?"
+        },
+        {
+          "answer": "For Medium-High risk businesses, an \"unverified\" status is valid only for the preparation or construction stage. Commercial operations are permitted only after verification of technical standards in the relevant ministry portal is completed.",
+          "question": "Why does the Standard Certificate in OSS still show \"unverified\" (belum terverifikasi) even though the NIB has been issued?"
+        },
+        {
+          "answer": "BPOM, Medical Device (Alkes), and Postel product registrations fall under the PB-UMKU layer via OSS. Conversely, Import Approvals (PI), Export Approvals (PE), and Commodity Balances (Neraca Komoditas) are processed through SINSW–Sinas NK–INATRADE pursuant to Ministry of Trade Regulation (Permendag) No. 16/2025 as amended by No. 18/2026.",
+          "question": "Where do Import Approvals (PI) and BPOM product registrations sit within the PP 28/2025 framework?"
+        }
+      ],
+      "layerLabel": "Layer 1 · Macro & Regulatory Foundations",
+      "macroStats": [
+        {
+          "label": "PBBR & Non-OSS Sectors",
+          "value": "22+4"
+        },
+        {
+          "label": "KBLI 2025 Categories (A–V)",
+          "value": "22"
+        },
+        {
+          "label": "PKKPR SLA (Positive Fictitious)",
+          "value": "25 Days"
+        },
+        {
+          "label": "Administrative Sanctions (Art. 355)",
+          "value": "6 Tiers"
+        }
+      ],
+      "nextArticleTitle": "Layer 2: Comprehensive Breakdown of Import Licenses, API-U vs. API-P, PI & SINSW–CEISA 4.0",
+      "officialLinksLabels": [
+        "Official OSS-RBA Portal (BKPM)",
+        "JDIH BPK RI — Government Regulation No. 28 of 2025",
+        "JDIH BKPM — Ministry of Investment Reg. 5/2025 & 7/2026",
+        "Statistics Indonesia (BPS) — KBLI 2025 Release (PerBPS 7/2025)"
+      ],
+      "readTime": "14 Min Read",
+      "relatedSimulationLabel": "PT PMA Incorporation, KBLI 2025 & OSS-RBA Simulation",
+      "reviewer": "Regulatory Analysis Team, CV Alkanara (Est. 2015)",
+      "sections": [
+        {
+          "heading": "1. Why Government Regulation No. 28 of 2025 Reshapes the National Licensing Landscape",
+          "id": "mengapa-pp-28-2025",
+          "paragraphs": [
+            "Enacted and promulgated on June 5, 2025, Government Regulation (PP) No. 28 of 2025 ended the era of PP No. 5 of 2021, which for four years frequently encountered technical bottlenecks across ministries and regional governments. The four-month transition period concluded on October 5, 2025, coinciding with the entry into force of Ministry of Investment/BKPM Regulation (Permeninves/BKPM) No. 5 of 2025 (as amended by No. 7 of 2026).",
+            "The core reform of PP 28/2025 is clear: while the four-tier risk matrix remains intact, workflow certainty and statutory deadlines are electronically locked in via the positive fictitious (deemed-approval) mechanism, alongside system enhancements for micro enterprises under BKPM Circular Letter (SE BKPM) No. 1.S of 2026."
+          ]
+        },
+        {
+          "bullets": [
+            "Layer 1 — Basic Requirements (Persyaratan Dasar): Onshore/Marine Spatial Utilization Conformity (KKPR Darat/KKPRL Laut), Environmental Approval (Amdalnet), and Building Approval & Certificate of Worthiness (PBG & SLF via SIMBG).",
+            "Layer 2 — Business Licensing (Perizinan Berusaha / PB): Business Identification Number (NIB), Standard Certificate (Self-Declared / Verified), and License based on the 4 risk tiers.",
+            "Layer 3 — PB-UMKU: Product- or equipment-specific operational permits issued after PB approval (e-BPOM, Medical Device Registration/Regalkes, Postel/DJID, and OHS Equipment Certificates/Suket K3).",
+            "Layer 4 — Transactional & Non-OSS Permits: Import Approvals/Export Approvals/Commodity Balance (PI/PE/Neraca Komoditas) in SINSW–INATRADE, Trademarks at DJKI, as well as OJK/BI/Bappebti authorizations."
+          ],
+          "heading": "2. The 4-Layer Legal Architecture & Separation of Business Stages",
+          "id": "arsitektur-4-lapisan",
+          "paragraphs": [
+            "Articles 2 and 4 of PP 28/2025 structure licensing into 4 sequential layers and draw a strict distinction between the preparation stage (starting a business) and the operational/commercial stage (running a business):"
+          ]
+        },
+        {
+          "heading": "3. Expansion to 22 PBBR Sectors, 4 Non-OSS Sectors & 3 New OSS Subsystems",
+          "id": "perluasan-22-sektor",
+          "paragraphs": [
+            "PP 28/2025 expands OSS coverage from 16 to 22 PBBR sectors (15 primary sectors plus 7 additional sectors under Article 5(2)), while continuing to recognize 4 sectors outside OSS (OJK, Bank Indonesia, Bappebti Futures, and Bappebti Warehouse Receipt System/Auction Markets).",
+            "To support this integration, the OSS System has been expanded with three new subsystems so that Basic Requirements screening, technical ministry verification, and investment facilities operate within a single connected ecosystem."
+          ]
+        },
+        {
+          "heading": "4. Mandatory KBLI 2025 Transition: Impact of BPS Regulation No. 7/2025",
+          "id": "transisi-kbli-2025",
+          "paragraphs": [
+            "Issued under Statistics Indonesia (BPS) Regulation No. 7/2025 (adjusted by BPS Regulation No. 6/2026) in alignment with ISIC Revision 5, KBLI 2025 organizes business classifications into 22 categories (A–V). Since June 15, 2026, every new company incorporation or deed amendment must adopt 5-digit KBLI 2025 codes.",
+            "Watch out for split codes: for example, freight forwarding (SIUJPT) shifted from 52291 to 52311, and private security services (BUJP) shifted from 80100 to 80110."
+          ]
+        },
+        {
+          "heading": "5. Practical Breakthroughs: Article 13 Shared Buildings, Article 32 MSEs & Positive Fictitious Approval",
+          "id": "terobosan-pasal-13-225",
+          "paragraphs": [
+            "Tenants of office units, coworking spaces, or factory buildings within shared premises or industrial estates whose manager already holds master KKPR, Environmental Approval (PL), PBG, and SLF permits are exempt from re-applying for Basic Requirements (Article 13). Low-risk micro enterprises only need to submit a location self-declaration (Article 32), and delays in KKPR technical considerations beyond the SLA (25 business days onshore; 31 days marine) are resolved via positive fictitious deemed approval (Article 225)."
+          ]
+        },
+        {
+          "heading": "6. Supervision & Tiered Administrative Sanctions (Article 355)",
+          "id": "pengawasan-pasal-355",
+          "paragraphs": [
+            "Article 355 establishes six tiers of electronic administrative sanctions via OSS: (1) written warning, (2) temporary suspension of activities, (3) administrative fine, (4) coercive enforcement (daya paksa polisional), (5) revocation of specific licenses/certifications, and up to (6) revocation of Basic Requirements, PB/NIB, and PB-UMKU."
+          ]
+        }
+      ],
+      "slug": "bedah-tuntas-pp-28-2025-dan-transisi-kbli-2025",
+      "standfirst": "How Government Regulation (PP) No. 28 of 2025 expands OSS coverage to 22 PBBR sectors plus 4 non-OSS sectors, locks in SLAs through the positive fictitious (deemed-approval) mechanism, and mandates KBLI 2025 conversion effective June 15, 2026.",
+      "title": "Comprehensive Breakdown of GR (PP) No. 28 of 2025 & Mandatory KBLI 2025 Transition: The New Map of Risk-Based Business Licensing in OSS-RBA"
+    },
+    {
+      "caseStudy": {
+        "result": "All containers cleared via Green Line, secured Form E preferential tariffs, and gated out within the free-time window with zero demurrage.",
+        "rootCause": "The BMTB machinery had not undergone LS inspection at the loading port, the SIINas account was inactive for TPT Pertek, and the invoice descriptions risked triggering Red Line inspection and 400%–700% progressive storage surcharges.",
+        "scenario": "A PT PMA factory in Karawang ordered a 17-year-old used machinery line and textile raw materials (TPT) from China, nearly dispatching the vessel with only an NIB (API-P).",
+        "solutionSteps": [
+          "Placed a shipment hold while verifying BMTB age-group HS Codes and securing SIINas Pertek and PI in INATRADE.",
+          "Coordinated Surveyor inspection in China based on physical nameplate photos until the LS was issued.",
+          "Executed an H-5 Document Pre-Audit and Form E (ACFTA) validation prior to PIB submission in CEISA 4.0."
+        ],
+        "title": "Rescuing Production Machinery & Textile Raw Material Imports from Demurrage Risk"
+      },
+      "comparisonTable": {
+        "caption": "Map of the 6 Strategic Import Approval (PI) Commodity Groups",
+        "headers": [
+          "Commodity Group",
+          "Technical & System Requirements",
+          "Critical Field Verification Points"
+        ],
+        "rows": [
+          [
+            "PI Forestry Products",
+            "KLHK Recommendation, SVLK/Due Diligence, COO",
+            "Accuracy of 8-digit HS Code for processed timber"
+          ],
+          [
+            "PI Textiles & Textile Products (TPT)",
+            "Active SIINas account, Technical Consideration (Pertek) / Sinas NK",
+            "Fabric fiber composition & factory machine capacity"
+          ],
+          [
+            "PI Iron & Steel",
+            "Pertek / Sinas NK, Mill Test Certificate (MTC), SNI",
+            "Alignment of discharge port & MTC specs with Import Declaration (PIB)"
+          ],
+          [
+            "PI Used Machinery (BMTB)",
+            "API-P only, Pertek, Nameplate, Loading-port LS",
+            "Age ceiling for Group A/B/C must match Permendag 24/2025 Annex"
+          ],
+          [
+            "PI Horticulture",
+            "MoA RIPH, Sinas NK, Cold Storage",
+            "Seasonal quotas & Barantin Quarantine Prior Notice"
+          ],
+          [
+            "PI Tires",
+            "Pertek / Sinas NK, Size & type list, Mandatory SNI",
+            "Accuracy of tire dimensions and vehicle designation (passenger/commercial/heavy equipment)"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "Under Ministry of Trade Regulation (Permendag) No. 16 of 2025 as amended by Permendag No. 18 of 2026, import legality is divided into three layers: NIB functioning as API-U/API-P, Import Business Licensing (IT, IP, PI) in SINSW–INATRADE (not OSS PB-UMKU), and the Surveyor Report (LS). Status conversion operates strictly one way from API-U to API-P, and monthly realization reports must be filed by the 15th of each month—even for nil shipments.",
+        "keyTakeaways": [
+          "HS Code misclassification accounts for ~40% of clearance delays and triggers progressive Pelindo port storage surcharges of 400%–700%.",
+          "Imports of used capital goods/machinery (BMTB) are exclusive to API-P holders and closed to API-U importers.",
+          "Late filing of the 15th-of-month realization report triggers cross-period license freezes under Permendag 18/2026.",
+          "Ministry of Finance Regulation (PMK) No. 89/2026 provides Voluntary Declaration & Voluntary Payment mechanisms prior to customs audits."
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "No. Pursuant to Permendag 24/2025 as amended by 23/2026, BMTB imports are permitted solely for API-P holders (direct users, reconditioning, or remanufacturing companies) and may not be resold.",
+          "question": "Can a trading company (API-U) import used machinery for resale?"
+        },
+        {
+          "answer": "Reporting is mandatory even for nil shipments. Failure to file triggers written warnings up to suspension of import permits for similar commodities in subsequent periods (Permendag 18/2026).",
+          "question": "What happens if we forget to file the 15th-of-month import realization report when there were no shipments?"
+        },
+        {
+          "answer": "The most common causes are an invalid KSWP tax compliance status at the Directorate General of Taxes (Article 9 of Permendag 16/2025), an inactive or non-reporting quarterly SIINas account, or an NIB whose KBLI codes have not been converted to KBLI 2025.",
+          "question": "Why are PI applications frequently rejected in SINSW even when quotas appear available in INATRADE?"
+        },
+        {
+          "answer": "Use the Voluntary Declaration & Voluntary Payment scheme under PMK 89/2026 before a customs official issues an assessment or before a customs audit commences.",
+          "question": "When is the safest time to voluntarily correct declared import values or quantities?"
+        }
+      ],
+      "layerLabel": "Layer 2 · A-to-Z Single-Subject Analysis (Cluster 01)",
+      "macroStats": [
+        {
+          "label": "PI Review & Issuance SLA",
+          "value": "15+5 Days"
+        },
+        {
+          "label": "Monthly Realization Report Deadline",
+          "value": "15th"
+        },
+        {
+          "label": "Delays Caused by Wrong HS Code",
+          "value": "40%"
+        },
+        {
+          "label": "Progressive Storage Surcharge Risk",
+          "value": "400–700%"
+        }
+      ],
+      "nextArticleTitle": "Layer 3: Industry Playbook 2026 — Setting Up a PT PMA Manufacturing Plant A-to-Z",
+      "officialLinksLabels": [
+        "Indonesia National Single Window (INSW) Portal",
+        "Ministry of Trade INATRADE System",
+        "Ministry of Industry SIINas Portal",
+        "Directorate General of Customs and Excise (CEISA 4.0)"
+      ],
+      "readTime": "16 Min Read",
+      "relatedSimulationLabel": "Restricted Goods (Lartas) & Used Machinery (BMTB) Import Simulation",
+      "reviewer": "Customs & Trade Compliance Team, CV Alkanara (Est. 2015)",
+      "sections": [
+        {
+          "heading": "1. Three Layers of Import Legality That Are Frequently Confused",
+          "id": "tiga-lapisan-impor",
+          "paragraphs": [
+            "Article 3(1) of Permendag 16/2025 attaches the Importer Identification Number (API) function to the NIB, yet the NIB is merely Layer 1. For restricted/prohibited goods (Lartas), importers must secure IT/IP/PI (Layer 2) and a Surveyor Report (LS) at the country of loading (Layer 3) before the vessel departs."
+          ]
+        },
+        {
+          "heading": "2. The API-U vs. API-P Trap & One-Way Conversion Rule",
+          "id": "jebakan-api-u-vs-api-p",
+          "paragraphs": [
+            "API status conversion in OSS is strictly one-way from API-U (General Importer) to API-P (Producer Importer) and cannot be reversed. Goods imported under API-P are prohibited from being traded or resold, and imports of used machinery (BMTB) are open exclusively to API-P holders."
+          ]
+        },
+        {
+          "heading": "3. Why Import Permits Are Processed in SINSW–INATRADE, Not OSS PB-UMKU",
+          "id": "orkestrasi-sinsw-inatrade",
+          "paragraphs": [
+            "Pursuant to Article 135 of PP 28/2025, import permits and commodity balances are not OSS PB-UMKU. The data pipeline flows from OSS-RBA (valid NIB & Tax Compliance Status/KSWP) to SIINas/Ministry of Agriculture/Ministry of Environment & Forestry (Pertek), enters SINSW/Sinas NK, issues the PI in INATRADE, and is automatically pulled by CEISA 4.0 upon Import Declaration (PIB) submission."
+          ]
+        },
+        {
+          "heading": "4. The 15th-of-Month Reporting Mandate, 2026 LS Relaxation & Permendag 18/2026 Sanctions",
+          "id": "laporan-tgl-15-relaksasi-ls",
+          "paragraphs": [
+            "IT/IP/PI holders must submit realization reports by the 15th of the following month (including nil reports). Permendag 18/2026 tightens cross-period permit suspension sanctions for reporting failures, while introducing LS issuance relaxation where a vessel has already arrived before the PI validity period expires."
+          ]
+        },
+        {
+          "heading": "5. Customs Facilities Synergy, Self-Correction (PMK 89/2026) & H-5 Pre-Audit",
+          "id": "fasilitas-koreksi-pra-audit",
+          "paragraphs": [
+            "Leverage Bonded Zones (Kawasan Berikat), KITE, MITA/AEO, the Voluntary Declaration/Payment mechanism under PMK 89/2026 (effective February 9, 2027), and the H-5 Document Pre-Audit protocol (reconciling Invoice, Packing List, B/L, Form E, LS, and PI before vessel berthing) alongside PT Alkanara Pratama Logistik."
+          ]
+        }
+      ],
+      "slug": "bedah-tuntas-izin-impor-api-pi-insw",
+      "standfirst": "Understanding the three layers of import legality, the one-way API-U to API-P conversion trap, 6 strategic PI commodities including used machinery (BMTB), the 15th-of-month reporting obligation, and H-5 Pre-Audit.",
+      "title": "Comprehensive Breakdown of Import Licenses, API-U vs. API-P, Import Approvals (PI) & SINSW–CEISA 4.0 Orchestration"
+    },
+    {
+      "caseStudy": {
+        "result": "SIINas verification and line commissioning were completed on schedule with zero spatial planning rejections and no container holds at Tanjung Priok.",
+        "rootCause": "The investor initially intended to lease an older warehouse outside an Industrial Estate and assumed IDR 2.5 billion in paid-up capital was sufficient to import machinery immediately.",
+        "scenario": "A Chinese packaging manufacturing group invested IDR 18 billion in West Java, bringing in 6 new injection molding machines and 2 installation engineers.",
+        "solutionSteps": [
+          "Structured IDR 2.5B in paid-up capital with KBLI 2025 API-P and an investment plan >IDR 10B allocated to machinery and installation.",
+          "Redirected leasing to a ready-built factory inside a Cikarang/Karawang Industrial Estate for fast-track Detailed RKL-RPL approval.",
+          "Secured a BKPM Masterlist for the 6 new machines, completed H-5 Pre-Audit + Form E, and processed RPTKA via OSS for the 2 E23 engineers."
+        ],
+        "title": "Chinese PT PMA Plastic Packaging Plant Setup from Deed Incorporation to Line Commissioning"
+      },
+      "comparisonTable": {
+        "caption": "2026 PT PMA Manufacturing Plant Project Parameter Map",
+        "headers": [
+          "Project Component",
+          "Official Requirement / Figure",
+          "Portal & Legal Basis"
+        ],
+        "rows": [
+          [
+            "Paid-Up Capital vs. Investment",
+            "Min. paid-up IDR 2.5B (12 mos.); Total investment >IDR 10B/KBLI excl. land/buildings",
+            "OSS-RBA & AHU (Permeninves 5/2025 jo. 7/2026)"
+          ],
+          [
+            "Factory Location Mandate",
+            "Mandatory inside Industrial Estate (KI); or 9 exemptions (max. 5 business days)",
+            "OSS–SIINas (PP 20/2024 jo. Permenperin 37/2025)"
+          ],
+          [
+            "Spatial Planning Approval",
+            "RDTR Confirmation (1 day); Onshore PKKPR (25 business days, positive fictitious)",
+            "OSS–Gistaru (PP 28/2025 Art. 225)"
+          ],
+          [
+            "Environment & Parallel Pertek",
+            "Detailed RKL-RPL (KI); or UKL-UPL/AMDAL + parallel Pertek (19–33 days)",
+            "Amdalnet (Permen LH 22/2025 & PP 28/2025)"
+          ],
+          [
+            "Buildings & SIINas",
+            "PBG + SLF (5 yrs); SIINas verification max. 2x revisions @ 10 business days",
+            "SIMBG & SIINas (Permenperin 37/2025)"
+          ],
+          [
+            "Foreign Workforce (TKA)",
+            "RPTKA via OSS (Nov 23, 2026), DKPTKA US$100/mo, e-Visa E23/E28 to e-ITAS",
+            "OSS–TKA & Immigration (Law No. 27/2026)"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "Establishing a PT PMA manufacturing plant in 2026 requires sequential orchestration across eight government portals (AHU, OSS-RBA, Gistaru, Amdalnet, SIMBG, SIINas, SINSW–INATRADE, and Molina). Minimum paid-up capital for a PT PMA has been lowered to IDR 2.5 billion (locked for 12 months), yet the total investment plan must still exceed IDR 10 billion excluding land and buildings per 5-digit KBLI per location, and the plant must be situated inside an Industrial Estate unless qualifying for 9 exemptions.",
+        "keyTakeaways": [
+          "The legacy Industrial Business License (IUI) was revoked by Ministry of Industry Regulation (Permenperin) 37/2025 and replaced by an NIB + verified Standard Certificate/License integrated with SIINas.",
+          "Factories located within an Industrial Estate only need to prepare a Detailed RKL-RPL, significantly shortening environmental licensing timelines.",
+          "Expatriate Manpower Utilization Plans (RPTKA) have been processed via OSS since November 23, 2026 (DKPTKA fee of US$100/month).",
+          "Post-production compliance requires quarterly LKPM investment reports (synced with Coretax) and quarterly SIINas industrial data reports."
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "It is still mandatory. Permeninves 5/2025 jo. 7/2026 only reduced initial paid-up capital to a minimum of IDR 2.5 billion (locked for 12 months), whereas total planned investment must still exceed IDR 10 billion per 5-digit KBLI per location excluding land and buildings.",
+          "question": "If PT PMA paid-up capital is now only IDR 2.5 billion, does the factory no longer need an IDR 10 billion investment commitment?"
+        },
+        {
+          "answer": "In principle, no—unless it satisfies one of the 9 exemption criteria under Articles 16–17 of Permenperin 37/2025, verified through OSS within a maximum of 5 business days.",
+          "question": "May a new manufacturing plant lease a shophouse (ruko) or warehouse outside an Industrial Estate?"
+        },
+        {
+          "answer": "No. Since Permenperin 37/2025 took effect, the legacy IUI is no longer issued and has been replaced by an NIB plus a verified Standard Certificate or License via OSS–SIINas integration.",
+          "question": "Is the Industrial Business License (IUI) still issued for new factories?"
+        },
+        {
+          "answer": "Since November 23, 2026, RPTKA is processed via OSS with a DKPTKA fee of US$100/position/month. It should ideally be submitted at least 3–4 weeks prior to scheduled machinery arrival.",
+          "question": "How far in advance should RPTKA be submitted for overseas factory installation specialists?"
+        }
+      ],
+      "layerLabel": "Layer 3 · Industry Playbook & Cross-Sector Case Studies",
+      "macroStats": [
+        {
+          "label": "Min. Paid-Up Capital (12 Mos.)",
+          "value": "IDR 2.5B"
+        },
+        {
+          "label": "Investment Plan / KBLI",
+          "value": ">IDR 10B"
+        },
+        {
+          "label": "Cross-System Integration",
+          "value": "8 Portals"
+        },
+        {
+          "label": "DKPTKA / Position / Month",
+          "value": "US$100"
+        }
+      ],
+      "nextArticleTitle": "Layer 1: Comprehensive Breakdown of GR No. 28 of 2025 & Mandatory KBLI 2025 Transition",
+      "officialLinksLabels": [
+        "OSS-RBA Portal & BKPM Masterlist",
+        "National Industrial Information System (SIINas)",
+        "KLH/BPLH Amdalnet Portal",
+        "SIMBG Portal (PBG & SLF)",
+        "JDIH BPK — Ministry of Industry Reg. No. 37 of 2025"
+      ],
+      "readTime": "18 Min Read",
+      "relatedSimulationLabel": "New PT PMA Factory Setup Simulation (5 Control Tower Stages)",
+      "reviewer": "Investment, Industrial & Expatriate Setup Team, CV Alkanara (Est. 2015)",
+      "sections": [
+        {
+          "heading": "Stage 1: Entity Structuring, KBLI 2025 & Capital Engineering (Weeks 1–3)",
+          "id": "tahap-1-badan-usaha",
+          "paragraphs": [
+            "A PT PMA must have at least 2 shareholders, prohibits nominee arrangements, and since June 15, 2026 must use KBLI 2025 codes. Designate the NIB as API-P, ensure minimum paid-up capital of IDR 2.5 billion remains locked for 12 months, and structure an investment plan exceeding IDR 10 billion per KBLI excluding land and buildings."
+          ]
+        },
+        {
+          "heading": "Stage 2: Location Screening, Industrial Estate & KKPR Spatial Approval (Weeks 3–6)",
+          "id": "tahap-2-lokasi-kkpr",
+          "paragraphs": [
+            "Factories must be located inside an Industrial Estate unless qualifying under one of the 9 exemption criteria in Permenperin 37/2025 (including 142 KBLI entries in Annex III). Exemption screening is completed before the KKPR process (1 day for RDTR areas; 25 business days positive fictitious for non-RDTR PKKPR)."
+          ]
+        },
+        {
+          "heading": "Stage 3: Parallel Environmental Approvals (Amdalnet) & Building Permits (SIMBG) (Months 2–5)",
+          "id": "tahap-3-lingkungan-bangunan",
+          "paragraphs": [
+            "Factories inside an Industrial Estate only need a Detailed RKL-RPL. For standalone sites, Technical Approvals (Pertek) for Wastewater (BMAL), Emissions, and Traffic Impact (Andalalin) are processed in parallel with UKL-UPL/AMDAL—while on-site hazardous waste storage only requires a Hazardous Waste Storage Technical Details document (Rintek TPS B3). Construction requires a PBG before breaking ground and an SLF before operations."
+          ]
+        },
+        {
+          "heading": "Stage 4: Imported Machinery Procurement (BKPM Masterlist / BMTB) & H-5 Pre-Audit (Months 3–6)",
+          "id": "tahap-4-pengadaan-mesin",
+          "paragraphs": [
+            "New machinery can leverage import duty exemptions under the BKPM Masterlist via OSS, whereas used machinery follows the BMTB track (API-P, Pertek, PI, and loading-port LS). All machinery shipments must undergo an H-5 Document Pre-Audit."
+          ]
+        },
+        {
+          "heading": "Stage 5: SIINas Verification (IUI Replacement), OHS Inspection & Foreign Specialists (Months 5–7)",
+          "id": "tahap-5-siinas-k3-tka",
+          "paragraphs": [
+            "Activate the SIINas account for Standard Certificate/License verification (limit of 2 revisions at 10 business days each), complete OHS inspections (riksa uji K3) for production machinery, boilers, and forklifts with a certified PJK3, and submit RPTKA applications for foreign specialists via OSS (Law 27/2026) leading to e-Visa E23 and e-ITAS."
+          ]
+        },
+        {
+          "heading": "Stage 6: Ongoing Post-Production Compliance (Month 7 & Beyond)",
+          "id": "tahap-6-kepatuhan-berkelanjutan",
+          "paragraphs": [
+            "Maintain quarterly LKPM filings (synced with DJP Coretax), quarterly SIINas industrial data reports (April 10, July 10, October 10, January 10), semi-annual RKL-RPL reports, December Mandatory Manpower Reporting (WLKP), and compliance with Government Regulation on Personal Data Protection (PP PDP) No. 33/2026 prior to January 16, 2027. Plants inactive for 3 consecutive years risk license revocation (Article 21 of Permenperin 37/2025)."
+          ]
+        }
+      ],
+      "slug": "playbook-mendirikan-pabrik-manufaktur-pt-pma",
+      "standfirst": "A complete six-stage roadmap for establishing a PT PMA factory across 8 government portals—from IDR 2.5B vs. >IDR 10B capital structuring, Industrial Estate screening, Amdalnet, and Masterlist to SIINas & RPTKA via OSS.",
+      "title": "Industry Playbook 2026: A-to-Z Guide to Establishing a PT PMA Manufacturing Plant in Indonesia from Scratch to Commercial Production"
+    }
+  ],
+  "roadmap68": [
+    {
+      "num": 1,
+      "title": "Comprehensive Breakdown of GR (PP) No. 28 of 2025 & Mandatory KBLI 2025 Transition"
+    },
+    {
+      "num": 2,
+      "title": "Master Map of Export–Import Trade Governance, INSW, Sinas NK & CEISA 4.0"
+    },
+    {
+      "num": 3,
+      "title": "Foreign Direct Investment (PT PMA) Landscape & LKPM–Coretax Synchronization"
+    },
+    {
+      "num": 4,
+      "title": "Architecture of Basic Requirements: Spatial Planning (KKPR/KKPRL) & Buildings (PBG/SLF)"
+    },
+    {
+      "num": 5,
+      "title": "Industrial Sector Reform Post-Permenperin 37/2025 & SIINas"
+    },
+    {
+      "num": 6,
+      "title": "Amdalnet Environmental Approval Integration System & Hazardous Waste (B3) Management"
+    },
+    {
+      "num": 7,
+      "title": "Consumer Product Compliance Map: BPOM, Medical Devices, Halal 2028, SNI & K3L"
+    },
+    {
+      "num": 8,
+      "title": "Trade Distribution, Legal Metrology & Intellectual Property Protection Regulations"
+    },
+    {
+      "num": 9,
+      "title": "Digital Economy Governance: Komdigi PSE, Postel/DJID & Geospatial"
+    },
+    {
+      "num": 10,
+      "title": "Manpower Compliance, Factory OHS Inspection (Riksa Uji K3) & Expatriate Immigration (Law 27/2026)"
+    },
+    {
+      "num": 11,
+      "title": "Risk-Based Licensing in Natural Resources, Quarantine & Tourism Sectors"
+    },
+    {
+      "num": 12,
+      "title": "Strategic Sector Regulations: ESDM Mining, BAPETEN Radiation & Maritime Logistics"
+    },
+    {
+      "num": 13,
+      "title": "Special Sector Governance: Vocational Institutions (LPK), Police-Regulated Security Services (BUJP) & Cooperatives"
+    },
+    {
+      "num": 14,
+      "title": "Non-OSS Licensing Ecosystem (OJK, BI, Bappebti), TP Doc & Personal Data Protection Reg. (PP PDP 33/2026)"
+    },
+    {
+      "num": 15,
+      "title": "Positive Fictitious Approval & Licensing SLAs under PP 28/2025"
+    },
+    {
+      "num": 16,
+      "title": "Supervision Mechanisms & Article 355 Administrative Sanctions"
+    },
+    {
+      "num": 17,
+      "title": "API-U vs. API-P, Import Approvals (PI) & the 15th-of-Month Reporting Mandate under Permendag 18/2026"
+    },
+    {
+      "num": 18,
+      "title": "Import Approvals (PI) for Forestry, Textiles (TPT), Iron & Steel, Horticulture & Tires"
+    },
+    {
+      "num": 19,
+      "title": "Used Machinery Imports (BMTB) under Permendag 24/2025 jo. 23/2026"
+    },
+    {
+      "num": 20,
+      "title": "Commodity Balance (Sinas NK) & Annual Import Quotas"
+    },
+    {
+      "num": 21,
+      "title": "Fiscal Customs Facilities (Bonded Zones, Bonded Logistics Centers/PLB, KITE)"
+    },
+    {
+      "num": 22,
+      "title": "Non-Fiscal Customs Facilities (MITA & AEO) and Voluntary Self-Correction under PMK 89/2026"
+    },
+    {
+      "num": 23,
+      "title": "Advance Classification Ruling (PKSI), e-SKA/COO & the H-5 Pre-Audit Strategy"
+    },
+    {
+      "num": 24,
+      "title": "Separating IDR 2.5B Paid-Up Capital vs. >IDR 10B Investment Plan in PT PMA"
+    },
+    {
+      "num": 25,
+      "title": "BKPM Masterlist Import Duty Exemption Facility for Machinery"
+    },
+    {
+      "num": 26,
+      "title": "Foreign Representative Office (KPPA) vs. PT PMA & Statutory Financial Audit Obligations"
+    },
+    {
+      "num": 27,
+      "title": "RDTR Confirmation vs. Onshore PKKPR & Marine KKPRL"
+    },
+    {
+      "num": 28,
+      "title": "SIMBG PBG & SLF and the Article 13 Shared-Building Tenant Exemption"
+    },
+    {
+      "num": 29,
+      "title": "Construction Business Entity Certification (SBUJK), Skilled Engineer Certification (SKK) & Foreign Construction Reps (BUJKA)"
+    },
+    {
+      "num": 30,
+      "title": "Abolition of Legacy IUI & Standard Certificate Verification in SIINas"
+    },
+    {
+      "num": 31,
+      "title": "9 Exemptions for Locating Outside Industrial Estates (SKPBKI & Annex III)"
+    },
+    {
+      "num": 32,
+      "title": "Domestic Component Level (TKDN) Certification under Permenperin 35/2025 & Self-Declare Track"
+    },
+    {
+      "num": 33,
+      "title": "Screening for AMDAL, UKL-UPL, SPPL & Detailed RKL-RPL"
+    },
+    {
+      "num": 34,
+      "title": "Parallel Processing of 4 Technical Approval (Pertek) Types & Operational Worthiness Certificate (SLO) Issuance"
+    },
+    {
+      "num": 35,
+      "title": "Hazardous Waste Storage Technical Details (Rintek TPS B3) vs. B3 Management Technical Approval (Pertek)"
+    },
+    {
+      "num": 36,
+      "title": "Processed Food (MD/ML) & Cosmetics BPOM Registration under PP 15/2026 Fee Schedule"
+    },
+    {
+      "num": 37,
+      "title": "Ministry of Health Medical Device Marketing Authorization & CDAKB/CPAKB Facility Certificates"
+    },
+    {
+      "num": 38,
+      "title": "BPJPH Mandatory Halal Phasing under PP 40/2026 through October 2028"
+    },
+    {
+      "num": 39,
+      "title": "132 Mandatory SPPT SNI/NPB Products & 42 K3L Goods under Permendag 33/2025"
+    },
+    {
+      "num": 40,
+      "title": "Distributor License (STP), Franchise Registration (STPW) & Warehouse Registration Certificate (TDG)"
+    },
+    {
+      "num": 41,
+      "title": "Foreign Trade Representative Offices (KP3A & E-Commerce SIUP3A)"
+    },
+    {
+      "num": 42,
+      "title": "DJKI Trademark Registration (First-to-File) & New Fee Schedule under PP 30/2026"
+    },
+    {
+      "num": 43,
+      "title": "Komdigi Private-Scope Electronic System Operator (PSE) Registration & Access-Block Mitigation"
+    },
+    {
+      "num": 44,
+      "title": "Postel/DJID Wireless Device Certification & QR Labeling"
+    },
+    {
+      "num": 45,
+      "title": "Telecommunications Services & Geospatial Information Business Licensing"
+    },
+    {
+      "num": 46,
+      "title": "RPTKA Approval via OSS Post-Law 27/2026 & DKPTKA Fees"
+    },
+    {
+      "num": 47,
+      "title": "e-Visa E23/E28 to e-ITAS Workflow"
+    },
+    {
+      "num": 48,
+      "title": "Mandatory Manpower Reporting (WLKP) & OHS Worthiness Certificates (Suket K3) for Heavy Equipment & Factories"
+    },
+    {
+      "num": 49,
+      "title": "Fertilizer & Pesticide Marketing Authorization (PP 7/2026) and Barantin Quarantine Procedures"
+    },
+    {
+      "num": 50,
+      "title": "Small-Island Marine Space Utilization Licensing (P3K) & Forestry Concession Licensing (PBPH)"
+    },
+    {
+      "num": 51,
+      "title": "Tourism Business Standard Certificates under Permenpar 6/2025"
+    },
+    {
+      "num": 52,
+      "title": "Mining Business License (IUP) & Mining Services License (IUJP) under PP 39/2025 & Permen ESDM 7/2026"
+    },
+    {
+      "num": 53,
+      "title": "BAPETEN Medical & Industrial Radiation Source Utilization Licensing"
+    },
+    {
+      "num": 54,
+      "title": "Freight Forwarding (SIUJPT, KBLI 52311), Sea Freight (SIUPAL, GT 175) & SPIONAM Hazardous Goods Transport Permits"
+    },
+    {
+      "num": 55,
+      "title": "Establishing a Job Training Institute (LPK, KBLI 78421) vs. Course Institute (LKP) & Ministry of Manpower VIN Certification"
+    },
+    {
+      "num": 56,
+      "title": "Private Security Agency Operational Permit (SIO BUJP, KBLI 80110, Police BOS) & Closed-Loop vs. Open-Loop Cooperatives"
+    },
+    {
+      "num": 57,
+      "title": "OJK SPRINT, Bank Indonesia Payment Service Provider (PJP) Package (PBI 10/2025) & Bappebti SRG Warehouses"
+    },
+    {
+      "num": 58,
+      "title": "Transfer Pricing Documentation (TP Doc, PMK 172/2023) & PP PDP 33/2026 Compliance Before January 2027"
+    },
+    {
+      "num": 59,
+      "title": "PT PMA Manufacturing Playbook: Building a New PT PMA Factory from Scratch to Commercial Production"
+    },
+    {
+      "num": 60,
+      "title": "Import & Supply Chain Playbook: Anti-Demurrage China–Indonesia Commercial Import Corridor"
+    },
+    {
+      "num": 61,
+      "title": "Foreign FMCG & F&B Playbook: Exporting Food, Beverage & Cosmetic Products to Indonesia"
+    },
+    {
+      "num": 62,
+      "title": "Medical Devices Playbook: Establishing a PT PMA Medical Device Distributor & Hospital Product Registration"
+    },
+    {
+      "num": 63,
+      "title": "Tech & SaaS Playbook: Foreign Digital Platform Expansion (PSE, PDP & Digital Taxes)"
+    },
+    {
+      "num": 64,
+      "title": "Construction & EPC Playbook: BUJKA Qualification, SBUJK, Foreign Specialists & Project Equipment Imports"
+    },
+    {
+      "num": 65,
+      "title": "Logistics & Shipping Playbook: Establishing Freight Forwarding (SIUJPT) & Shipping Lines (SIUPAL)"
+    },
+    {
+      "num": 66,
+      "title": "Tourism & Property Playbook: Developing PT PMA Resorts & Hotels in Coastal/Small-Island Zones (P3K)"
+    },
+    {
+      "num": 67,
+      "title": "Mining & Energy Playbook: Mining Services Contractors (IUJP) & Environmental/B3 Compliance"
+    },
+    {
+      "num": 68,
+      "title": "Fintech & Payments Playbook: Licensing Structuring under OJK SPRINT & Bank Indonesia PJP"
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+[
+  {
+    "code": "01",
+    "complexity": "高 • 5 阶段中控塔（Control Tower）",
+    "focusSummary": "依据贸易部长条例第 16/2025 号（经第 18/2026 号修订）、Sinas NK 及 H-5 装运前预审的全流程进口路径，规避红色通道查验及滞箱费（Demurrage）。",
+    "relatedClusterLabel": "集群 01：进出口、Lartas 管制与海关合规",
+    "steps": [
+      {
+        "checklist": [
+          "NIB 处于有效状态，且已载明与进口商品对应的 KBLI 2025 行业代码",
+          "API-P 或 API-U 状态已在 OSS-RBA 系统中完成核验",
+          "在税务总局 Coretax DJP 系统中纳税人状态确认（KSWP）有效"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "可进入 HS 编码核定与 PKSI 预归类阶段",
+            "id": "api-p",
+            "label": "API-P（生产商 / 直接最终用户）",
+            "outcomeText": "符合申请工业部技术考量意见书（Pertek）及二手设备（BMTB）或自用工业原材料进口许可证（PI）的法定条件。",
+            "outcomeTitle": "二手设备（BMTB）及自用原材料合法通道"
+          },
+          {
+            "extraSla": "若需进口 BMTB，须将资质转换为 API-P（不可逆单向变更）",
+            "id": "api-u",
+            "label": "API-U（通用 / 贸易型进口商）",
+            "outcomeText": "API-U 仅获准进口用于商业贸易的全新货物。使用 API-U 申请二手设备（BMTB）进口许可证（PI）将被系统自动驳回。",
+            "outcomeTitle": "BMTB 监管阻断预警"
+          }
+        ],
+        "decisionPrompt": "请选择贵司的进口商识别号（API）类型：",
+        "narrative": "在向境外供应商下达订单前，务必确认贵司商业识别号（NIB）下的进口商识别号（API）类型准确无误。自贸易部长条例第 16/2025 号施行起，API 状态变更仅支持单向转换（API-U 转为 API-P），且 API-U 严禁进口二手设备（BMTB）。",
+        "num": "01",
+        "redFlag": "通用/贸易型进口商识别号（API-U）严禁进口非全新资本货物（BMTB / 二手设备）。须以直接最终用户身份使用生产型进口商识别号（API-P）。",
+        "regulation": "贸易部长条例第 16/2025 号（经第 18/2026 号修订）• 政府条例第 28/2025 号",
+        "shortLabel": "API 资质校验",
+        "sla": "1–3 个工作日（KBLI 2025 与纳税人状态 KSWP 核验）",
+        "title": "第 1 阶段 — 身份核验与进口商识别号（API）状态确认（OSS-RBA）"
+      },
+      {
+        "checklist": [
+          "已在 INSW 系统核验确认的 8 位 BTKI HS 编码清单",
+          "设备/产品的技术规格书、目录及宣传手册",
+          "海关总署（DJBC）出具的 PKSI 预归类批复函（适用于复杂规格商品）"
+        ],
+        "narrative": "HS 编码归类错误是导致港口清关延误（占比高达 40%）的首要原因。针对新型工业设备或规格复杂的货物，建议预先申请进口前商品归类决定（PKSI），以免日后产生税率争议及海关补税罚单（Notul）。",
+        "num": "02",
+        "redFlag": "切勿直接沿用境外供应商提供的估算 HS 编码；BTKI 编码哪怕仅差 1 位数字，都可能使货物从非管制类变为强制要求 PI 与 LS 的管制商品。",
+        "regulation": "印尼关税税则 BTKI 2022/2026 • 海关总署（DJBC）PKSI 规定",
+        "shortLabel": "HS 编码与 PKSI",
+        "sla": "1 天（INSW Lartas 管制查询）• 30 天（DJBC PKSI 正式批复）",
+        "title": "第 2 阶段 — 8 位 HS 编码核定与进口前商品预归类 PKSI（CEISA / INSW）"
+      },
+      {
+        "checklist": [
+          "SIINas 账户处于活跃状态且最近一季度工业报告已合规申报",
+          "已在 Sinas NK 提交年度需求计划（针对强制纳入商品供需平衡的商品）",
+          "工业部技术考量意见书（Pertek）已电子签发"
+        ],
+        "narrative": "根据第 28/2025 号政府条例第 135 条，进口许可不属于 OSS 中的商业活动支持许可（PB-UMKU）。钢铁、纺织及纺织品（TPT）、轮胎及二手设备（BMTB）等战略性商品，在获批进口许可前，须先在 SIINas 取得工业部技术考量意见书（Pertek）或在 Sinas NK 提交年度需求计划。",
+        "num": "03",
+        "redFlag": "在 Sinas NK 配额及 Pertek 正式获批前，切勿签署发运船期（Shipment）；若货物在未取得 PI 的情况下先行发运，将面临退运（Re-export）或销毁风险。",
+        "regulation": "第 28/2025 号政府条例第 135 条 • 工业部各行业部门规章",
+        "shortLabel": "Pertek 与 Sinas NK",
+        "sla": "5–14 个工作日（Pertek 及商品供需平衡配额核验）",
+        "title": "第 3 阶段 — 工业部技术考量（Pertek）与商品供需平衡配额（Sinas NK）"
+      },
+      {
+        "checklist": [
+          "已在 INATRADE 激活并关联至 SINSW 的有效进口许可证（PI）",
+          "设备物理铭牌高清照片（确认机龄符合法规上限）",
+          "由 KSO Sucofindo / Surveyor Indonesia 在装运国出具的检验报告（LS）"
+        ],
+        "narrative": "Pertek 数据通过电子方式推送至 SINSW–INATRADE 后，系统即签发进口许可证（PI）。针对二手设备（BMTB）及须经技术核验的商品（纺织品 TPT、钢铁、轮胎等），须在船舶离港前由装运国指定检验机构完成实物核验并出具检验报告（LS）。",
+        "num": "04",
+        "redFlag": "就二手设备（BMTB）而言，设备机龄依据机身物理铭牌（Nameplate）计算，而非商业发票年份。根据贸易部长条例第 18/2026 号，只要船舶在 PI 有效期届满前抵达目的港，仍可补签 LS。",
+        "regulation": "贸易部长条例第 18/2026 号（LS 政策放宽）",
+        "shortLabel": "PI 与装船前检验（LS）",
+        "sla": "3–5 个工作日（PI 审批）• 5–7 天（装运国 LS 检验核实）",
+        "title": "第 4 阶段 — 进口许可证（PI）签发与装船前检验报告（LS）"
+      },
+      {
+        "checklist": [
+          "商业发票、装箱单、提单 B/L、原产地证 COO/Form E、LS 与 PI 一致性预审（H-5）",
+          "提交 PIB 并通过 MPN G3 电子缴款码（e-Billing）缴纳税费（零加价）",
+          "SPPB 放行单已签发，且已登记次月 15 日实绩报告申报提醒"
+        ],
+        "narrative": "在船舶靠泊前五天（H-5），对全套单证（商业发票、装箱单、提单 B/L、Form E/原产地证 COO、LS、PI）进行合规预审后再向 CEISA 4.0 提交 PIB 报关，以确保在绿色通道顺利签发货物放行通知（SPPB）。货物放行后，进口商须最迟于次月 15 日前申报进口实绩报告。",
+        "num": "05",
+        "redFlag": "根据贸易部长条例第 18/2026 号，未按期于每月 15 日前提交实绩报告将直接触发同一商品进口许可的冻结，即便此前所持有的 PI 已届满失效亦然。如需更正申报，请依据第 89/2026 号财政部长条例适用主动申报/补税机制（Voluntary Declaration/Payment）。",
+        "regulation": "贸易部长条例第 18/2026 号 • 财政部长条例第 89/2026 号",
+        "shortLabel": "H-5 预审与 PIB 清关",
+        "sla": "H-5 单证预审 • 实绩报告最迟于次月 15 日前提交",
+        "title": "第 5 阶段 — 靠泊前 H-5 预审、进口报关单（PIB）及每月 15 日履约报告"
+      }
+    ],
+    "title": "限制与禁止类商品（Lartas）及二手设备（BMTB）进口合规模拟",
+    "totalTime": "14–30 个工作日（装运前至放行通知 SPPB）"
+  },
+  {
+    "code": "02",
+    "complexity": "高 • 5 阶段中控塔（Control Tower）",
+    "focusSummary": "依据第 28/2025 号政府条例、投资部条例第 5/2025 号（经第 7/2026 号修订）及工业部条例第 37/2025 号，梳理外商投资者从公证章程到工厂投产的完整合规顺序。",
+    "relatedClusterLabel": "集群 02：PT PMA 设立与外商投资合规",
+    "steps": [
+      {
+        "checklist": [
+          "至少 2 名股东（严禁签署任何名义代持协议）",
+          "选用 5 位 KBLI 2025 行业代码（统计局条例第 7/2025 号）",
+          "实缴资本不低于 25 亿印尼盾 + 按每个 KBLI/地点计算投资计划大于 100 亿印尼盾"
+        ],
+        "narrative": "外商投资企业（PT PMA）须至少拥有 2 名股东，仅限大型企业规模，且严禁采用名义代持协议（Nominee）。务必选用 KBLI 2025 标准行业分类代码，并通过税务总局 Coretax DJP 门户办理企业税号（NPWP）。",
+        "num": "01",
+        "redFlag": "每家公司的最低认缴及实缴注册资本为 25 亿印尼盾（须留存 12 个月），但按每个地点、每个 5 位 KBLI 行业代码计算，不含土地与建筑物的最低投资计划承诺仍须超过 100 亿印尼盾。",
+        "regulation": "投资部/BKPM 条例第 5/2025 号（经第 7/2026 号修订，第 26 条）",
+        "shortLabel": "章程与 PMA 资本",
+        "sla": "3–7 个工作日（章程公证、司法部批文 SK 及 Coretax 税号）",
+        "title": "第 1 阶段 — 股权架构、KBLI 2025 与公司公证章程（AHU Online）"
+      },
+      {
+        "checklist": [
+          "土地权属/租赁证明及 SHP 多边形地理坐标文件",
+          "工业园区管理方出具的入园证明，或符合 9 项豁免标准的证明文件",
+          "已从 OSS-RBA 取得 KKPR 确认函或 PKKPR 空间规划许可"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "大幅缩短环境审批周期",
+            "id": "dalam-ki",
+            "label": "位于工业园区（Kawasan Industri）内",
+            "outcomeText": "完全符合工业用地法定选址要求，仅需编制详细环境管理与监测计划（RKL-RPL Rinci），并通过 Amdalnet 经由园区管理方核准即可。",
+            "outcomeTitle": "快速通道（KKPR 与详细环境管理监测计划 RKL-RPL Rinci）"
+          },
+          {
+            "extraSla": "空间规划筛查与 PKKPR 审批需 25 个工作日",
+            "id": "luar-ki",
+            "label": "位于工业园区外",
+            "outcomeText": "在签发 PKKPR 前，须证明符合豁免条件（例如属于附件三原材料/特殊区位 KBLI 清单，或属于无需环评 AMDAL 的中型工业）。",
+            "outcomeTitle": "须通过第 37/2025 号工业部条例 9 项标准筛查"
+          }
+        ],
+        "decisionPrompt": "请选择贵司 PT PMA 工厂的拟定选址类型：",
+        "narrative": "针对制造业项目，印尼法律强制要求工厂须设于工业园区（Kawasan Industri）内。仅当项目符合工业部条例第 37/2025 号规定的 9 项豁免标准（含附件三所列 142 项特定原材料/特殊区位 KBLI 条目）时，方可获准在工业园区外设厂。",
+        "num": "02",
+        "redFlag": "在通过工业部条例第 37/2025 号规定的 9 项豁免标准筛查及 RDTR 规划校验前，切勿购买或承租工业园区外的工业用地。",
+        "regulation": "工业部条例第 37/2025 号 • 第 28/2025 号政府条例",
+        "shortLabel": "选址与 KKPR",
+        "sla": "1 天（具备详细空间规划 RDTR 的 KKPR）• 25 个工作日（非 RDTR 区域 PKKPR，适用默示批准制度）",
+        "title": "第 2 阶段 — 选址筛查：工业园区内 vs 园区外豁免及空间规划合规确认（KKPR）"
+      },
+      {
+        "checklist": [
+          "环境评估等级筛查：SPPL / UKL-UPL（PKPLH） / AMDAL（SKKL） / RKL-RPL Rinci",
+          "并行提交废水、废气排放及交通影响（Andalalin）Pertek 申请（如属强制要求）",
+          "危废暂存设施技术细则（Rintek TPS Limbah B3）已整合申报"
+        ],
+        "narrative": "自第 28/2025 号政府条例实施以来，废水排放、大气废气排放及交通影响评估（Andalalin）的技术考量（Pertek）可与 UKL-UPL 或 AMDAL 在 Amdalnet 平台并行办理；而对于仅暂存自身生产产生的危险废物（B3），只需编制危废暂存技术细则（Rintek TPS B3），无需申办 Pertek。",
+        "num": "03",
+        "redFlag": "工厂若仅临时贮存自身生产活动产生的危险废物（Limbah B3），无需办理危废 Pertek 及运营合规证书（SLO），仅须办理 Rintek TPS B3。",
+        "regulation": "第 28/2025 号政府条例 • 环境部（KLH/BPLH）一站式服务 PTSP",
+        "shortLabel": "Amdalnet 与环保 Pertek",
+        "sla": "14–90 个工作日（RKL-RPL Rinci / UKL-UPL / AMDAL 并行审批）",
+        "title": "第 3 阶段 — 环境许可与并行技术考量审批（Amdalnet）"
+      },
+      {
+        "checklist": [
+          "已在 SIMBG 取得建筑工程许可（PBG）",
+          "全新机器设备清单（BKPM Masterlist）已在装船发运前获批",
+          "施工现场职业安全健康（K3）合规落实"
+        ],
+        "narrative": "在新建或改扩建厂房动工前，须通过 SIMBG 系统取得建筑工程许可（PBG）。在厂房建设期内，您可通过 OSS 设施子系统申请投资部（BKPM）Masterlist 设备免税清单，以享受全新生产机器及设备的进口关税减免。",
+        "num": "04",
+        "redFlag": "BKPM Masterlist 进口关税减免优惠仅适用于在建设期或扩建期内进口的全新机器与设备，不适用于二手设备。",
+        "regulation": "第 28/2025 号政府条例 • BKPM Masterlist 实施指南",
+        "shortLabel": "建筑许可 PBG 与免税清单",
+        "sla": "28 个工作日（PBG 审批）• 14 个工作日（新设备 Masterlist 审批）",
+        "title": "第 4 阶段 — 厂房建设（SIMBG PBG）与机器进口免税清单（Masterlist）"
+      },
+      {
+        "checklist": [
+          "已在 SIMBG 取得建筑功能合格证（SLF）",
+          "SIINas 账户处于活跃状态，且标准证书/许可证已通过核验",
+          "已建立季度 LKPM 报告（与 Coretax 同步）及 SIINas 报告按期申报机制"
+        ],
+        "narrative": "旧版工业营业执照（IUI）已被第 37/2025 号工业部条例废止。新设工厂须注册 SIINas 账户、取得建筑物功能合格证（SLF）、完成标准证书/许可证的核验（材料补正最多允许 2 次，每次 10 个工作日），并按季度提交 LKPM 投资实绩报告及 SIINas 工业报告。",
+        "num": "05",
+        "redFlag": "SIINas 核验材料的补正上限为 2 次、每次 10 个工作日；此外，若工厂连续 3 年未开展实质性生产经营活动，其工业许可可被依法吊销（第 21 条）。",
+        "regulation": "第 37/2025 号工业部条例第 13 条与第 21 条 • OSS LKPM 制度",
+        "shortLabel": "SIINas、SLF 与 LKPM",
+        "sla": "每轮核验 10 个工作日 • 按季度定期申报",
+        "title": "第 5 阶段 — SIINas 核验、建筑功能合格证（SLF）及持续性季度申报"
+      }
+    ],
+    "title": "外商投资企业（PT PMA）设立与新建工厂全流程模拟（从上游到下游）",
+    "totalTime": "3–6 个月（公司章程公证至 SIINas 与建筑功能合格证 SLF）"
+  },
+  {
+    "code": "03",
+    "complexity": "中–高 • 5 阶段中控塔（Control Tower）",
+    "focusSummary": "食品、化妆品、医疗器械及强制性 SNI 产品出口商与生产商的法定合规顺序，避免产品被禁止上市流通。",
+    "relatedClusterLabel": "集群 06：卫生、BPOM、清真 Halal、强制性 SNI 与 K3L",
+    "steps": [
+      {
+        "checklist": [
+          "已在 DJKI 商标数据库完成近似商标检索",
+          "明确商品/服务国际分类（尼斯分类 Nice Classification）",
+          "已取得 DJKI 商标申请受理通知书或注册证书"
+        ],
+        "narrative": "无论是外国品牌还是本土品牌方，最常犯的错误是在尚未向 DJKI 申请商标前就先行办理 BPOM 或 SPPT SNI 认证。印尼实行“先申请原则”（First-to-File）：谁先提交申请，谁就享有合法商标权。",
+        "num": "01",
+        "redFlag": "根据第 30/2026 号政府条例（2026 年 8 月起生效），商标 PNBP 官方规费标准为一般企业 280 万印尼盾/类、中小微企业（UMK）50 万印尼盾/类。办理 SNI 认证或特许经营备案前必须先具备商标申请证明。",
+        "regulation": "2026 年第 30 号政府条例（商标非税收入 PNBP 费率）",
+        "shortLabel": "DJKI 商标注册",
+        "sla": "1 天（受理回执）• 约 9 个月（商标注册证书）",
+        "title": "第 1 阶段 — 在知识产权总局（DJKI）优先办理商标申请（先申请原则）"
+      },
+      {
+        "checklist": [
+          "厂房/仓库平面布局图及卫生消毒/分销 SOP 规程",
+          "已取得 CPPOB/GMP 或 CDAKB/CPAKB 认证证书"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "进入 e-BPOM MD/ML 产品注册阶段",
+            "id": "pangan-kosmetik",
+            "label": "加工食品 / 化妆品（BPOM 管辖）",
+            "outcomeText": "须取得当地药监局（Balai POM）的场地推荐意见；若为进口产品，须提供经海牙认证（Apostille）的境外 GMP/自由销售证明（CFS）。",
+            "outcomeTitle": "CPPOB / GMP 场地审核与地方药监局（Balai POM）核查"
+          },
+          {
+            "extraSla": "进入卫生部 Regalkes 系统注册阶段",
+            "id": "alkes-pkrt",
+            "label": "医疗器械 / 家用卫生用品 PKRT（卫生部管辖）",
+            "outcomeText": "在 Regalkes 系统提交 A–D 类医疗器械流通许可证号（NIE）的申请，仅在 CDAKB/CPAKB 证书签发后方能受理。",
+            "outcomeTitle": "必须先行取得 CDAKB / CPAKB 证书"
+          }
+        ],
+        "decisionPrompt": "请选择拟上市流通的产品类别：",
+        "narrative": "在为产品申请流通许可证号之前，生产工厂或进口商仓库须先行通过审查，确认符合良好生产规范（GMP）或良好分销规范。",
+        "num": "02",
+        "redFlag": "在取得 CDAKB（医疗器械良好分销规范）或 CPAKB（医疗器械良好生产规范）证书之前，切勿在 Regalkes 系统提交医疗器械流通许可证号（NIE）申请。",
+        "regulation": "CPPOB / GMP • 卫生部 CDAKB / CPAKB 规范",
+        "shortLabel": "生产/分销场所认证",
+        "sla": "14–30 个工作日（场地现场审核）",
+        "title": "第 2 阶段 — 生产或分销场所合规认证"
+      },
+      {
+        "checklist": [
+          "产品配方成分表、实验室检测报告及印尼语标签设计稿",
+          "已获批 MD/ML 流通许可证号（NIE）或化妆品通报号",
+          "已为每票进口货物在 e-BPOM 提交进口证明函（SKI）申请"
+        ],
+        "narrative": "提交加工食品 MD/ML 流通许可注册（有效期 5 年；根据第 15/2026 号政府条例，PNBP 规费为每品项 20 万至 300 万印尼盾，中小微企业 UMK 免收 0 盾）或化妆品通报备案（Notifikasi）。凡属进口商品，每批次发运均须在 e-BPOM 申领进口证明函（SKI）。",
+        "num": "03",
+        "redFlag": "受 BPOM 监管的进口产品，每一票海运/空运货物在抵达印尼港口前，均必须按批次（Per Shipment）提前取得进口证明函（SKI）。",
+        "regulation": "2026 年第 15 号政府条例（BPOM 非税收入费率）",
+        "shortLabel": "e-BPOM / Regalkes 注册",
+        "sla": "15–45 个工作日（流通许可技术审评）",
+        "title": "第 3 阶段 — 产品流通许可注册（e-BPOM / Regalkes）"
+      },
+      {
+        "checklist": [
+          "明确适用路径：自主声明通道（UMK）或常规审核通道（LPH）",
+          "编制清真产品保证体系（SJPH）合规文件",
+          "已取得 BPJPH 清真证书或境外清真证书注册号"
+        ],
+        "narrative": "请对照 2026 年第 40 号政府条例关于强制性清真认证过渡期的最新调整，核对贵司产品所属类别。印尼境内非中小微企业的食品/饮料须强制持有清真证书，而中小微企业（UMK）、进口商品、化妆品、膳食补充剂及日用消费品的强制合规期限已调整延长至 2028 年 10 月。",
+        "num": "04",
+        "redFlag": "由境外互认清真机构（HCB）签发的国外清真证书在印尼并非自动生效，必须在 BPJPH 的 SIHALAL 系统中完成境外清真证书再注册。",
+        "regulation": "2026 年第 40 号政府条例（修订第 42/2024 号政府条例）",
+        "shortLabel": "BPJPH 清真认证",
+        "sla": "21–45 个工作日（LPH 清真检查机构审核与教法裁定 / 境外清真证书注册）",
+        "title": "第 4 阶段 — 强制性清真合规（SIHALAL BPJPH 与第 40/2026 号政府条例）"
+      },
+      {
+        "checklist": [
+          "通过经 KAN 认可的 LSPro 开展（境内/境外）工厂审核及实验室抽检",
+          "已通过 OSS-RBA 取得 SPPT SNI 证书及商品登记号（NPB）",
+          "完成 K3L 编号注册（如产品属于 42 项 K3L 清单范围）"
+        ],
+        "narrative": "若产品被列入 132 类强制性 SNI 目录（如轮胎、钢材、玩具、电缆、家用电器等），须通过经 KAN 认可的产品认证机构（LSPro）审核，并在 OSS 申领商品登记号（NPB，标准时效 3 个工作日）。针对 42 类涉及安全健康环保的 K3L 产品，上市流通前须完成 K3L 编号注册。",
+        "num": "05",
+        "redFlag": "属于强制性 SNI 管制范围的进口商品若未取得商品登记号（NPB），将在 CEISA 4.0 海关系统中被禁止放行。",
+        "regulation": "贸易部长条例第 33/2025 号 • 132 项强制性 SNI 与 42 项 K3L 产品清单",
+        "shortLabel": "SNI、NPB 与 K3L",
+        "sla": "3 个工作日（SPPT SNI 签发后办理 NPB）",
+        "title": "第 5 阶段 — 强制性 SNI 认证（SPPT SNI）、商品登记号（NPB）与 K3L 备案（贸易部条例 33/2025）"
+      }
+    ],
+    "title": "消费品流通许可全流程模拟（商标、BPOM、清真 Halal 与 SNI）",
+    "totalTime": "1–4 个月（商标注册至流通许可证与商品登记号 NPB）"
+  },
+  {
+    "code": "04",
+    "complexity": "中 • 5 阶段中控塔（Control Tower）",
+    "focusSummary": "涵盖 2026 年 11 月起 RPTKA 迁入 OSS 系统的最新变革、2026 年第 27 号法律、工作签证与投资签证的区别以及工厂重型设备的安全检测。",
+    "relatedClusterLabel": "集群 09：劳工合规、K3 设备合格证与外籍劳工移民事务",
+    "steps": [
+      {
+        "checklist": [
+          "SIAPkerja/OSS 系统内的 WLKP 申报回执处于有效状态",
+          "已签署印尼籍配套人员（TKI Pendamping）正式委任函",
+          "企业规章制度（PP）已经核准（若员工总数 ≥10 人）"
+        ],
+        "narrative": "在聘用外籍或本地员工前，企业须先通过 SIAPkerja/OSS 完成企业强制性用工申报（WLKP），并依法指定印尼籍配套技术人员（TKI Pendamping）以落实知识与技能转移计划。",
+        "num": "01",
+        "redFlag": "若企业的 WLKP 状态未激活或未在每年 12 月周期完成更新，外籍劳工雇佣计划（RPTKA）的审批流程将被系统自动阻断。",
+        "regulation": "2026 年第 27 号法律 • 企业内部规章制度（PP）",
+        "shortLabel": "WLKP 与本地配套人员",
+        "sla": "1–3 个工作日（WLKP 在线申报）",
+        "title": "第 1 阶段 — 企业前置用工合规（WLKP 申报与印尼籍配套人员）"
+      },
+      {
+        "checklist": [
+          "RPTKA 草案及外籍劳工聘用合同已上传至 OSS 系统",
+          "已完成 DKPTKA 缴费单支付（100 美元/职位/月）",
+          "RPTKA 电子核准批文已签发"
+        ],
+        "narrative": "自 2026 年 11 月 23 日起，依据 2026 年第 27 号法律，外籍劳工雇佣计划（RPTKA）的核准已整体并入 OSS 系统。RPTKA 获批后，企业须预先按每个职位每月 100 美元的标准足额缴纳外籍劳工技能发展基金（DKPTKA）。",
+        "num": "02",
+        "redFlag": "务必确保外籍劳工拟任职务与公司组织架构一致，且不属于法律禁止外籍人士担任的封闭岗位清单。",
+        "regulation": "2026 年第 27 号法律（2026 年 11 月 23 日生效）",
+        "shortLabel": "经由 OSS 申办 RPTKA",
+        "sla": "4–7 个工作日（RPTKA 核准）",
+        "title": "第 2 阶段 — 通过 OSS 提交 RPTKA 审批并缴纳技能发展基金（DKPTKA）"
+      },
+      {
+        "checklist": [
+          "护照有效期至少剩余 18 个月",
+          "已取得 RPTKA 批文（适用于 E23），或持股 ≥100 亿印尼盾证明（适用于免 RPTKA 的 E28）"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "须在 RPTKA 获批且 DKPTKA 缴清后受理",
+            "id": "e23-kerja",
+            "label": "董事 / 技术专家（E23 工作类电子签证）",
+            "outcomeText": "适用于工厂外籍技术专家，或个人持股金额低于 100 亿印尼盾的公司董事。",
+            "outcomeTitle": "须办理 RPTKA 并缴纳 100 美元/月 DKPTKA"
+          },
+          {
+            "extraSla": "请核查公司章程及 AHU 批文中的持股数额",
+            "id": "e28-investor",
+            "label": "投资股东（E28 投资者电子签证）",
+            "outcomeText": "若公司章程及司法部 AHU 登记的个人持股金额不足 100 亿印尼盾，投资者无法豁免 RPTKA，必须改用 E23 工作签证方案。",
+            "outcomeTitle": "仅当个人持股 ≥100 亿印尼盾时方可豁免 RPTKA"
+          }
+        ],
+        "decisionPrompt": "请选择贵司外籍签证申请人的身份类型：",
+        "narrative": "签证代码的选择直接决定了 PT PMA 外籍股东及董事是否须办理 RPTKA 以及个人持股金额门槛的适用。",
+        "num": "03",
+        "redFlag": "PT PMA 经典合规陷阱：尽管企业实缴注册资本门槛已下调至 25 亿印尼盾，但申请免除 RPTKA 的投资者居留许可（Investor KITAS / E28）仍强制要求外籍自然人股东个人持股金额不低于 100 亿印尼盾。",
+        "regulation": "印尼移民法规及投资部条例第 5/2025 号",
+        "shortLabel": "e-Visa E23 vs E28",
+        "sla": "5–7 个工作日（e-Visa 电子签证签发）",
+        "title": "第 3 阶段 — 签证类别抉择：工作签证（e-Visa E23）vs 投资者签证（e-Visa E28）"
+      },
+      {
+        "checklist": [
+          "持 E23/E28 电子签证入境印尼",
+          "在居住地所属移民局完成拍照及生物特征采集",
+          "已签发 e-ITAS 及民事暂住证明（SKTT）"
+        ],
+        "narrative": "通过劳工部与移民局 API 接口完成 RPTKA 与 DKPTKA 校验后，系统即签发 e-Visa。外籍人员入境印尼并在移民局完成生物特征采集后，即可获发电子暂住证（e-ITAS，取代实体居留卡）。",
+        "num": "04",
+        "redFlag": "e-ITAS 签发后，切勿遗漏前往当地民事登记局（Dukcapil）办理暂住证明（SKTT）及向有关部门报备外籍员工行踪信息。",
+        "regulation": "印尼移民法",
+        "shortLabel": "e-ITAS 与居住登记",
+        "sla": "3–7 个工作日（入境并完成生物信息采集后）",
+        "title": "第 4 阶段 — 签发电子居留许可（e-ITAS）及外籍人员在印居留申报"
+      },
+      {
+        "checklist": [
+          "由经认证的 PJK3 机构完成技术检查与安全测试",
+          "省级劳工局已签发重型设备及机器的 Suket K3 / SIA",
+          "特种设备操作员持有有效的 SIO 执照"
+        ],
+        "narrative": "凡厂房运营或工程项目中使用叉车、起重机、挖掘机、锅炉或压力容器的，均须委托经认证的 K3 检验服务机构（PJK3）开展安全检测，并取得省级劳工局签发的 K3 安全合格证明书（Suket K3 / SIA）。",
+        "num": "05",
+        "redFlag": "不仅设备本身须持有安全合格证，叉车与起重机操作员也必须持有有效的操作员执照（SIO）。",
+        "regulation": "劳工部长条例第 8/2020 号 • 第 38/2016 号 • 第 11/2026 号",
+        "shortLabel": "设备安全证书 Suket K3",
+        "sla": "7–14 个工作日（PJK3 现场检测并签发 Suket K3）",
+        "title": "第 5 阶段 — 生产设备与重型机械 K3 合规（安全合格证 Suket K3 / SIA）"
+      }
+    ],
+    "title": "外籍劳工（TKA）签证（RPTKA、e-Visa、e-ITAS）与工厂职业安全健康（K3）模拟",
+    "totalTime": "14–30 个工作日"
+  },
+  {
+    "code": "05",
+    "complexity": "中 • 4 阶段中控塔（Control Tower）",
+    "focusSummary": "面向科技企业、电商平台及电子设备进口商的合规指南，防范通信与数字事务部（Komdigi）断网封禁及个人数据保护法高额处罚。",
+    "relatedClusterLabel": "集群 08：数字经济、Komdigi PSE、Postel 无线认证与地理空间",
+    "steps": [
+      {
+        "checklist": [
+          "NIB 处于有效状态且涵盖数字/电子商务相关 KBLI 代码",
+          "已设立合规的本地公司（PT Lokal）、外资公司（PT PMA）或外国电商代表处（KP3A PMSE）主体架构"
+        ],
+        "narrative": "务必确认网站门户、移动应用程序或电信设备贸易对应的 KBLI 2025 编码已准确登记于贵司 NIB 中。",
+        "num": "01",
+        "redFlag": "电子商务平台/网络集市必须使用商业门户网站代码（KBLI 63122），该代码附带特定的 PB-UMKU 许可及电子系统运营商登记（TDPSE）要求。",
+        "regulation": "第 28/2025 号政府条例 • KBLI 2025",
+        "shortLabel": "数字行业 KBLI",
+        "sla": "1–2 个工作日",
+        "title": "第 1 阶段 — 确定数字行业 KBLI 2025 代码及商业识别号 NIB（OSS-RBA）"
+      },
+      {
+        "checklist": [
+          "分别针对网站端与移动应用端提交电子系统登记",
+          "所有在运营平台均已取得电子系统运营商登记证（TDPSE）"
+        ],
+        "narrative": "凡面向印尼市场提供服务的境内外数字平台，均须通过 OSS–Komdigi 办理私营电子系统运营商登记（免费）。若网站与移动应用程序各自独立运行，则须分别单独登记。",
+        "num": "02",
+        "redFlag": "未为每一套独立电子系统（网页端与 App 端分开登记）办理登记的，将面临直接断网封禁（Access Blocking）的严厉处罚，且不适用前置渐进式警告。",
+        "regulation": "第 28/2025 号政府条例 • Komdigi PSE 登记指南",
+        "shortLabel": "Komdigi TDPSE 登记",
+        "sla": "1–3 个工作日（TDPSE 签发）",
+        "title": "第 2 阶段 — 私营电子系统运营商登记（Komdigi TDPSE）"
+      },
+      {
+        "checklist": [
+          "经认可的境内外实验室出具的测试报告（LHU）",
+          "已取得 Postel/DJID 型式核准证书（进口有效期为 3 年）",
+          "已于发证后 30 个工作日内完成二维码标签实拍图上传"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "证书进口有效期为 3 年",
+            "id": "wireless",
+            "label": "是 — 具备无线/射频（RF）功能",
+            "outcomeText": "须通过频谱/电磁兼容（EMC）测试，缴纳 1200 万印尼盾起的 PNBP 规费，在进口前取得 DJID 证书，并在 30 个工作日内上报二维码标签照片。",
+            "outcomeTitle": "须完成 Postel/DJID 七步认证流程"
+          },
+          {
+            "extraSla": "在 INSW 系统核查对应 HS 编码的 Lartas 管制要求",
+            "id": "non-wireless",
+            "label": "否 — 非无线设备（有线/无源器件）",
+            "outcomeText": "无需办理 Postel/DJID 证书，但仍须核查商品是否落入 132 项强制性 SNI 或 42 项 K3L 产品清单。",
+            "outcomeTitle": "豁免 Postel 认证，请核查 SNI 与 K3L 义务"
+          }
+        ],
+        "decisionPrompt": "该电子设备是否具备蓝牙（Bluetooth）/ Wi-Fi / 蜂窝移动通信功能？",
+        "narrative": "根据通信与信息部长条例第 3/2024 号，所有进口或本土生产的无线通信设备均须通过 Postel（DJID）七步认证流程：认可实验室检测、文件审核（1 个工作日）、缴纳非税规费 PNBP（1200 万印尼盾起）以及上传二维码标签（Label QR）实拍图。",
+        "num": "03",
+        "redFlag": "Postel/DJID 持证主体必须在证书签发之日起最迟 30 个工作日内，上传设备加贴二维码标签（Label QR）的实拍照片。",
+        "regulation": "通信与信息部长条例第 3/2024 号",
+        "shortLabel": "Postel / DJID 认证",
+        "sla": "1 天（文件审核）• 14–21 天（实验室检测及发证）",
+        "title": "第 3 阶段 — 电信/无线设备型号核准认证（Postel DJID）"
+      },
+      {
+        "checklist": [
+          "编制数据保护影响评估（DPIA）报告",
+          "任命独立的数据保护官（DPO）",
+          "更新数据处理协议（DPA）及跨境数据传输合规机制"
+        ],
+        "narrative": "随着 2027 年 1 月 16 日过渡期届满临近，个人数据处理控制者须开展数据保护影响评估（DPIA），针对大规模数据处理活动任命独立的数据保护官（DPO），并建立合规的跨境数据传输机制。",
+        "num": "04",
+        "redFlag": "违反个人数据保护法（UU PDP）最高可处以企业年营业额 2% 的行政罚款，且发生数据泄露事件时须在 3×24 小时内履行强制通知义务。",
+        "regulation": "2026 年第 33 号个人数据保护政府条例（过渡期至 2027 年 1 月 16 日）",
+        "shortLabel": "个人数据保护条例 33/2026",
+        "sla": "2–4 周（DPIA 评估及数据处理协议审查）",
+        "title": "第 4 阶段 — 个人数据保护合规（PP PDP 第 33/2026 号）"
+      }
+    ],
+    "title": "数字平台、无线通信设备及个人数据保护法（UU PDP）合规模拟",
+    "totalTime": "2–6 周"
+  },
+  {
+    "code": "06",
+    "complexity": "高 • 跨监管机构",
+    "focusSummary": "剖析高风险行业许可路径（国际货运代理 SIUJPT、危化品运输、能矿部 ESDM、核能监管局 BAPETEN）以及 OSS 系统之外的四大金融/大宗商品监管部门（OJK、印尼央行 BI、Bappebti）。",
+    "relatedClusterLabel": "集群 13：OSS 系统外监管行业（OJK、BI 与 Bappebti）",
+    "steps": [
+      {
+        "checklist": [
+          "符合特定行业范围的公司设立公证章程及司法部（Kemenkum）批文",
+          "已在 OSS-RBA 取得作为基础身份凭证的 NIB"
+        ],
+        "narrative": "包括银行、金融科技、国际货代、矿业及辐射设施在内的所有市场主体，仍须首先在 OSS-RBA 系统内凭借准确的 KBLI 2025 行业代码申领基础 NIB。",
+        "num": "01",
+        "redFlag": "对于金融监管行业（OJK、BI、Bappebti），NIB 并非正式营业执照；在取得行业主管部门正式牌照前，严禁募集资金或开展商业交易。",
+        "regulation": "2025 年第 28 号政府条例",
+        "shortLabel": "NIB 基础身份",
+        "sla": "1–2 个工作日",
+        "title": "第 1 阶段 — 在 OSS-RBA 申领基础商业识别号（NIB）"
+      },
+      {
+        "checklist": [
+          "根据 KBLI 2025 确定正确的行业主管部门审批路径",
+          "满足专项实缴资本、保证金或专业技术认证门槛"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "预计 30–45 个工作日",
+            "id": "jalur-a-transport",
+            "label": "通道 A：交通运输服务 SIUJPT（KBLI 52311）与危化品（B3）运输",
+            "outcomeText": "SIUJPT 已调整归入 KBLI 52311：法定最低资本 12 亿印尼盾、办公场所租期至少 2 年、具备 ISO 9001 认证及持证专业技术人员，且外资（PMA）须采用合资（Joint Venture）架构。危化品（B3）运输须在 SPIONAM 申领运营批文（KPS）前取得环境部（KLH/BPLH）推荐函（最低环境保证金 50 亿印尼盾）。",
+            "outcomeTitle": "交通部长条例 PM 1/2026 新规及 SPIONAM 系统要求"
+          },
+          {
+            "extraSla": "预计 1–3 个月",
+            "id": "jalur-b-esdm-bapeten",
+            "label": "通道 B：能矿部矿业服务（ESDM）与核能辐射监管（BAPETEN）",
+            "outcomeText": "矿业工程施工服务须申领矿业服务营业执照（IUJP，咨询类仅需标准证书）。医用及工业无损检测（NDT）辐射设备须通过 BALIS 2.5 申领 BAPETEN 许可，并提交屏蔽计算报告及配备辐射防护官（PPR）。",
+            "outcomeTitle": "矿业服务许可 IUJP（PP 39/2025）与 BALIS 2.5 审批（1–3 个月）"
+          },
+          {
+            "extraSla": "预计 60–120 个工作日",
+            "id": "jalur-c-luar-oss",
+            "label": "通道 C：金融服务管理局 OJK、印尼央行 BI 与期货监管局 Bappebti（OSS 系统外）",
+            "outcomeText": "金融科技/金融业务/开放式合作社（Koperasi Open Loop）须通过 OJK 的 SPRINT 系统受理；支付服务提供商（PJP）适用印尼央行的 1A/1B/2/3 业务活动分类包；期货交易与仓单业务受 Bappebti 监管（仓库须符合 6 项 SNI 国家标准）。",
+            "outcomeTitle": "OJK SPRINT 门户、央行 PBI 10/2025 与 Bappebti 第 2/2026 号条例"
+          }
+        ],
+        "decisionPrompt": "请选择贵司拟开展业务的特殊监管行业通道：",
+        "narrative": "NIB 签发后，行政许可流程将分流至各部委专业技术门户或独立于 OSS 系统之外的金融监管机构。",
+        "num": "02",
+        "redFlag": "各通道在注册资本、环境保证金或业务资质包（Paket Aktivitas）方面均有独立且严格的要求，彼此不能混用或替代。",
+        "regulation": "交通部长条例 PM 1/2026 • 政府条例 39/2025 • 央行条例 PBI 10/2025 • 期货监管局条例 Perbappebti 2/2026",
+        "shortLabel": "专项监管通道",
+        "sla": "30–90 个工作日",
+        "title": "第 2 阶段 — 选择专项监管通道（交通运输、能矿、或 OSS 外金融部门）"
+      },
+      {
+        "checklist": [
+          "已取得独立于 OSS 或与 OSS 集成的行业正式营业牌照",
+          "已建立定期合规报送机制及转让定价同期资料（TP Doc，如涉及关联交易）管理体系"
+        ],
+        "narrative": "完成技术核查、高管适格性审查（Fit-and-Proper Test）或现场稽核后，监管机构将签发正式营业牌照。企业须持续履行各行业定期报告义务（OJK/BI/MODI/BALIS/SPIONAM）及税务审计/转让定价同期资料（TP Doc）合规。",
+        "num": "03",
+        "redFlag": "持有 OJK 及印尼央行牌照的企业发生股东、董事变更或业务活动分类包调整时，必须先行向监管机构申报并获批后方可生效。",
+        "regulation": "各行业合规监管规定与财政部长条例第 172/2023 号（TP Doc）",
+        "shortLabel": "发证与持续监管",
+        "sla": "持续履行（按月度 / 按季度）",
+        "title": "第 3 阶段 — 行业专营牌照签发与持续性合规报告"
+      }
+    ],
+    "title": "特殊监管行业及 OSS 系统外牌照合规模拟（交通运输、能矿/核能及金融行业）",
+    "totalTime": "1–4 个月（视各行业主管部门而定）"
+  }
+]

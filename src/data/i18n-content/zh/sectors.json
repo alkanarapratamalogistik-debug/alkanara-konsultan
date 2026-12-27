@@ -1,0 +1,158 @@
+[
+  {
+    "id": "kelautan-perikanan",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）（15个主要行业）",
+    "name": "1. 海洋与渔业",
+    "notes": "沿海与小岛屿区域（P3K）、海洋空间利用活动适宜性确认（KKPRL，31天积极拟制批准SLA）、渔业营业执照/捕捞许可证（SIUP/SIPI）。"
+  },
+  {
+    "id": "pertanian",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）• 第7/2026号政府条例（PP 7/2026）",
+    "name": "2. 农业",
+    "notes": "化肥与农药流通许可、植物检疫及新鲜植物源性食品（PSAT，AROPT/事先通知）。"
+  },
+  {
+    "id": "kehutanan",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）",
+    "name": "3. 林业",
+    "notes": "林业经营许可（PBPH）、木材合法性验证体系（SVLK）及林产品进口核准（PI）。"
+  },
+  {
+    "id": "esdm",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）• 第39/2025号政府条例（PP 39/2025）",
+    "name": "4. 能源与矿产资源（ESDM）",
+    "notes": "采矿营业执照（IUP）、矿业服务营业执照（IUJP）及电力支持服务营业执照（IUJPTL）。"
+  },
+  {
+    "id": "ketenaganukliran",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）",
+    "name": "5. 核能",
+    "notes": "医疗/工业无损检测（NDT）辐射源使用许可及辐射防护负责人（PPR）认证。"
+  },
+  {
+    "id": "perindustrian",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）• 工业部长第37/2025号条例（Permenperin 37/2025）",
+    "name": "6. 工业",
+    "notes": "替代原工业营业执照（IUI）、国家工业信息系统（SIINas）账户及报告、工业园区豁免规定及本土化率（TKDN）。"
+  },
+  {
+    "id": "perdagangan-metrologi",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）• 贸易部长第33/2025号条例（Permendag 33/2025）",
+    "name": "7. 贸易与法定计量",
+    "notes": "分销商登记证（STP）、特许经营登记证（STPW）、仓库登记证（TDG）、外国贸易公司代表处营业执照（SIUP3A/KP3A）、计量检定/复检及进出口核准（PI/PE）。"
+  },
+  {
+    "id": "pupr",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）第13条",
+    "name": "8. 公共工程与人民住房",
+    "notes": "空间利用活动适宜性确认（KKPR）、建筑审批（PBG）、建筑功能合格证（SLF）、建筑服务企业资质证书（SBUJK）、专业技能证书（SKK）及外国建筑服务企业代表处（BUJKA）。"
+  },
+  {
+    "id": "transportasi",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）• 交通部长第PM 1/2026号条例",
+    "name": "9. 交通运输",
+    "notes": "货运代理营业执照（SIUJPT，KBLI 52311）、海运企业营业执照（SIUPAL，总吨位GT 175）、危险有毒物品（B3）运输、交通影响分析（Andalalin）及专用码头（Tersus）。"
+  },
+  {
+    "id": "kesehatan",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）",
+    "name": "10. 卫生健康",
+    "notes": "医院、诊所、医疗器械（Alkes）与家用健康用品（PKRT）流通许可，以及医疗器械良好分销/生产规范认证（CDAKB/CPAKB）。"
+  },
+  {
+    "id": "obat-makanan",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）• 第15/2026号政府条例（PP 15/2026）• 第40/2026号政府条例（PP 40/2026）",
+    "name": "11. 药品与食品",
+    "notes": "食品药品监督管理局（BPOM）本土/进口食品注册（MD/ML）、化妆品/保健品备案、进出口证明书（SKI/SKE）及清真产品保障机构（BPJPH）清真认证。"
+  },
+  {
+    "id": "pendidikan-kebudayaan",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）",
+    "name": "12. 教育与文化",
+    "notes": "职业培训机构（LPK，KBLI 78421 / VIN）及非正规教育培训机构（LKP）。"
+  },
+  {
+    "id": "pariwisata",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）• 旅游部长第6/2025号条例（Permenpar 6/2025）",
+    "name": "13. 旅游业",
+    "notes": "酒店、别墅、餐厅及持有旅游业务认证机构（LSUP）证书的旅行社（KBLI 79110）。"
+  },
+  {
+    "id": "keagamaan",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）",
+    "name": "14. 宗教事务（朝觐与副朝旅行组织）",
+    "notes": "副朝旅行组织机构（PPIU）与特别朝觐旅行组织机构（PIHK）已通过OSS-RBA纳入第28/2025号政府条例15个主要行业体系。"
+  },
+  {
+    "id": "postel-pse",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）• 通信与数字事务部长第15/2025号条例（Permenkomdigi 15/2025）",
+    "name": "15. 邮政、电信、广播与电子系统",
+    "notes": "私营领域电子系统运营方登记证（TDPSE）、Postel/数字基础设施总局（DJID）无线设备认证与二维码标签，以及互联网服务提供商（ISP）。"
+  },
+  {
+    "id": "penanaman-modal",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）第5条第(2)款 • 投资部长第5/2025号条例（Permeninves 5/2025）",
+    "name": "16. 投资",
+    "notes": "外商投资企业（PT PMA，实缴资本25亿印尼盾与投资额>100亿印尼盾之分）、外国公司代表处（KPPA）、免税设备清单（Masterlist）及投资活动报告（LKPM）。"
+  },
+  {
+    "id": "lingkungan-hidup",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）第5条第(2)款",
+    "name": "17. 环境保护",
+    "notes": "环境管理与监测承诺书（SPPL）、环境管理与监测计划/环境管理能力声明（UKL-UPL/PKPLH）、环境影响评估/环境可行性决定（AMDAL/SKKL）、详细环境管理与监测计划（RKL-RPL Rinci）、并行技术审批（Pertek）及危险有毒废物技术细节（Rintek B3）。"
+  },
+  {
+    "id": "ketenagakerjaan",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）第5条第(2)款 • 第27/2026号法律（UU 27/2026）",
+    "name": "18. 劳动与就业",
+    "notes": "强制性劳工报告（WLKP）、公司规章、私营职业介绍机构（LPTKS）、重型设备职业安全健康检验测试（Riksa Uji K3）、外籍劳工雇用计划（RPTKA）及电子居留证（e-ITAS）。"
+  },
+  {
+    "id": "pertahanan-keamanan",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）第5条第(2)款",
+    "name": "19. 国防与安全",
+    "notes": "安保服务企业（BUJP，KBLI 80110）运营许可证（SIO）及国防工业。"
+  },
+  {
+    "id": "perkoperasian",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）第5条第(2)款 • 合作社部长第4/2025号条例（Permenkop 4/2025）",
+    "name": "20. 合作社事务",
+    "notes": "闭环合作社（OSS管辖）与开环合作社（OJK许可）之监管划分。"
+  },
+  {
+    "id": "ekonomi-kreatif",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）第5条第(2)款",
+    "name": "21. 创意经济",
+    "notes": "创意经济子行业及知识产权（HAKI），包括商标、专利与著作权（第30/2026号政府条例/PP 30/2026）。"
+  },
+  {
+    "id": "informasi-geospasial",
+    "legalBasis": "第28/2025号政府条例（PP 28/2025）第5条第(2)款",
+    "name": "22. 地理空间信息",
+    "notes": "地理空间信息服务及测绘调查业务运营。"
+  },
+  {
+    "id": "ojk-keuangan",
+    "legalBasis": "《金融部门发展与强化法》（UU P2SK）• 非OSS体系",
+    "name": "23. 金融、金融科技与保险业（金融服务管理局 OJK）",
+    "notes": "金融服务、P2P金融科技、保险及开环合作社运营许可。"
+  },
+  {
+    "id": "bi-sistem-pembayaran",
+    "legalBasis": "印度尼西亚银行第10/2025号条例（PBI No. 10/2025）• 非OSS体系",
+    "name": "24. 支付系统与外汇业务（印度尼西亚银行）",
+    "notes": "支付服务提供商（PJP）1A、1B、2、3类业务组合及支付基础设施提供商（PIP）。"
+  },
+  {
+    "id": "bappebti-berjangka",
+    "legalBasis": "商品期货交易监管机构第2/2026号条例（Perbappebti No. 2/2026）• 非OSS体系",
+    "name": "25. 商品期货交易（商品期货交易监管机构 Bappebti）",
+    "notes": "期货经纪商、交易所、期货结算机构及大宗商品资产。"
+  },
+  {
+    "id": "bappebti-srg",
+    "legalBasis": "商品期货交易监管机构第2/2026号条例（Perbappebti No. 2/2026）• 非OSS体系",
+    "name": "26. 仓单体系与拍卖市场（商品期货交易监管机构 Bappebti）",
+    "notes": "仓单体系（SRG）仓库管理机构、合格评定机构及大宗商品拍卖市场。"
+  }
+]

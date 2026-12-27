@@ -1,0 +1,158 @@
+[
+  {
+    "id": "kelautan-perikanan",
+    "legalBasis": "정부령(PP) 제28/2025호 (15개 주요 분야)",
+    "name": "1. 해양 및 수산",
+    "notes": "연안 및 도서 지역(P3K), 해양공간이용적합확인(KKPRL, SLA 31일 간주승인제 적용), 어업사업허가(SIUP)/어로허가(SIPI)."
+  },
+  {
+    "id": "pertanian",
+    "legalBasis": "정부령(PP) 제28/2025호 • 정부령(PP) 제7/2026호",
+    "name": "2. 농업",
+    "notes": "비료·농약 유통허가, 식물검역 및 식물성 신선식품(PSAT) 관리(AROPT/사전통지 Prior Notice)."
+  },
+  {
+    "id": "kehutanan",
+    "legalBasis": "정부령(PP) 제28/2025호",
+    "name": "3. 임업",
+    "notes": "산림이용사업인허가(PBPH), 목재합법성검증시스템(SVLK) 및 임산물 수입승인(PI)."
+  },
+  {
+    "id": "esdm",
+    "legalBasis": "정부령(PP) 제28/2025호 • 정부령(PP) 제39/2025호",
+    "name": "4. 에너지 및 광물자원(ESDM)",
+    "notes": "광업사업허가(IUP), 광업용역사업허가(IUJP) 및 전력지원서비스사업허가(IUJPTL)."
+  },
+  {
+    "id": "ketenaganukliran",
+    "legalBasis": "정부령(PP) 제28/2025호",
+    "name": "5. 원자력",
+    "notes": "의료용/산업용 비파괴검사(NDT) 방사선원 이용허가 및 방사선방호담당자(PPR) 자격인증."
+  },
+  {
+    "id": "perindustrian",
+    "legalBasis": "정부령(PP) 제28/2025호 • 산업부장관령(Permenperin) 제37/2025호",
+    "name": "6. 산업(제조업)",
+    "notes": "구(舊) 산업사업허가(IUI) 대체 인허가, 국가산업정보시스템(SIINas) 계정 등록 및 보고, 산업단지 입주 면제 특례, 국내부품사용비율(TKDN)."
+  },
+  {
+    "id": "perdagangan-metrologi",
+    "legalBasis": "정부령(PP) 제28/2025호 • 무역부장관령(Permendag) 제33/2025호",
+    "name": "7. 무역·상업 및 법정계량",
+    "notes": "유통등록증(STP), 프랜차이즈등록증(STPW), 창고등록증(TDG), 외국무역대표사무소 허가(SIUP3A/KP3A), 계량기 검정·재검정(Tera/Tera Ulang), 수입·수출승인(PI/PE)."
+  },
+  {
+    "id": "pupr",
+    "legalBasis": "정부령(PP) 제28/2025호 제13조",
+    "name": "8. 공공사업 및 국민주택",
+    "notes": "공간이용적합확인(KKPR), 건축허가(PBG), 건축물사용적합증명(SLF), 건설사업자격증(SBUJK), 건설기술자격증(SKK) 및 외국건설법인 대표사무소(BUJKA)."
+  },
+  {
+    "id": "transportasi",
+    "legalBasis": "정부령(PP) 제28/2025호 • 교통부장관령(Permenhub PM) 제1/2026호",
+    "name": "9. 운송·교통",
+    "notes": "화물운송주선업허가(SIUJPT, KBLI 52311), 해상운송업허가(SIUPAL, 총톤수 175톤 기준), 유해위험물질(B3) 운송, 교통영향평가(Andalalin), 전용항만(Tersus)."
+  },
+  {
+    "id": "kesehatan",
+    "legalBasis": "정부령(PP) 제28/2025호",
+    "name": "10. 보건·의료",
+    "notes": "병원·클리닉 인허가, 의료기기(Alkes) 및 가정용 위생용품(PKRT) 유통허가, 우수유통/제조관리기준(CDAKB/CPAKB) 시설인증."
+  },
+  {
+    "id": "obat-makanan",
+    "legalBasis": "정부령(PP) 제28/2025호 • 정부령(PP) 제15/2026호 • 정부령(PP) 제40/2026호",
+    "name": "11. 의약품 및 식품",
+    "notes": "식약청(BPOM) 국내·수입식품 등록(MD/ML), 화장품·건강기능식품 신고, 수입·수출증명서(SKI/SKE), 할랄청(BPJPH) 할랄 인증."
+  },
+  {
+    "id": "pendidikan-kebudayaan",
+    "legalBasis": "정부령(PP) 제28/2025호",
+    "name": "12. 교육 및 문화",
+    "notes": "직업훈련기관(LPK, KBLI 78421 / VIN 등록) 및 비정규 사설교육기관(LKP)."
+  },
+  {
+    "id": "pariwisata",
+    "legalBasis": "정부령(PP) 제28/2025호 • 관광부장관령(Permenpar) 제6/2025호",
+    "name": "13. 관광",
+    "notes": "관광사업인증기관(LSUP) 인증을 요하는 호텔, 빌라, 레스토랑 및 여행사(KBLI 79110)."
+  },
+  {
+    "id": "keagamaan",
+    "legalBasis": "정부령(PP) 제28/2025호",
+    "name": "14. 종교 (성지순례 여행업 운영)",
+    "notes": "정부령(PP) 제28/2025호 15개 주요 분야에 포함된 움라/하지 순례여행사(PPIU/PIHK)의 OSS-RBA 기반 인허가."
+  },
+  {
+    "id": "postel-pse",
+    "legalBasis": "정부령(PP) 제28/2025호 • 통신디지털부장관령(Permenkomdigi) 제15/2025호",
+    "name": "15. 우편, 통신, 방송 및 전자시스템",
+    "notes": "민간전자시스템운영자등록증(TDPSE), Postel/DJID 무선통신기기 인증 및 QR 라벨 표시, 인터넷서비스제공자(ISP)."
+  },
+  {
+    "id": "penanaman-modal",
+    "legalBasis": "정부령(PP) 제28/2025호 제5조 제2항 • 투자부장관령(Permeninves) 제5/2025호",
+    "name": "16. 투자",
+    "notes": "외국인투자법인(PT PMA: 납입자본금 25억 루피아 vs 총투자금 100억 루피아 초과), 외국기업대표사무소(KPPA), 수입관세면제 목록(Masterlist), 투자활동보고서(LKPM)."
+  },
+  {
+    "id": "lingkungan-hidup",
+    "legalBasis": "정부령(PP) 제28/2025호 제5조 제2항",
+    "name": "17. 환경",
+    "notes": "환경관리서약서(SPPL), 환경관리·모니터링계획(UKL-UPL/PKPLH), 환경영향평가(AMDAL/SKKL), 세부 RKL-RPL, 병행 기술승인(Pertek) 및 유해위험폐기물(B3) 기술세부지침(Rintek)."
+  },
+  {
+    "id": "ketenagakerjaan",
+    "legalBasis": "정부령(PP) 제28/2025호 제5조 제2항 • 법률(UU) 제27/2026호",
+    "name": "18. 고용·노동",
+    "notes": "고용현황의무보고(WLKP), 취업규칙(PP), 민간직업소개소(LPTKS), 중장비 산업안전보건(K3) 검사, 외국인고용계획서(RPTKA) 및 전자거주허가(e-ITAS)."
+  },
+  {
+    "id": "pertahanan-keamanan",
+    "legalBasis": "정부령(PP) 제28/2025호 제5조 제2항",
+    "name": "19. 국방 및 안보",
+    "notes": "경비·보안용역법인 운영허가(SIO BUJP, KBLI 80110) 및 방위산업 인허가."
+  },
+  {
+    "id": "perkoperasian",
+    "legalBasis": "정부령(PP) 제28/2025호 제5조 제2항 • 협동조합부장관령(Permenkop) 제4/2025호",
+    "name": "20. 협동조합",
+    "notes": "폐쇄형 협동조합(Close Loop, OSS 관할)과 개방형 협동조합(Open Loop, OJK 인허가)의 이원화 규제."
+  },
+  {
+    "id": "ekonomi-kreatif",
+    "legalBasis": "정부령(PP) 제28/2025호 제5조 제2항",
+    "name": "21. 창조경제",
+    "notes": "창조산업 세부 분야 및 상표·특허·저작권 등 지식재산권(HAKI) 관리(정부령 PP 제30/2026호)."
+  },
+  {
+    "id": "informasi-geospasial",
+    "legalBasis": "정부령(PP) 제28/2025호 제5조 제2항",
+    "name": "22. 공간정보",
+    "notes": "공간정보 서비스 및 측량·지도제작 사업 운영."
+  },
+  {
+    "id": "ojk-keuangan",
+    "legalBasis": "금융부문개발강화법(UU P2SK) • 비(非)OSS 관할",
+    "name": "23. 금융, 핀테크 및 보험 분야 (금융감독청 OJK)",
+    "notes": "금융서비스, P2P 핀테크, 보험업 및 개방형 협동조합(Open Loop) 영업인허가."
+  },
+  {
+    "id": "bi-sistem-pembayaran",
+    "legalBasis": "중앙은행규정(PBI) 제10/2025호 • 비(非)OSS 관할",
+    "name": "24. 지급결제시스템 및 외환 (인도네시아 중앙은행 BI)",
+    "notes": "지급결제서비스제공자(PJP) 업무 패키지 1A·1B·2·3 및 결제인프라운영자(PIP) 인허가."
+  },
+  {
+    "id": "bappebti-berjangka",
+    "legalBasis": "상품선물거래감독청규정(Perbappebti) 제2/2026호 • 비(非)OSS 관할",
+    "name": "25. 상품선물거래 (상품선물거래감독청 Bappebti)",
+    "notes": "선물중개회사, 선물거래소, 선물청산결제기관 및 상품자산 관련 인허가."
+  },
+  {
+    "id": "bappebti-srg",
+    "legalBasis": "상품선물거래감독청규정(Perbappebti) 제2/2026호 • 비(非)OSS 관할",
+    "name": "26. 창고증권시스템 및 경매시장 (상품선물거래감독청 Bappebti)",
+    "notes": "창고증권(SRG) 창고운영자, 적합성평가기관 및 상품경매시장 인허가."
+  }
+]

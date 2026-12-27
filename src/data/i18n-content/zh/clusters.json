@@ -1,0 +1,343 @@
+[
+  {
+    "code": "00",
+    "coreService": "协助企业依据取代 PP 5/2021 的第 28/2025 号政府条例（PP 28/2025）、实施细则即投资部/投资协调委员会第 5/2025 号条例及其修正案第 7/2026 号条例（Permeninves/BKPM 5/2025 jo. 7/2026），以及 KBLI 2025 强制过渡规范（中央统计局第 7/2025 号条例，涵盖 A–V 共 22 大类）完成企业合规调整。",
+    "ecosystemLinksLabels": [
+      "三层成本合规审计计划（ALCOP）"
+    ],
+    "layerTag": "第 1–4 层 • PP 28/2025 政府条例监管基础",
+    "officialLinksLabels": [
+      "OSS-RBA 在线风险导向单一提交系统（BKPM）",
+      "KBLI 2025 分类调整实施公告（BKPM 投资部）",
+      "第 28/2025 号政府条例原文（Peraturan.go.id）"
+    ],
+    "qaList": [
+      {
+        "answer": "PP 28/2025 明确了四层许可顺序（基础要求、营业许可 PB、支持性营业许可 PB-UMKU 及交易类许可），在第 225 条确立了明确的办理时限（SLA）及“默认批准（fiktif positif）”机制，并将基于风险的营业许可（PBBR）在 OSS 系统的覆盖范围扩大至 22 个行业领域。",
+        "question": "与 PP 5/2021 相比，第 28/2025 号政府条例（PP 28/2025）有哪些主要区别？"
+      },
+      {
+        "answer": "KBLI 2025 调整（中央统计局第 7/2025 号条例）将于 2026 年年中起在 OSS 系统及司法部一般法律行政司（Ditjen AHU）强制实施，届时所有新设企业及 KBLI 变更均须采用最新编码。",
+        "question": "何时必须在 OSS 与 AHU Online 系统中强制使用 KBLI 2025 标准产业分类代码？"
+      }
+    ],
+    "shortDesc": "第 28/2025 号政府条例（PP 28/2025）四级风险监管框架、KBLI 2025 标准产业分类（A–V 共 22 大类）强制过渡及“默认批准（fiktif positif）”机制。",
+    "simulationLabel": "外商投资公司（PT PMA）设立与 OSS-RBA 模拟",
+    "technicalPoints": "梳理四级风险分级（低、中低、中高、高），运用在线单一提交风险导向系统（OSS-RBA）三大新子系统（基础要求、投资优惠、合作伙伴），监控办理时限（SLA）与第 225 条“默认批准（fiktif positif）”机制，并防范第 355 条项下的监督行政处罚风险。"
+  },
+  {
+    "code": "01",
+    "coreService": "CV Alkanara 自 2015 年起的专业核心服务，涵盖 6 类进口批准（PI）（林业、纺织及纺织制品 TPT、钢铁、二手资本货物/旧机械 BMTB、园艺产品及轮胎）、出口批准（PE）、国家商品平衡系统配额申请（Sinas NK）、进口前商品归类裁定（PKSI）、原产地证（COO/e-SKA）、核查报告（LHVKI/LHVIU），以及海关便利化资质整合（保税区 KB、出口导向免税退税机制 KITE、MITA/AEO 认证经营者）与到港前五天（H-5）预审计。",
+    "ecosystemLinksLabels": [
+      "官方报关行（PPJK）执行与丹戎不碌港（Tanjung Priok）H-5 预审计",
+      "查询 16,500+ HS 编码及 Lartas 管制目录",
+      "第 22 条进口所得税（PPh 22）计算器与 Form E 原产地证模拟",
+      "保税区（Kawasan Berikat）、KITE 与 MITA 海关优惠设施对比"
+    ],
+    "layerTag": "第 4 层 • 旗舰业务：交易类许可与海关合规",
+    "officialLinksLabels": [
+      "印度尼西亚国家单一窗口门户（INSW）",
+      "贸易部 INATRADE 在线许可门户",
+      "工业部国家工业信息系统（SIINas）门户"
+    ],
+    "qaList": [
+      {
+        "answer": "根据第 28/2025 号政府条例（PP 28/2025）第 135 条第（2）款及第（3）款规定，进出口、受限/禁止类商品（Lartas）及商品平衡配额许可不属于支持性营业许可（PB-UMKU）范畴，须通过 SINSW–INATRADE 及 Sinas NK 门户办理。",
+        "question": "为什么进口批准（PI）/出口批准（PE）及商品平衡配额未出现在 OSS 系统的 PB-UMKU 菜单中？"
+      },
+      {
+        "answer": "未在次月 15 日前按时提交进口实际履行报告将触发同类商品进口许可冻结，即使此前的进口批准（PI）有效期已届满亦不例外。",
+        "question": "根据贸易部第 18/2026 号条例（Permendag 18/2026），未按每月 15 日期限提交进口履行报告有何后果？"
+      }
+    ],
+    "shortDesc": "一般/生产型进口商识别号（API-U/API-P）、6 类进口批准（PI）、出口批准（PE）、Sinas NK 商品平衡系统、PKSI 税则预裁定、原产地证（COO/e-SKA）、保税区/KITE/AEO 及 H-5 预审。",
+    "simulationLabel": "Lartas 受限商品与旧机械（BMTB）进口模拟",
+    "technicalPoints": "依据贸易部第 16/2025 号条例及其修正案第 18/2026 号条例（Permendag 16/2025 jo. 18/2026）和财政部第 89/2026 号条例（PMK 89/2026），进口商识别号（API）状态仅支持单向变更（仅限 API-U 转为 API-P）；须于每月 15 日前提交进口实际履行报告；进口报关单更正须通过自愿申报/自愿补税（Voluntary Declaration/Payment）办理。"
+  },
+  {
+    "code": "02",
+    "coreService": "办理本地有限责任公司（PT Lokal）、外商投资有限责任公司（PT PMA）、两合公司（CV）、基金会（Yayasan）、外国公司代表处（KPPA）设立，申请机器设备进口免税清单（Masterlist BKPM），以及履行季度/半年度投资活动报告（LKPM）合规申报。",
+    "ecosystemLinksLabels": [
+      "外资（PMA）机器发运与建厂落地一站式服务"
+    ],
+    "layerTag": "第 2 层 • 投资准入与公司设立",
+    "officialLinksLabels": [
+      "OSS-RBA 投资活动报告（LKPM）官方指南",
+      "全新进口机械设备主清单（Masterlist）申请指南（BKPM）"
+    ],
+    "qaList": [
+      {
+        "answer": "PT PMA 的最低认缴和实缴资本为每家公司 25 亿印尼盾（须留存 12 个月），同时不含土地和建筑物的总投资计划仍须按每 5 位 KBLI 分类及每个项目地点超过 100 亿印尼盾。",
+        "question": "目前在印度尼西亚设立外商投资公司（PT PMA）的最低资本要求是多少？"
+      },
+      {
+        "answer": "否。尽管公司层面的最低实缴资本已调整为 25 亿印尼盾，但申请免除聘用外籍劳工计划（RPTKA）的投资者临时居留许可（Investor KITAS / E28）仍要求投资者个人持股金额至少达到 100 亿印尼盾。",
+        "question": "实缴资本达到 25 亿印尼盾后，是否自动符合投资者居留许可（Investor KITAS / E28）的申请条件？"
+      }
+    ],
+    "shortDesc": "外商投资公司（PT PMA）、本地公司（PT Lokal）、合伙企业（CV）、外国代表处（KPPA）设立，25 亿 vs >100 亿印尼盾资本结构、BKPM 主清单（Masterlist）及 LKPM 投资活动报告。",
+    "simulationLabel": "PT PMA 设立与建厂落地模拟",
+    "technicalPoints": "依据投资部/BKPM 第 5/2025 号条例及其修正案第 7/2026 号条例（第 26 条），严格区分公司实缴及认缴最低注册资本（每家公司不少于 25 亿印尼盾，且须在账户留存至少 12 个月）与项目总投资额要求（不含土地及建筑物，按每 5 位 KBLI 分类及每个项目地点须超过 100 亿印尼盾）。现行 LKPM 数据已与税务总局核心税务系统（Coretax DJP）进行交叉核验。"
+  },
+  {
+    "code": "03",
+    "coreService": "办理陆域空间利用适配性许可（KKPR Darat，包括详细空间规划 RDTR 确认及 PKKPR 批准）、海域空间利用许可（KKPRL Laut）、建筑工程批准（PBG）、建筑功能合格证（SLF）、交通影响评估（Andalalin），以及建筑服务企业资质证书（SBUJK）、专业人员技能证书（SKK）和外国建筑服务企业代表处许可（BUJKA）。",
+    "ecosystemLinksLabels": [],
+    "layerTag": "第 1 与第 2 层 • 空间规划与公共工程建设（PUPR）",
+    "officialLinksLabels": [
+      "建筑工程管理信息系统（SIMBG）",
+      "OSS-RBA 基础要求官方清单"
+    ],
+    "qaList": [
+      {
+        "answer": "已制定详细空间规划（RDTR）区域的 KKPR 确认为自动签发（1 天）；非 RDTR 区域的 KKPR 批准（PKKPR）办理时限为 25 个工作日（特定情形 PKKPR 为 5 天）；海域 KKPRL 办理时限为 31 天，并适用“默认批准（fiktif positif）”机制。",
+        "question": "PP 28/2025 对陆域 KKPR 和海域 KKPRL 的签发时限（SLA）有何规定？"
+      },
+      {
+        "answer": "不需要。根据 PP 28/2025 第 13 条，若共享大厦或综合体管理方已取得空间规划许可（KKPR）、环境许可（PL）、PBG 及 SLF，其中的贸易或服务类经营者可直接继续申请营业许可（PB）及支持性许可（PB-UMKU），无需重复办理上述基础要件。",
+        "question": "在共享办公楼或商业综合体内的写字楼、商铺租户是否必须自行办理 PBG 和 SLF？"
+      }
+    ],
+    "shortDesc": "陆域空间利用适配性（KKPR Darat）与海域空间许可（KKPRL Laut）、建筑工程批准（PBG）与功能合格证（SLF）、第 13 条共享楼宇简化政策，以及建筑企业资质（SBUJK/SKK/BUJKA）。",
+    "simulationLabel": "建厂与建筑许可（SIMBG）模拟",
+    "technicalPoints": "适用第 28/2025 号政府条例（PP 28/2025）第 13 条放宽政策（共享大厦或综合体内的租户可免于重复提交基础要件）、微型企业自主声明机制（BKPM 第 1.S/2026 号通函）、通过 SIMBG 建筑管理系统申办 PBG/SLF，以及满足 LSBU/LPJK 要求（PJTBU/PJSKBU 技术负责人、SIMPK、SMKK 安全管理、SMAP 反贿赂管理体系）以取得 SBUJK。"
+  },
+  {
+    "code": "04",
+    "coreService": "依据工业部第 37/2025 号条例（Permenperin 37/2025，取代旧版 IUI 制度）办理工厂合法化手续、国家工业信息系统（SIINas）账户注册及季度数据申报（Permenperin 13/2025）、申请工业园区外设厂位置豁免、工业技术考量文件（Pertek）、工业核查（VKI/LHVKI）及本地含量认证（TKDN，Permenperin 35/2025）。",
+    "ecosystemLinksLabels": [
+      "外资（PMA）机器发运与建厂落地一站式服务"
+    ],
+    "layerTag": "第 2 与第 3 层 • 工业制造领域",
+    "officialLinksLabels": [
+      "审计署法律法规库（JDIH BPK）— 工业部第 37/2025 号条例",
+      "工业部国家工业信息系统（SIINas）门户"
+    ],
+    "qaList": [
+      {
+        "answer": "不再签发。工业部第 37/2025 号条例（Permenperin 37/2025）已废止旧版 IUI 法规（Permenperin 15/2019 与 45/2019），现行工厂合规资质以通过 OSS 签发的企业识别号（NIB）、标准证书或营业许可为准，并强制与 SIINas 系统账户关联。",
+        "question": "目前政府是否还签发传统的工业营业执照（IUI）？"
+      },
+      {
+        "answer": "符合 Permenperin 37/2025 所列 9 项豁免标准（例如小型工业、无需环评 AMDAL 的中型工业，或列入附件 III 特定原料/区位要求的 142 项 KBLI 目录）即可获准在工业园区外设厂，但须在 PKKPR 签发前完成筛选评估。",
+        "question": "工厂在什么情况下可以获准在工业园区以外设厂？"
+      }
+    ],
+    "shortDesc": "取代旧版工业营业执照（IUI）的工业部第 37/2025 号条例工厂合规、SIINas 账户注册与季报、工业园区外设厂豁免及本地含量认证（TKDN）。",
+    "simulationLabel": "制造业建厂与 SIINas 系统模拟",
+    "technicalPoints": "SIINas 核验材料最多允许补正 2 次，每次限期 10 个工作日；同一条集成生产线若涉及多个 KBLI 编码，可依据最高风险等级合并为一份申请文件办理（第 13 条）。连续 3 年未实际开展生产经营活动的工厂，其许可可被依法撤销（第 21 条）。"
+  },
+  {
+    "code": "05",
+    "coreService": "通过 Amdalnet 环境审批系统办理环境筛选与环境批准（SPPL、UKL-UPL/PKPLH、AMDAL/SKKL、DELH/DPLH，以及工业园区租户适用的 RKL-RPL Rinci 详细环境管理与监测方案），并联申办技术审批（Pertek：废水排放、废气排放、危险废物 B3 管理、交通影响评价 Andalalin）直至取得运营合格证（SLO），以及危险废物暂存点技术详规（Rintek TPS Limbah B3）。",
+    "ecosystemLinksLabels": [],
+    "layerTag": "第 1 与第 2 层 • 环境保护领域",
+    "officialLinksLabels": [
+      "环境部 Amdalnet 环评审批门户（KLH/BPLH）",
+      "PTSP KLH/BPLH — 危险废物（Limbah B3）储存技术详规指南"
+    ],
+    "qaList": [
+      {
+        "answer": "位于已具备园区级环境影响评价（AMDAL）的工业园区内的工厂，仅需编制详细环境管理与监测方案（RKL-RPL Rinci），并通过 Amdalnet 系统集成由园区管理方核准即可。",
+        "question": "位于工业园区内的工厂需要办理哪类环境审批文件？"
+      },
+      {
+        "answer": "不需要。根据环境部一站式综合服务中心（PTSP KLH/BPLH）规定，仅对自身经营活动产生的危险废物进行临时储存的企业，只需编制危险废物暂存技术详规（Rintek TPS Limbah B3）并纳入环境批准文件即可。",
+        "question": "工厂暂存自身产生的危险废物（Limbah B3）是否需要办理 Pertek 和 SLO？"
+      }
+    ],
+    "shortDesc": "环境管理承诺声明（SPPL）、UKL-UPL/PKPLH、环评报告（AMDAL/SKKL）、工业园区详细环境方案（RKL-RPL Rinci）、并联技术审批（Pertek）、运营合格证（SLO）及危险废物暂存技术详规（Rintek TPS Limbah B3）。",
+    "simulationLabel": "环境批准并联审批流程模拟",
+    "technicalPoints": "自 PP 28/2025 实施以来，技术审批（Pertek）不再造成流程阻塞，可与环评文件同步并联办理；仅暂存自身生产所产生危险废物（B3）的企业，只需编制 Rintek TPS B3 技术详规，无需额外申请 Pertek 或 SLO。"
+  },
+  {
+    "code": "06",
+    "coreService": "办理加工食品流通许可（BPOM MD/ML）、化妆品与保健品通报备案、e-BPOM 进出口证明（SKI/SKE）、卫生部医疗器械及家用健康用品（Alkes & PKRT）流通许可及仓储/生产质量体系认证（CDAKB/CPAKB）、清真产品保证机构（BPJPH）清真认证（SIHALAL）、132 类产品强制性 SNI 认证（SPPT SNI）与商品登记号（NPB）、SNI 豁免以及 42 类安全健康环保（K3L）产品登记。",
+    "ecosystemLinksLabels": [],
+    "layerTag": "第 3 层 • 产品流通许可与标准认证",
+    "officialLinksLabels": [
+      "卫生部医疗器械注册门户（Regalkes）",
+      "经济统筹部 — PP 40/2026 清真认证期限调整公告",
+      "贸易部消费者保护与贸易秩序司（Ditjen PKTN）— 强制 SNI 商品登记号（NPB）签发",
+      "贸易部消费者保护与贸易秩序司（Ditjen PKTN）— K3L 商品登记指南"
+    ],
+    "qaList": [
+      {
+        "answer": "根据修订 PP 42/2024 的第 40/2026 号政府条例（PP 40/2026），政府已将进口食品饮料、小微企业（UMK）产品、化妆品、天然药物、保健品及日用消费品的强制清真认证分阶段实施期限延至 2028 年 10 月。",
+        "question": "进口产品及化妆品的强制清真认证（Halal）最终过渡期限是什么时候？"
+      },
+      {
+        "answer": "医疗器械分销商或生产商必须先行取得优良分销规范证书（CDAKB）或优良生产规范证书（CPAKB），方可向卫生部 Regalkes 系统提交 A–D 类医疗器械流通许可证号（NIE）申请。",
+        "question": "在卫生部 Regalkes 系统申请医疗器械流通许可前，核心前置条件是什么？"
+      }
+    ],
+    "shortDesc": "食品药品监督管理局（BPOM）MD/ML 注册、化妆品备案、医疗器械（Alkes）CDAKB/CPAKB 认证、清真认证 Halal BPJPH（PP 40/2026）、132 类强制性国家标准（SPPT SNI/NPB）及 42 类 K3L 产品登记。",
+    "simulationLabel": "产品流通许可模拟（商标、BPOM、清真 Halal 与 SNI）",
+    "technicalPoints": "BPOM 食品注册非税国家收入（PNBP）收费适用第 15/2026 号政府条例（每项 20 万至 300 万印尼盾；小微企业 UMK 免费 0 印尼盾）；第 40/2026 号政府条例（PP 40/2026）已将小微企业产品、进口食品饮料、化妆品、保健品及消费品的强制清真认证过渡期调整至 2028 年 10 月。"
+  },
+  {
+    "code": "07",
+    "coreService": "商业贸易许可（贸易部第 33/2025 号条例），涵盖经销商/代理商登记证（STP）、特许经营登记证（STPW）、仓库登记证（TDG）、外国贸易公司代表处（传统 KP3A 及电商 KP3A PMSE）营业执照（SIUP3A）、法定计量（首次检定/周期检定 Tera/Tera Ulang）、创意经济许可，以及通过 e-Merek DJKI 办理商标、专利和工业品外观设计注册。",
+    "ecosystemLinksLabels": [],
+    "layerTag": "第 2 与第 4 层 • 商业贸易、创意经济与知识产权（DJKI）",
+    "officialLinksLabels": [
+      "司法部知识产权总局（DJKI）官方网站",
+      "DJKI 商标申请官费（PNBP）标准（PP 30/2026）"
+    ],
+    "qaList": [
+      {
+        "answer": "印度尼西亚采用商标“申请在先（first-to-file）”原则，率先在 e-Merek DJKI 提交商标注册者即为合法权利人；同时，商标注册凭证也是申请强制性 SNI 认证及特许经营协议登记（STPW）的必备前置文件。",
+        "question": "为什么必须在申请 BPOM 或 SNI 之前先在知识产权局（DJKI）完成商标注册？"
+      },
+      {
+        "answer": "是的。依据投资部/BKPM 第 5/2025 号条例，无论是传统 KP3A 还是达到特定交易量或访问量标准的电商类 KP3A PMSE，均须通过 OSS-RBA 申办外国贸易代表处营业执照（SIUP3A）。",
+        "question": "从事电子贸易（PMSE）的外国贸易公司代表处（KP3A）是否必须办理 SIUP3A？"
+      }
+    ],
+    "shortDesc": "经销商/代理商登记证（STP）、特许经营登记证（STPW）、仓库登记证（TDG）、外国贸易代表处营业执照（SIUP3A/KP3A）、法定计量检定（Tera）、创意经济及知识产权局（DJKI）商标注册。",
+    "simulationLabel": "DJKI 商标注册与产品流通许可模拟",
+    "technicalPoints": "印度尼西亚商标注册实行“申请在先（first-to-file）”原则；根据第 30/2026 号政府条例（PP 30/2026，2026 年 8 月生效），商标注册非税国家收入（PNBP）官费标准为一般申请人每类 280 万印尼盾，小微企业（UMK）每类 50 万印尼盾。"
+  },
+  {
+    "code": "08",
+    "coreService": "通过 OSS–Komdigi（通信与数字事务部）办理私营电子系统运营者登记（TDPSE）、依据第 3/2024 号条例办理电信/无线电设备认证 Postel（DJID）、依据第 15/2025 号条例（Permenkomdigi 15/2025）办理电信业务/ISP 运营许可，以及地理空间信息局（BIG）新增的地理空间行业许可。",
+    "ecosystemLinksLabels": [],
+    "layerTag": "第 2 与第 3 层 • 数字电子系统、无线电认证与地理空间",
+    "officialLinksLabels": [
+      "通信与数字事务部（Komdigi）私营电子系统（PSE）登记指南",
+      "Peraturan.go.id 法规门户 — 第 28/2025 号政府条例（PP 28/2025）"
+    ],
+    "qaList": [
+      {
+        "answer": "不是。根据通信与数字事务部（Komdigi）PSE 指南，每一套独立运行的电子系统（如独立网站与移动端 App）均须分别登记注册，以避免遭受网站或应用被屏蔽访问的行政处罚。",
+        "question": "同一家公司同时运营网站和移动端 App 时，是否只需申请一个 TDPSE 电子系统登记证？"
+      },
+      {
+        "answer": "Postel/DJID 持证主体最迟须在证书签发之日起 30 个工作日内，在系统上传已在设备上加贴二维码（QR）标签的实拍照片作为合规证明。",
+        "question": "Postel/DJID 认证证书签发后，二维码（QR）标签上报的法定时限是多久？"
+      }
+    ],
+    "shortDesc": "私营电子系统运营者登记（TDPSE）、Postel/DJID 无线电通信设备认证（7 步流程与二维码标签）、互联网服务提供商（ISP）及地理空间信息许可。",
+    "simulationLabel": "数字平台（PSE）、Postel 认证与个人数据保护法（UU PDP）合规模拟",
+    "technicalPoints": "Postel/DJID 设备认证共分 7 个步骤，文件审核时限为 1 个工作日，非税收费（PNBP）自 1,200 万印尼盾起，进口使用有效期 3 年，并须在证书签发后 30 个工作日内上传设备加贴二维码（QR）标签的照片完成合规报告。"
+  },
+  {
+    "code": "09",
+    "coreService": "通过 SIAPkerja/OSS 履行强制性用工报告（WLKP）、员工满 10 人企业公司规章制度（Peraturan Perusahaan）核准、劳务派遣机构许可（LPTKS）、特种设备安全检查（PJK3）及工厂重型设备/机械（叉车、起重机、锅炉）安全生产合格证（Suket K3 / SIA）办理，以及外籍劳工聘用计划（RPTKA）、电子签证（E23 工作签 / E28 投资签）与电子临时居留证（e-ITAS/KITAS）申办。",
+    "ecosystemLinksLabels": [],
+    "layerTag": "第 2、3 与第 4 层 • 劳动用工、安全生产（K3）与外籍劳工",
+    "officialLinksLabels": [
+      "OSS-RBA 系统（集成 RPTKA 审批入口）"
+    ],
+    "qaList": [
+      {
+        "answer": "自 2026 年 11 月 23 日起，依据第 27/2026 号法律（UU 27/2026），企业须通过集成后的 OSS 系统提交 RPTKA 审批申请，并缴纳每人每月 100 美元的 DKPTKA 技能发展基金。",
+        "question": "2026 年底之后，企业应通过哪个平台为外籍员工申请核准 RPTKA？"
+      },
+      {
+        "answer": "每台起重搬运设备及蒸汽锅炉/压力容器均须由具备资质的第三方安全机构（PJK3）进行检验测试（riksa uji），以取得省级劳工局签发的 K3 安全合格证明（Suket K3 / SIA）。",
+        "question": "工厂叉车、起重机和锅炉需要具备哪些文件才能通过 K3 安全审计？"
+      }
+    ],
+    "shortDesc": "强制性用工报告（WLKP）、公司规章制度、第三方机构特种设备检验（PJK3 / Suket K3），以及通过 OSS 办理 RPTKA 外籍劳工聘用计划、E23/E28 电子签证与 e-ITAS 电子居留证。",
+    "simulationLabel": "外籍劳工准证（RPTKA、e-Visa、e-ITAS）与 K3 安全认证模拟",
+    "technicalPoints": "自 2026 年 11 月 23 日起，依据第 27/2026 号法律（UU 27/2026），外籍劳工聘用计划（RPTKA）申请正式并入 OSS 系统（外籍劳工补偿金 DKPTKA 维持每职位每月 100 美元）。工厂重型设备须依据劳工部第 8/2020、38/2016 及 11/2026 号条例通过安全检验测试。"
+  },
+  {
+    "code": "10",
+    "coreService": "办理化肥与农药流通许可（第 7/2026 号政府条例与农业部第 34/2025 号条例）、动植物及植物源性新鲜食品（PSAT）进出口检验检疫手续（印尼检验检疫局 Barantin：AROPT/Phyto-Req 风险分析与 Prior Notice 装运前通知）、林业经营许可（PBPH）、海洋与渔业许可（海域空间 KKPRL、渔业营业执照 SIUP/捕捞证 SIPI、沿海及小岛区域 P3K），以及旅游业营业标准证书（旅游部第 6/2025 号条例）。",
+    "ecosystemLinksLabels": [],
+    "layerTag": "第 2 与第 3 层 • 农林、海洋渔业与旅游业",
+    "officialLinksLabels": [
+      "印尼检验检疫局（Barantin）— 植物及 PSAT 产品进口程序",
+      "海洋与渔业部（KKP）— PP 28/2025 沿海小岛区（P3K）与海域空间许可（KKPRL）",
+      "林业部法规库（JDIH Kemenhut）— PP 28/2025 林业领域规定"
+    ],
+    "qaList": [
+      {
+        "answer": "进口商须在检验检疫局（Barantin）完成风险分析（AROPT/Phyto-Req），随附出口国植物检疫证书（Phytosanitary Certificate），并确保境外出口商在货物起运前提交装运前通知（Prior Notice）。",
+        "question": "向印度尼西亚进口植物产品及植物源性新鲜食品（PSAT）前必须满足哪些检疫条件？"
+      },
+      {
+        "answer": "不可以。依据旅游部第 6/2025 号条例（Permenpar 6/2025），中高风险与高风险旅游企业最迟须在营业许可（PB）签发后 1 年内取得经 LSUP/LSPr 核验的标准证书。",
+        "question": "仅凭企业识别号（NIB）是否可以合法运营酒店、别墅或旅行社？"
+      }
+    ],
+    "shortDesc": "化肥与农药流通许可、检疫局 Barantin（AROPT/装运前通知 Prior Notice）、林业经营许可（PBPH）、海域空间许可（KKPRL）/渔业许可（SIUP/SIPI）及旅游业标准认证（LSUP）。",
+    "simulationLabel": "农产品/大宗商品进口与检验检疫模拟",
+    "technicalPoints": "中高风险及高风险旅游经营主体须在营业许可核验后 1 年内取得认证机构（LSUP/LSPr）签发的标准证书，并须同步调整至 KBLI 2025 分类编码（例如旅行社调整为 KBLI 79110）。"
+  },
+  {
+    "code": "11",
+    "coreService": "办理矿业服务企业许可（IUJP 及标准证书，依据 PP 39/2025 及能矿部第 7/2026 号条例）、电力工程辅助服务许可（IUJPTL）、医疗/工业辐射源使用许可（核能监管局 BAPETEN，通过 BALIS 2.5 系统办理）、国际货运代理经营许可（SIUJPT）、海运企业许可（SIUPAL）、危险货物运输许可（SPIONAM）以及专用码头/自用泊位许可（Tersus）。",
+    "ecosystemLinksLabels": [
+      "PT Alkanara Pratama Logistik 综合物流生态"
+    ],
+    "layerTag": "第 2 与第 3 层 • 能源矿产、核能与交通运输",
+    "officialLinksLabels": [
+      "OSS-RBA 系统（能源矿产与交通运输领域）"
+    ],
+    "qaList": [
+      {
+        "answer": "依据交通部第 1/2026 号条例（PM 1/2026）及 KBLI 2025，货代业务编码变更至 KBLI 52311，强制要求注册资本达到 12 亿印尼盾、办公室租约至少 2 年、具备 ISO 9001 质量认证与持证专业人员，且外资企业（PMA）必须采取合资模式。",
+        "question": "2026 年国际货运代理（SIUJPT）许可的核心申请条件发生了哪些变化？"
+      },
+      {
+        "answer": "通过 OSS 及 BALIS 2.5 系统申办电离辐射源使用许可通常需 1 至 3 个月，流程包括辐射屏蔽计算评估、辐射防护文件审查及辐射防护官（PPR）资格认证。",
+        "question": "医疗或工业无损检测（NDT）设备申请 BAPETEN 辐射许可通常需要多长时间？"
+      }
+    ],
+    "shortDesc": "矿业服务（IUJP）/电力服务（IUJPTL）许可、核能监管局 BALIS 2.5 辐射许可、货运代理 SIUJPT KBLI 52311（PM 1/2026）、海运 SIUPAL（175 总吨）、危化品运输（B3）与专用码头（Tersus）。",
+    "simulationLabel": "特殊行业许可模拟（交通运输、能矿 ESDM 与核辐射 BAPETEN）",
+    "technicalPoints": "依据交通部第 1/2026 号条例（Permenhub PM 1/2026），货运代理（JPT）行业编码调整为 KBLI 52311，法定资本要求为 12 亿印尼盾、办公场地租期不少于 2 年、须具备 ISO 9001 认证及持证专业人员，且外商投资（PMA）必须采用合资（Joint Venture）架构。海运许可（SIUPAL）要求自有船舶总吨位不低于 175 GT。"
+  },
+  {
+    "code": "12",
+    "coreService": "办理职业技能培训机构许可（隶属劳工局 Disnaker / 劳工部 VIN 系统的 LPK，编码 KBLI 78421，区别于隶属教育部的 LKP）、安保服务企业运营许可（KBLI 80110 项下 SIO BUJP 及国家警察总署 BOS 系统审计），以及合作社领域许可（合作社部第 4/2025 号条例）。",
+    "ecosystemLinksLabels": [],
+    "layerTag": "第 2 与第 3 层 • OSS 特定监管领域",
+    "officialLinksLabels": [
+      "审计署法律法规库（JDIH BPK）— 合作社部第 4/2025 号条例"
+    ],
+    "qaList": [
+      {
+        "answer": "职业培训机构（LPK，KBLI 78421）侧重于职业技能就业培训，受劳工局/劳工部主管并必须取得 VIN 职业培训机构编号；而 LKP 侧重于非正式学历教育培训，归口教育部管辖。",
+        "question": "印度尼西亚职业培训机构（LPK）与普通培训课程机构（LKP）在许可上有何区别？"
+      },
+      {
+        "answer": "封闭式合作社（仅面向内部社员提供服务）依据合作社部第 4/2025 号条例通过 OSS 受合作社部监管；而向非社员吸纳或发放资金的开放式合作社，则必须向金融服务管理局（OJK）申办金融业务许可。",
+        "question": "开放式（Open Loop）与封闭式（Close Loop）储蓄信贷合作社的许可规则有何不同？"
+      }
+    ],
+    "shortDesc": "职业培训机构 LPK（KBLI 78421 / VIN 编号）与非学历培训 LKP 的区分、安保服务运营许可 SIO BUJP（KBLI 80110 与国家警察 BOS 评分 ≥85），以及封闭式（Close Loop）与开放式（Open Loop）合作社许可。",
+    "simulationLabel": "特殊行业与合作社许可模拟",
+    "technicalPoints": "储蓄信贷合作社分为封闭式（Close Loop，通过 OSS 受合作社部监管）与开放式（Open Loop，须受金融服务管理局 OJK 许可监管）；申请 SIO BUJP 安保服务许可须具备 Gada Utama 高级安保资质，且国家警察 BOS 系统审计评分不得低于 85 分。"
+  },
+  {
+    "code": "13",
+    "coreService": "为四大非 OSS 管辖领域提供取得企业识别号（NIB）后的专项后续许可辅导——包括金融/金融科技/保险业通过金融服务管理局一站式门户（SPRINT OJK）申牌、支付服务提供商（PJP）在印度尼西亚央行（BI）申牌（央行第 10/2025 号条例 PBI 10/2025：第 1A、1B、2、3 类业务牌照包）、商品期货交易与仓单交易在商品期货交易监管局（Bappebti，第 2/2026 号条例）申牌；并联合 MUC Consulting 提供转让定价同期资料（TP Doc，财政部第 172/2023 号条例 PMK 172/2023）及个人数据保护实施条例（PP PDP 33/2026）合规服务。",
+    "ecosystemLinksLabels": [
+      "携手 MUC Consulting 提供企业税务与转让定价同期资料（TP Doc）专项协作"
+    ],
+    "layerTag": "第 4 层 • 四大非 OSS 监管金融领域、税务合规与个人数据保护法（UU PDP）",
+    "officialLinksLabels": [
+      "金融服务管理局（OJK）— SPRINT 一站式许可服务",
+      "印度尼西亚央行（Bank Indonesia）— 支付服务（PJP 与 PIP）许可",
+      "商品期货交易监管局（Bappebti）— 期货、仓单（SRG）与拍卖市场许可通函",
+      "财政部法规库（JDIH Kemenkeu）— PMK 172/2023 转让定价同期资料（TP Doc）规定"
+    ],
+    "qaList": [
+      {
+        "answer": "OSS 签发的 NIB 仅为基础身份编码；金融服务企业须通过 SPRINT OJK 门户申办实质运营牌照，而支付系统机构须依据印尼央行第 10/2025 号条例（PBI 10/2025）规定的第 1A、1B、2 或 3 类业务牌照包分类向印度尼西亚央行（BI）提交申请。",
+        "question": "金融科技（Fintech）或支付服务机构（PJP）在 OSS 取得 NIB 后，后续应如何申办经营牌照？"
+      },
+      {
+        "answer": "个人数据控制者最迟须于 2027 年 1 月 16 日前完成数据保护影响评估（DPIA），如达到大规模处理标准须任命个人数据保护官（DPO），更新数据处理者合同条款，并确保个人数据跨境传输具备合法依据。",
+        "question": "在 2027 年 1 月之前，企业针对第 33/2026 号个人数据保护条例（PP PDP 33/2026）须履行哪些核心义务？"
+      }
+    ],
+    "shortDesc": "取得 NIB 后的后续金融牌照：OJK SPRINT 一站式系统、印尼央行支付服务（PJP）、商品期货监管局（Bappebti）、携手 MUC Consulting 提供的转让定价同期资料（TP Doc）以及 PP PDP 33/2026 合规。",
+    "simulationLabel": "非 OSS 金融监管领域（OJK、BI 与 Bappebti）合规模拟",
+    "technicalPoints": "第 33/2026 号个人数据保护实施条例（PP PDP 33/2026）过渡期将于 2027 年 1 月 16 日届满，强制要求开展数据保护影响评估（DPIA）、针对大规模数据处理任命独立数据保护官（DPO）、签署数据处理者协议，并建立合法的跨境数据传输机制。"
+  }
+]

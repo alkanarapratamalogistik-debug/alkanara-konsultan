@@ -1,0 +1,343 @@
+[
+  {
+    "code": "00",
+    "coreService": "Business legality alignment advisory for PP No. 28/2025 (Government Regulation No. 28 of 2025, replacing PP 5/2021), implementing regulations Permeninves/BKPM (Ministry of Investment/Investment Coordinating Board Regulation) No. 5/2025 as amended by No. 7/2026, and the mandatory KBLI 2025 (Indonesian Standard Industrial Classification) transition under BPS (Statistics Indonesia) Regulation No. 7/2025 covering 22 categories (A–V).",
+    "ecosystemLinksLabels": [
+      "3-Layer Cost Audit Program (ALCOP)"
+    ],
+    "layerTag": "Layers 1–4 • PP 28/2025 (Government Regulation No. 28/2025) Foundation",
+    "officialLinksLabels": [
+      "OSS-RBA System (Risk-Based Online Single Submission – BKPM)",
+      "KBLI 2025 Alignment Announcement (BKPM / Ministry of Investment)",
+      "PP No. 28/2025 (Government Regulation No. 28 of 2025 – Peraturan.go.id)"
+    ],
+    "qaList": [
+      {
+        "answer": "PP 28/2025 clarifies the 4-layer licensing sequence (Basic Requirements, PB/Business Licensing, PB-UMKU/Licensing to Support Business Activities, and transactional permits), establishes binding SLA deadlines alongside a deemed-approved (fiktif positif) mechanism under Article 225, and expands OSS-RBA (Risk-Based Online Single Submission) coverage to 22 PBBR (Risk-Based Business Licensing) sectors.",
+        "question": "What is the main difference between PP 28/2025 (Government Regulation No. 28/2025) and PP 5/2021?"
+      },
+      {
+        "answer": "The KBLI 2025 alignment (BPS Regulation No. 7/2025) becomes mandatory in the OSS (Online Single Submission) system and Ditjen AHU (Directorate General of General Legal Administration) starting mid-2026, meaning all new entity incorporations and KBLI amendments must adopt the updated classification codes.",
+        "question": "When does KBLI 2025 (Indonesian Standard Industrial Classification 2025) become mandatory in OSS and AHU Online?"
+      }
+    ],
+    "shortDesc": "4-tier risk framework under PP 28/2025 (Government Regulation No. 28/2025), mandatory KBLI 2025 (Indonesian Standard Industrial Classification, 22 categories A–V) transition, and deemed-approved (fiktif positif) mechanism.",
+    "simulationLabel": "PT PMA (Foreign Investment Company) Incorporation & OSS-RBA Simulation",
+    "technicalPoints": "Mapping of the 4 risk tiers (Low, Medium-Low, Medium-High, High), utilization of the 3 new OSS (Online Single Submission) subsystems (Basic Requirements, Investment Facilities, and Partnerships), SLA (Service Level Agreement) deadline monitoring and deemed-approved (fiktif positif) mechanism under Article 225, and mitigation of supervisory administrative sanctions under Article 355."
+  },
+  {
+    "code": "01",
+    "coreService": "Specialist advisory by CV Alkanara since 2015 covering 6 types of PI (Import Approval: Forestry, TPT/Textiles, Iron & Steel, BMTB/Used Machinery & Capital Goods, Horticulture, and Tires), PE (Export Approval), Neraca Komoditas (Commodity Balance) quota submissions via Sinas NK, PKSI (Pre-Import Goods Classification Determination), COO / e-SKA (Electronic Certificate of Origin), LHVKI/LHVIU (Industrial Surveyor Verification Reports), customs facility integration (KB/Bonded Zone, KITE/Import Facility for Export Purposes, MITA/AEO), and H-5 Pre-Audit.",
+    "ecosystemLinksLabels": [
+      "Licensed PPJK (Customs Brokerage) Execution & Tanjung Priok H-5 Pre-Audit",
+      "Check 16,500+ HS Code Directory & Lartas Status",
+      "Article 22 Import Income Tax (PPh 22) Calculator & Form E Simulation",
+      "Comparison of Bonded Zone (KB), KITE & MITA Customs Facilities"
+    ],
+    "layerTag": "Layer 4 • Flagship Transactional & Customs Compliance",
+    "officialLinksLabels": [
+      "Indonesia National Single Window (INSW) Portal",
+      "INATRADE Portal (Ministry of Trade / Kemendag)",
+      "SIINas Portal (National Industrial Information System – Ministry of Industry / Kemenperin)"
+    ],
+    "qaList": [
+      {
+        "answer": "Under Article 135 paragraphs (2) and (3) of PP 28/2025 (Government Regulation No. 28/2025), export, import, Lartas (restricted/prohibited goods), and commodity balance licensing are excluded from the PB-UMKU (Licensing to Support Business Activities) category and processed instead via the SINSW–INATRADE and Sinas NK portals.",
+        "question": "Why are Import/Export Permits (PI/PE) and the Commodity Balance (Neraca Komoditas) not listed under the PB-UMKU menu in OSS?"
+      },
+      {
+        "answer": "Late submission of the monthly import realization report by the 15th of the following month triggers an import permit freeze for the same commodity, even if the validity period of the previous PI (Import Approval) has already expired.",
+        "question": "What are the consequences of missing the 15th-of-the-month import realization reporting deadline under Permendag 18/2026?"
+      }
+    ],
+    "shortDesc": "API-U/API-P (General/Producer Importer Identification Numbers), 6 types of PI (Import Approval), PE (Export Approval), Sinas NK (National Commodity Balance System), PKSI (Pre-Import Goods Classification), COO/e-SKA, KB/KITE/AEO, and H-5 Pre-Audit.",
+    "simulationLabel": "Lartas (Restricted Goods) & Used Machinery (BMTB) Import Simulation",
+    "technicalPoints": "Pursuant to Permendag (Ministry of Trade Regulation) No. 16/2025 as amended by No. 18/2026 and PMK (Ministry of Finance Regulation) No. 89/2026, API status conversion is strictly one-way (from API-U/General to API-P/Producer), import realization reports are mandatory by the 15th of each month, and import declaration corrections are executed through Voluntary Declaration/Payment."
+  },
+  {
+    "code": "02",
+    "coreService": "Incorporation of Local PT, PT PMA (Foreign-Owned Limited Liability Company), CV (Commanditaire Vennootschap), Foundations (Yayasan), and KPPA (Foreign Company Representative Office), processing of machinery import duty exemption facilities (BKPM Masterlist), and quarterly/semi-annual LKPM (Investment Activity Report) compliance.",
+    "ecosystemLinksLabels": [
+      "Integrated Machinery Shipping & PT PMA Factory Setup Service"
+    ],
+    "layerTag": "Layer 2 • Investment Sector",
+    "officialLinksLabels": [
+      "Official OSS-RBA LKPM (Investment Activity Report) Guide",
+      "New Machinery Import Masterlist Guide (BKPM / Ministry of Investment)"
+    ],
+    "qaList": [
+      {
+        "answer": "A PT PMA requires a minimum issued and paid-up capital of IDR 2.5 billion per company (maintained for 12 months), while the total investment plan must still exceed IDR 10 billion per 5-digit KBLI code per project location excluding land and buildings.",
+        "question": "What is the current minimum capital requirement to establish a PT PMA (Foreign-Owned Company) in Indonesia?"
+      },
+      {
+        "answer": "No. Although the company's minimum paid-up capital is IDR 2.5 billion, applying for an RPTKA-exempt Investor KITAS (E28) still requires personal share ownership by the foreign investor of at least IDR 10 billion.",
+        "question": "Does IDR 2.5 billion in paid-up capital automatically qualify for an Investor KITAS (E28 Limited Stay Permit)?"
+      }
+    ],
+    "shortDesc": "Incorporation of PT PMA (Foreign-Owned LLC), Local PT, CV, KPPA (Representative Office), Rp2.5B vs. >Rp10B capital structure, BKPM Masterlist, and LKPM (Investment Activity Report).",
+    "simulationLabel": "PT PMA Incorporation & Factory Setup Simulation",
+    "technicalPoints": "Pursuant to Permeninves/BKPM Regulation No. 5/2025 as amended by No. 7/2026 (Article 26), a strict separation applies between minimum issued and paid-up capital of IDR 2.5 billion per company (held/locked for at least 12 months) and total investment value exceeding IDR 10 billion per 5-digit KBLI (Indonesian Standard Industrial Classification) per project location excluding land and buildings. LKPM data is now cross-checked against tax filings in Coretax DJP (Directorate General of Taxes)."
+  },
+  {
+    "code": "03",
+    "coreService": "Processing of Land KKPR (Spatial Utilization Conformity Confirmation/Approval via RDTR Confirmation & PKKPR), Marine KKPRL, PBG (Building Approval), SLF (Certificate of Functional Worthiness), Andalalin (Traffic Impact Assessment), as well as construction business certifications SBUJK (Construction Business Entity Certificate), SKK (Work Competency Certificate), and BUJKA (Foreign Construction Representative Office).",
+    "ecosystemLinksLabels": [],
+    "layerTag": "Layers 1 & 2 • Spatial Planning & Public Works (PUPR)",
+    "officialLinksLabels": [
+      "Building Management Information System (SIMBG – Ministry of Public Works)",
+      "OSS-RBA Basic Requirements Directory"
+    ],
+    "qaList": [
+      {
+        "answer": "KKPR Confirmation for areas with an established RDTR (Detailed Spatial Plan) is issued automatically (1 day), non-RDTR KKPR Approval (PKKPR) carries a 25-working-day SLA (5 days for specific-condition PKKPR), and Marine KKPRL has a 31-day SLA with a deemed-approved (fiktif positif) mechanism.",
+        "question": "What are the issuance SLA deadlines for Land KKPR and Marine KKPRL under PP 28/2025?"
+      },
+      {
+        "answer": "No. Pursuant to Article 13 of PP 28/2025, trading or service businesses located in a shared building or complex whose operator already holds KKPR, Environmental Approval (PL), PBG, and SLF may proceed directly to PB/PB-UMKU applications without repeating those basic requirements.",
+        "question": "Do office or shophouse tenants in a shared building need to obtain their own PBG (Building Approval) and SLF (Certificate of Functional Worthiness)?"
+      }
+    ],
+    "shortDesc": "Land KKPR & Marine KKPRL (Spatial Utilization Conformity), PBG (Building Approval) & SLF (Certificate of Functional Worthiness) via SIMBG, Article 13 shared-building exemption, and SBUJK/SKK/BUJKA.",
+    "simulationLabel": "Factory & Building Setup Simulation (SIMBG)",
+    "technicalPoints": "Leveraging Article 13 of PP 28/2025 (exemption from redundant basic requirements for tenants in shared buildings/complexes), micro-business self-declarations (BKPM Circular Letter 1.S/2026), PBG/SLF applications through SIMBG (Building Management Information System), and fulfillment of LSBU/LPJK requirements (PJTBU/PJSKBU, SIMPK, SMKK, SMAP) for SBUJK."
+  },
+  {
+    "code": "04",
+    "coreService": "Processing factory legality under Permenperin (Ministry of Industry Regulation) No. 37/2025 (replacing the legacy IUI/Industrial Business License), SIINas (National Industrial Information System) account registration and quarterly reporting (Permenperin 13/2025), Industrial Estate (Kawasan Industri) location exemption applications, industrial Pertek (Technical Approvals), VKI/LHVKI (Industrial Verification Reports), and TKDN (Domestic Component Level) certification (Permenperin 35/2025).",
+    "ecosystemLinksLabels": [
+      "Integrated Machinery Shipping & PT PMA Factory Setup Service"
+    ],
+    "layerTag": "Layers 2 & 3 • Industrial Sector",
+    "officialLinksLabels": [
+      "JDIH BPK — Ministry of Industry Regulation (Permenperin) No. 37/2025",
+      "SIINas Portal (National Industrial Information System – Kemenperin)"
+    ],
+    "qaList": [
+      {
+        "answer": "No. Permenperin No. 37/2025 repealed the legacy IUI regulations (Permenperin 15/2019 and 45/2019), so factory legality now takes the form of an NIB (Business Identification Number), Standard Certificate (Sertifikat Standar), or License through OSS integrated mandatorily with a SIINas account.",
+        "question": "Is the Industrial Business License (IUI) still issued today?"
+      },
+      {
+        "answer": "An exemption to locate outside an Industrial Estate is granted if the project meets the 9 criteria under Permenperin 37/2025 (such as small industries, non-AMDAL medium industries, or any of the 142 raw-material/site-specific KBLI entries listed in Annex III), with screening conducted prior to PKKPR issuance.",
+        "question": "When is a factory permitted to operate outside an Industrial Estate (Kawasan Industri)?"
+      }
+    ],
+    "shortDesc": "Factory legality under Permenperin 37/2025 replacing IUI (Industrial Business License), SIINas (National Industrial Information System) account & reporting, Industrial Estate exemptions, and TKDN (Domestic Component Level).",
+    "simulationLabel": "Manufacturing Factory & SIINas Setup Simulation",
+    "technicalPoints": "Verification document revisions in SIINas are capped at 2 attempts with a 10-working-day limit each; a single integrated production line covering multiple KBLI codes may be consolidated into one dossier based on the highest risk tier (Article 13). Factories inactive for 3 consecutive years are subject to license revocation (Article 21)."
+  },
+  {
+    "code": "05",
+    "coreService": "Screening and preparation of Environmental Approvals (SPPL/Statement of Environmental Management Capability, UKL-UPL/PKPLH, AMDAL/SKKL Environmental Impact Assessment, DELH/DPLH, and Detailed RKL-RPL for Industrial Estate tenants) in Amdalnet, parallel processing of Pertek (Technical Approvals for Wastewater, Emissions, Hazardous/B3 Waste Management, and Andalalin) through to SLO (Operational Worthiness Certificate), and B3 Waste Temporary Storage (TPS) Technical Details (Rintek).",
+    "ecosystemLinksLabels": [],
+    "layerTag": "Layers 1 & 2 • Environmental Sector",
+    "officialLinksLabels": [
+      "Amdalnet Portal (Ministry of Environment / KLH/BPLH)",
+      "PTSP KLH/BPLH — Technical Details (Rintek) for B3 Waste Storage"
+    ],
+    "qaList": [
+      {
+        "answer": "A factory situated inside an Industrial Estate that already holds an estate-wide AMDAL only needs to prepare a Detailed RKL-RPL (Environmental Management and Monitoring Plan) approved by the estate operator through Amdalnet integration.",
+        "question": "What environmental document is required for a factory located inside an Industrial Estate?"
+      },
+      {
+        "answer": "No. Pursuant to PTSP KLH/BPLH (Ministry of Environment One-Stop Service) rules, companies that only conduct temporary storage of B3 waste generated from their own operations need only prepare Technical Details (Rintek) for B3 Waste Temporary Storage integrated into their Environmental Approval.",
+        "question": "Does temporary storage of a factory's own B3 (hazardous) waste require a Pertek (Technical Approval) and SLO (Operational Worthiness Certificate)?"
+      }
+    ],
+    "shortDesc": "SPPL, UKL-UPL/PKPLH, AMDAL/SKKL, Industrial Estate Detailed RKL-RPL, parallel Pertek (Technical Approval), SLO (Operational Worthiness Certificate), and B3 Waste TPS Rintek.",
+    "simulationLabel": "Parallel Environmental Approval Simulation",
+    "technicalPoints": "Under PP 28/2025, Pertek no longer bottlenecks the licensing queue because it can be processed in parallel with environmental documents; companies that solely store their own generated B3 (hazardous) waste only need to prepare a B3 Waste TPS Rintek without requiring a Pertek or SLO."
+  },
+  {
+    "code": "06",
+    "coreService": "Processed food distribution permits (BPOM MD/ML), cosmetics & health supplement notifications, e-BPOM SKI/SKE (Import/Export Certificates), Ministry of Health Medical Devices (Alkes) & PKRT distribution permits (including CDAKB/CPAKB facility certifications), BPJPH Halal certification (SIHALAL), Mandatory SNI (Indonesian National Standard) SPPT & NPB (Goods Registration Number covering 132 products), SNI Exemptions, and registration of 42 K3L (Occupational Safety, Health, and Environmental) goods.",
+    "ecosystemLinksLabels": [],
+    "layerTag": "Layer 3 • Distribution Permits & Product Standards",
+    "officialLinksLabels": [
+      "Ministry of Health Medical Device Registration Portal (Regalkes)",
+      "Coordinating Ministry for Economic Affairs — Halal Deadline Adjustment (PP 40/2026)",
+      "Ditjen PKTN Kemendag — NPB Issuance (Mandatory SNI)",
+      "Ditjen PKTN Kemendag — K3L Goods Registration"
+    ],
+    "qaList": [
+      {
+        "answer": "Under PP No. 40/2026 (amending PP 42/2024), the government extended the phasing period for mandatory Halal certification covering imported food/beverages, UMK (Micro and Small Enterprises), cosmetics, natural medicines, supplements, and consumer goods until October 2028.",
+        "question": "What is the deadline for mandatory Halal certification on imported products and cosmetics?"
+      },
+      {
+        "answer": "Both distributors and manufacturers must first obtain a Good Distribution/Manufacturing Practice certificate (CDAKB or CPAKB) before applying for a Class A–D Medical Device Distribution Permit Number (NIE) in Regalkes.",
+        "question": "What is the primary prerequisite before registering a Medical Device (Alkes) distribution permit in Kemenkes Regalkes?"
+      }
+    ],
+    "shortDesc": "BPOM MD/ML (Food & Drug Agency domestic/import registration), Cosmetics, Medical Devices CDAKB/CPAKB, BPJPH Halal (PP 40/2026), 132 mandatory SNI/NPB items, and 42 K3L goods.",
+    "simulationLabel": "Product Distribution Permit Simulation (Trademark, BPOM, Halal & SNI)",
+    "technicalPoints": "BPOM food registration PNBP (Non-Tax State Revenue) fees follow PP No. 15/2026 (IDR 200,000–IDR 3,000,000 per item; free/IDR 0 for Micro and Small Enterprises/UMK); mandatory halal deadlines were adjusted by PP No. 40/2026 until October 2028 for UMK products, imported food/beverages, cosmetics, supplements, and consumer goods."
+  },
+  {
+    "code": "07",
+    "coreService": "Trade business licensing (Permendag No. 33/2025) covering Distributor/Agent Registration Certificates (STP), Franchise Registration Certificates (STPW), Warehouse Registration (TDG), SIUP3A for Foreign Trade Representative Offices (KP3A Non-PMSE & E-Commerce/PMSE), Legal Metrology (Verification/Re-verification), Creative Economy, and Trademark/Patent/Industrial Design filings via e-Merek DJKI (Directorate General of Intellectual Property).",
+    "ecosystemLinksLabels": [],
+    "layerTag": "Layers 2 & 4 • Trade, Creative Economy & IP (DJKI)",
+    "officialLinksLabels": [
+      "Directorate General of Intellectual Property (DJKI)",
+      "DJKI Trademark PNBP Fee Schedule (PP 30/2026)"
+    ],
+    "qaList": [
+      {
+        "answer": "Because Indonesia applies a strict first-to-file system, whoever registers a mark first in e-Merek DJKI holds legal ownership; the trademark filing/certificate is also a mandatory prerequisite when applying for Mandatory SNI (Indonesian National Standard) and Franchise Registration (STPW).",
+        "question": "Why must trademark registration at DJKI (Directorate General of Intellectual Property) be completed before applying for BPOM or SNI?"
+      },
+      {
+        "answer": "Yes. Pursuant to Permeninves/BKPM No. 5/2025, both conventional KP3As and e-commerce KP3As (PMSE) meeting specified transaction or traffic thresholds must obtain a SIUP3A through OSS-RBA.",
+        "question": "Is a KP3A (Foreign Trade Representative Office) operating in e-commerce (PMSE) required to hold a SIUP3A?"
+      }
+    ],
+    "shortDesc": "Distributor STP, Franchise STPW, Warehouse TDG, SIUP3A/KP3A (Foreign Trade Representative Office), Legal Metrology calibration, Creative Economy, and DJKI Trademarks.",
+    "simulationLabel": "DJKI Trademark & Product Distribution Permit Simulation",
+    "technicalPoints": "Indonesia follows the first-to-file principle for trademarks; PNBP (Non-Tax State Revenue) trademark filing fees under PP No. 30/2026 (effective August 2026) are IDR 2,800,000/class (general) and IDR 500,000/class (Micro & Small Enterprises/UMK)."
+  },
+  {
+    "code": "08",
+    "coreService": "Private-Scope Electronic System Operator registration (TDPSE) in OSS–Komdigi (Ministry of Communication and Digital), Postel (DJID) telecommunications/wireless equipment certification under Permenkominfo 3/2024, telecommunications service provider/ISP licensing (Permenkomdigi No. 15/2025), and the new Geospatial Information sector (BIG / Geospatial Information Agency).",
+    "ecosystemLinksLabels": [],
+    "layerTag": "Layers 2 & 3 • Digital, Postel & Geospatial",
+    "officialLinksLabels": [
+      "Komdigi Private-Scope PSE Registration Guide",
+      "Peraturan.go.id Portal — PP No. 28/2025 (Government Regulation No. 28 of 2025)"
+    ],
+    "qaList": [
+      {
+        "answer": "No. According to PSE Komdigi guidelines, each standalone electronic system (separate website and mobile application) must be registered individually to avoid access-blocking sanctions.",
+        "question": "Can a single TDPSE (Electronic System Operator Certificate) cover both a company's website and mobile app?"
+      },
+      {
+        "answer": "Postel/DJID certificate holders must upload photographic proof of the affixed QR Label on the device no later than 30 working days from the certificate issuance date.",
+        "question": "What is the reporting deadline for the QR Label after a Postel/DJID certificate is issued?"
+      }
+    ],
+    "shortDesc": "Private-Scope PSE Registration (TDPSE), Postel/DJID wireless device certification (7 steps & QR Label), ISP licensing, and Geospatial Information.",
+    "simulationLabel": "Digital, Postel & PDP Law Compliance Simulation",
+    "technicalPoints": "Postel/DJID certification comprises 7 steps with a 1-working-day document verification turnaround, PNBP fees starting from IDR 12 million, a 3-year import validity period, and mandatory QR Label photo reporting within 30 working days after certificate issuance."
+  },
+  {
+    "code": "09",
+    "coreService": "WLKP (Mandatory Manpower Reporting) compliance in SIAPkerja/OSS, ratification of Company Regulations (≥10 employees), outsourcing agency licensing (LPTKS), PJK3 technical inspection & issuance of Suket K3 / SIA (Occupational Safety & Health Certificates) for Heavy Equipment and Factory Machinery (forklifts, cranes, boilers), as well as RPTKA (Expatriate Placement Plan), e-Visa (E23 Work / E28 Investor), and e-ITAS/KITAS (Limited Stay Permit) processing.",
+    "ecosystemLinksLabels": [],
+    "layerTag": "Layers 2, 3 & 4 • Manpower & Foreign Workers (TKA)",
+    "officialLinksLabels": [
+      "OSS-RBA System (RPTKA Integration)"
+    ],
+    "qaList": [
+      {
+        "answer": "Starting November 23, 2026, corporate RPTKA approval applications are processed via OSS integration under Law No. 27/2026, subject to a DKPTKA (Skill Development Fund) payment of USD 100 per position per month.",
+        "question": "Where do companies apply for RPTKA (Foreign Worker Utilization Plan) approval starting late 2026?"
+      },
+      {
+        "answer": "Every lifting/transport unit and steam boiler/pressure vessel must undergo inspection and testing by an accredited PJK3 (Occupational Safety & Health Service Company) to obtain a K3 Compliance Certificate (Suket K3 / SIA) from the Provincial Manpower Office (Disnaker).",
+        "question": "What mandatory documents are required for factory forklifts, cranes, and boilers to pass a K3 (Occupational Safety & Health) audit?"
+      }
+    ],
+    "shortDesc": "WLKP (Mandatory Manpower Report), Company Regulations, PJK3 inspection / Suket K3 for heavy machinery, plus RPTKA (Foreign Worker Utilization Plan) via OSS, E23/E28 e-Visa & e-ITAS.",
+    "simulationLabel": "Foreign Worker (RPTKA, e-Visa, e-ITAS/KITAS) & K3 Safety Simulation",
+    "technicalPoints": "Effective November 23, 2026, RPTKA submissions moved into the OSS system under Law (UU) No. 27/2026 (with the DKPTKA levy remaining USD 100/position/month). Factory heavy machinery must pass inspection pursuant to Permenaker (Ministry of Manpower Regulations) 8/2020, 38/2016, and 11/2026."
+  },
+  {
+    "code": "10",
+    "coreService": "Fertilizer & pesticide distribution permits (PP No. 7/2026 & Permentan No. 34/2025), plant/PSAT (Fresh Food of Plant Origin) export–import quarantine procedures (Barantin: AROPT/Phyto-Req & Prior Notice), forestry concessions (PBPH), marine & fisheries licensing (KKPRL, SIUP/SIPI, P3K zones), and Tourism Business Standard Certificates (Permenpar No. 6/2025).",
+    "ecosystemLinksLabels": [],
+    "layerTag": "Layers 2 & 3 • Agro, Maritime & Tourism",
+    "officialLinksLabels": [
+      "Barantin — Plant & PSAT Import Procedures",
+      "KKP (Ministry of Marine Affairs) — PP 28/2025 for P3K Zones & KKPRL",
+      "JDIH Ministry of Forestry — PP 28/2025 Forestry Sector"
+    ],
+    "qaList": [
+      {
+        "answer": "Importers must undergo Risk Analysis (AROPT/Phyto-Req) at Barantin (Indonesian Quarantine Agency), attach a Phytosanitary Certificate from the country of origin, and ensure the exporter submits a Prior Notice before shipment departure.",
+        "question": "What are the mandatory quarantine requirements before importing plants and PSAT (Fresh Food of Plant Origin) into Indonesia?"
+      },
+      {
+        "answer": "No. Pursuant to Ministry of Tourism Regulation (Permenpar) No. 6/2025, Medium-High and High-risk tourism businesses must obtain a verified Standard Certificate from an LSUP/LSPr (Tourism Business Certification Body) within 1 year of PB issuance.",
+        "question": "Is an NIB (Business Identification Number) alone sufficient to operate a hotel, villa, or travel agency?"
+      }
+    ],
+    "shortDesc": "Fertilizers & pesticides, Barantin quarantine (AROPT/Prior Notice), forestry PBPH, marine KKPRL/SIUP/SIPI, and tourism LSUP.",
+    "simulationLabel": "Commodity Import & Quarantine Simulation",
+    "technicalPoints": "Medium-High and High-risk tourism businesses must obtain an LSUP/LSPr-verified Standard Certificate within 1 year of Business License (PB) verification and align with KBLI 2025 codes (e.g., KBLI 79110 for Travel Agencies)."
+  },
+  {
+    "code": "11",
+    "coreService": "Mining services licensing (IUJP & Standard Certificate under PP 39/2025 & Permen ESDM 7/2026), power sector licensing (IUJPTL), medical/industrial radiation source utilization permits (BAPETEN via BALIS 2.5), SIUJPT (Freight Forwarding Services Business License), SIUPAL shipping permits, B3 (hazardous goods) transport permits (SPIONAM), and Special Terminals (Tersus).",
+    "ecosystemLinksLabels": [
+      "PT Alkanara Pratama Logistik Ecosystem"
+    ],
+    "layerTag": "Layers 2 & 3 • Energy, Nuclear & Transportation",
+    "officialLinksLabels": [
+      "OSS-RBA System (ESDM & Transportation)"
+    ],
+    "qaList": [
+      {
+        "answer": "Under Permenhub PM No. 1/2026 and KBLI 2025, the JPT code shifts to KBLI 52311 with requirements for IDR 1.2 billion in authorized capital, a minimum 2-year office lease, ISO 9001 certification, certified technical experts, and a mandatory joint venture structure for PT PMA.",
+        "question": "What are the key requirement changes for a Freight Forwarding License (SIUJPT) in 2026?"
+      },
+      {
+        "answer": "Processing an ionizing radiation source utilization permit through OSS and BALIS 2.5 takes approximately 1 to 3 months, covering shielding calculation review, radiation protection documentation, and Radiation Protection Officer (PPR) certification.",
+        "question": "How long does it take to obtain a BAPETEN radiation permit for medical or industrial NDT equipment?"
+      }
+    ],
+    "shortDesc": "ESDM IUJP/IUJPTL, BAPETEN BALIS 2.5 radiation permits, SIUJPT KBLI 52311 (PM 1/2026), SIUPAL GT 175, B3 Transport & Tersus (Special Terminal).",
+    "simulationLabel": "Special Sectors Simulation (Transportation, ESDM & BAPETEN)",
+    "technicalPoints": "Under Ministry of Transportation Regulation PM No. 1/2026, freight forwarding (JPT) transitions to KBLI 52311 (IDR 1.2B authorized capital, minimum 2-year office lease, ISO 9001, certified experts, and mandatory joint venture for PT PMA). SIUPAL requires ownership of vessels of at least GT 175."
+  },
+  {
+    "code": "12",
+    "coreService": "Licensing for Job Training Institutes (LPK KBLI 78421 under Disnaker/VIN Kemnaker vs. non-formal LKP under Kemendikbudristek), Operational Permits for Security Service Business Entities (SIO BUJP under KBLI 80110 & Police BOS audit), and Cooperative sector licensing (Permenkop No. 4/2025).",
+    "ecosystemLinksLabels": [],
+    "layerTag": "Layers 2 & 3 • Special OSS Sectors",
+    "officialLinksLabels": [
+      "JDIH BPK — Ministry of Cooperatives Regulation (Permenkop) No. 4/2025"
+    ],
+    "qaList": [
+      {
+        "answer": "A Job Training Institute (LPK, KBLI 78421) focuses on vocational employment competencies under Disnaker/Kemnaker (Ministry of Manpower) supervision and must hold a VIN (Vocational Identification Number), whereas an LKP focuses on non-formal educational courses under the Ministry of Education.",
+        "question": "What is the difference between LPK and LKP licensing in Indonesia?"
+      },
+      {
+        "answer": "Closed-Loop Cooperatives (serving members only) are supervised by the Ministry of Cooperatives via OSS under Permenkop 4/2025, whereas Open-Loop Cooperatives raising or disbursing funds outside their membership must obtain a business license from OJK (Financial Services Authority).",
+        "question": "How are Open-Loop vs. Closed-Loop Savings and Loan Cooperatives regulated?"
+      }
+    ],
+    "shortDesc": "LPK (Job Training Institute, KBLI 78421 / VIN) vs. LKP, SIO BUJP (Security Services Permit, KBLI 80110 & BOS Polri score ≥85), and Closed-Loop vs. Open-Loop Cooperatives.",
+    "simulationLabel": "Special Sectors & Cooperatives Simulation",
+    "technicalPoints": "Savings and Loan Cooperatives are divided into Closed-Loop (supervised by the Ministry of Cooperatives via OSS) and Open-Loop (subject to OJK/Financial Services Authority licensing); SIO BUJP applications require Gada Utama qualification and a minimum Police BOS audit score of 85."
+  },
+  {
+    "code": "13",
+    "coreService": "Post-NIB (Business Identification Number) advanced advisory for the 4 non-OSS sectors—financial services/fintech/insurance via the SPRINT OJK one-stop portal, Payment Service Providers (PJP) at Bank Indonesia (PBI No. 10/2025: Activity Packages 1A, 1B, 2, 3), and futures/Warehouse Receipt trading (Bappebti, Perbappebti No. 2/2026)—plus Transfer Pricing Documentation (TP Doc, PMK 172/2023) in collaboration with MUC Consulting and PP PDP (Personal Data Protection) No. 33/2026 compliance.",
+    "ecosystemLinksLabels": [
+      "Corporate Tax & Transfer Pricing (TP Doc) Collaboration with MUC Consulting"
+    ],
+    "layerTag": "Layer 4 • 4 Non-OSS Sectors, Tax & PDP Law",
+    "officialLinksLabels": [
+      "OJK (Financial Services Authority) — SPRINT One-Stop Licensing Service",
+      "Bank Indonesia — PJP & PIP Payment System Licensing",
+      "Bappebti — Circular on PBK, SRG & Auction Market Licensing",
+      "JDIH Ministry of Finance (Kemenkeu) — PMK No. 172/2023 (TP Doc)"
+    ],
+    "qaList": [
+      {
+        "answer": "An NIB in OSS serves solely as basic corporate identification; operational licenses for financial service providers must be processed via the SPRINT OJK (Financial Services Authority) portal, while payment system licenses are processed at Bank Indonesia under Activity Packages 1A, 1B, 2, or 3 of PBI No. 10/2025.",
+        "question": "What is the licensing workflow for a Fintech or Payment Service Provider (PJP) after obtaining an NIB from OSS?"
+      },
+      {
+        "answer": "Personal Data Controllers must complete Data Protection Impact Assessments (DPIAs), appoint a Data Protection Officer (DPO) where large-scale processing criteria apply, update Data Processor contracts, and establish lawful cross-border data transfer mechanisms before January 16, 2027.",
+        "question": "What are the main corporate obligations under PP PDP No. 33/2026 (Personal Data Protection Regulation) before January 2027?"
+      }
+    ],
+    "shortDesc": "Post-NIB advanced licensing via SPRINT OJK, Bank Indonesia (PJP), Bappebti, Transfer Pricing Docs (TP Doc) with MUC Consulting, and PP PDP 33/2026.",
+    "simulationLabel": "Non-OSS Financial Sectors Simulation (OJK, BI & Bappebti)",
+    "technicalPoints": "The transition period under PP PDP No. 33/2026 ends on January 16, 2027, mandating DPIAs (Data Protection Impact Assessments), appointment of an independent DPO (Data Protection Officer) for large-scale processing, Data Processor agreements, and cross-border data transfer readiness."
+  }
+]

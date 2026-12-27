@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { SIMULATIONS } from '@/data/simulations';
+import { getLocalizedSimulations } from '@/lib/localized-data';
 import { SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
 import { UI_LABELS } from '@/data/ui-labels';
 
@@ -13,6 +13,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const locale: Locale = isValidLocale(lang) ? lang : 'id';
 const ui = UI_LABELS[locale];
+const simulations = getLocalizedSimulations(locale);
 ---
 
 <BaseLayout locale={locale} title={ui.simHub.metaTitle} description={ui.simHub.metaDesc}>
@@ -28,7 +29,7 @@ const ui = UI_LABELS[locale];
       </div>
 
       <div class="sim-hub__grid">
-        {SIMULATIONS.map((sim) => (
+        {simulations.map((sim) => (
           <a
             href={localizedPath(locale, `/simulasi/${sim.slug}/`)}
             class:list={[

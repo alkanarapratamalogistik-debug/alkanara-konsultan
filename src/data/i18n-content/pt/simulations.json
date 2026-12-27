@@ -1,0 +1,542 @@
+[
+  {
+    "code": "01",
+    "complexity": "Alta • 5 Etapas Control Tower",
+    "focusSummary": "Fluxo de importação ponta a ponta sob a Permendag n.º 16/2025, alterada pela n.º 18/2026, Sinas NK e Pré-Auditoria D-5 para evitar canal vermelho e demurrage.",
+    "relatedClusterLabel": "Cluster 01: Exportação–Importação, Lartas e Alfândega",
+    "steps": [
+      {
+        "checklist": [
+          "NIB ativo com código KBLI 2025 correspondente à mercadoria",
+          "Estatuto API-P ou API-U verificado no OSS-RBA",
+          "Confirmação do Estatuto de Contribuinte (KSWP) válida no Coretax DJP"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Pronto para avançar para a definição do Código HS e PKSI",
+            "id": "api-p",
+            "label": "API-P (Produtor / Utilizador Direto)",
+            "outcomeText": "Cumpre os requisitos para solicitar a Pertek do Ministério da Indústria (Kemenperin) e a Autorização de Importação (PI) de BMTB ou matérias-primas industriais próprias.",
+            "outcomeTitle": "Via Legal para Máquinas Usadas (BMTB) e Matérias-Primas"
+          },
+          {
+            "extraSla": "Conversão obrigatória para API-P (alteração unidirecional) para importar BMTB",
+            "id": "api-u",
+            "label": "API-U (Importador Geral / Comercial)",
+            "outcomeText": "A API-U só está autorizada a importar bens novos para comercialização. Pedidos de PI para máquinas usadas (BMTB) com API-U serão automaticamente recusados.",
+            "outcomeTitle": "Alerta de Bloqueio Regulatório para BMTB"
+          }
+        ],
+        "decisionPrompt": "Selecione o estatuto do Número de Identificação de Importador (API) da sua empresa:",
+        "narrative": "Antes de encomendar mercadorias de fornecedores estrangeiros, assegure-se de que o seu NIB possua o estatuto correto de API. Desde a Permendag 16/2025, a alteração do estatuto da API só pode ser feita em sentido único (de API-U para API-P), e a API-U está proibida de importar máquinas usadas (BMTB).",
+        "num": "01",
+        "redFlag": "A API-U (Importador Geral/Comercial) está proibida de importar Bens de Capital Não Novos (BMTB/Máquinas Usadas). Utilize a API-P na qualidade de utilizador direto.",
+        "regulation": "Permendag 16/2025 alt. pela 18/2026 • PP 28/2025",
+        "shortLabel": "Validação da API",
+        "sla": "1–3 Dias Úteis (Verificação KBLI 2025 e KSWP)",
+        "title": "Etapa 1 — Validação de Identidade e Estatuto da API (OSS-RBA)"
+      },
+      {
+        "checklist": [
+          "Lista de Códigos HS BTKI de 8 dígitos validada no INSW",
+          "Especificações técnicas, catálogos e folhetos da máquina/produto",
+          "Decisão de PKSI emitida pela DJBC (em caso de especificações complexas)"
+        ],
+        "narrative": "Erros na definição do Código HS representam até 40% dos atrasos nos portos. Para bens industriais novos ou especificações complexas, solicite a Determinação de Classificação de Mercadorias Antes da Importação (PKSI) para evitar divergências tarifárias e autos de infração aduaneira.",
+        "num": "02",
+        "redFlag": "Não confie em Códigos HS estimados pelo fornecedor estrangeiro; a diferença de 1 dígito na BTKI pode alterar o estatuto de isento de Lartas para sujeito a PI e LS obrigatórios.",
+        "regulation": "BTKI 2022/2026 • Regras de PKSI da DJBC",
+        "shortLabel": "Código HS e PKSI",
+        "sla": "1 Dia (Consulta Lartas INSW) • 30 Dias (PKSI DJBC)",
+        "title": "Etapa 2 — Definição do Código HS de 8 Dígitos e PKSI (CEISA / INSW)"
+      },
+      {
+        "checklist": [
+          "Conta SIINas ativa e último relatório trimestral em conformidade",
+          "Plano Anual de Necessidades no Sinas NK (para mercadorias sujeitas a NK)",
+          "Parecer Técnico (Pertek) do Kemenperin emitido eletronicamente"
+        ],
+        "narrative": "Nos termos do Artigo 135 do PP 28/2025, as licenças de importação não são PB-UMKU no OSS. Mercadorias estratégicas como ferro e aço, têxteis (TPT), pneus e BMTB exigem Parecer Técnico (Pertek) no SIINas ou submissão do Plano de Necessidades no Sinas NK antes da emissão da licença.",
+        "num": "03",
+        "redFlag": "Não confirme o cronograma de embarque (shipment) antes da aprovação da quota Sinas NK e da Pertek, pois mercadorias enviadas sem PI incorrem em risco de reexportação ou destruição.",
+        "regulation": "PP 28/2025 Artigo 135 • Regulamentos Setoriais do Kemenperin",
+        "shortLabel": "Pertek e Sinas NK",
+        "sla": "5–14 Dias Úteis (Verificação da Pertek e Quota NK)",
+        "title": "Etapa 3 — Pertek do Kemenperin e Quota do Balanço de Mercadorias (Sinas NK)"
+      },
+      {
+        "checklist": [
+          "Autorização de Importação (PI) ativa no INATRADE e integrada ao SINSW",
+          "Fotografia da placa de identificação física da máquina (idade dentro do limite regulatório)",
+          "Relatório de Vistoria (LS) emitido pelo consórcio KSO Sucofindo/Surveyor Indonesia no país de embarque"
+        ],
+        "narrative": "Após a integração eletrónica da Pertek no SINSW–INATRADE, a Autorização de Importação (PI) é emitida. Especificamente para BMTB e mercadorias sujeitas a verificação técnica obrigatória (TPT, ferro e aço, pneus), é exigida inspeção física por entidade inspetora (Surveyor) no país de embarque (LS) antes da partida do navio.",
+        "num": "04",
+        "redFlag": "Para BMTB, a idade da máquina é calculada a partir da placa de identificação física (nameplate), não do ano da fatura. Conforme a Permendag 18/2026, o LS ainda pode ser emitido se o navio já tiver chegado ao porto de destino antes do término da validade da PI.",
+        "regulation": "Permendag n.º 18/2026 (Flexibilização do LS)",
+        "shortLabel": "PI e Vistoria (LS)",
+        "sla": "3–5 Dias Úteis (PI) • 5–7 Dias (Verificação de LS no País de Embarque)",
+        "title": "Etapa 4 — Emissão da Autorização de Importação (PI) e Relatório de Vistoria (LS)"
+      },
+      {
+        "checklist": [
+          "Auditoria de conformidade entre Fatura, Packing List, B/L, COO/Form E, LS e PI (D-5)",
+          "Submissão da PIB e pagamento via e-Billing MPN G3 (0% de acréscimo)",
+          "SPPB emitida e prazo da declaração de realização para o dia 15 do mês seguinte registado"
+        ],
+        "narrative": "Cinco dias antes da atracação do navio (D-5), todos os documentos (Fatura Comercial, Packing List, B/L, Form E/COO, LS, PI) são auditados antes da submissão da PIB no CEISA 4.0, garantindo a liberação da SPPB em canal verde. Após o desembaraço, o importador deve declarar a realização da importação até o dia 15 do mês seguinte.",
+        "num": "05",
+        "redFlag": "Nos termos da Permendag 18/2026, o atraso na declaração até o dia 15 provoca o congelamento imediato das licenças da mesma mercadoria, mesmo que a PI anterior já tenha expirado. Utilize a Declaração/Pagamento Voluntário (PMK 89/2026) caso haja retificações.",
+        "regulation": "Permendag 18/2026 • PMK n.º 89/2026",
+        "shortLabel": "Pré-Auditoria D-5 e PIB",
+        "sla": "D-5 Pré-Auditoria • Declaração de Realização até o Dia 15",
+        "title": "Etapa 5 — Pré-Auditoria D-5, PIB e Declaração de Realização até o Dia 15"
+      }
+    ],
+    "title": "Simulação de Importação de Mercadorias Sujeitas a Restrições (Lartas) e Máquinas Usadas (BMTB)",
+    "totalTime": "14–30 Dias Úteis (Pré-Embarque até SPPB)"
+  },
+  {
+    "code": "02",
+    "complexity": "Alta • 5 Etapas Control Tower",
+    "focusSummary": "Sequência de conformidade jurídica para investidores estrangeiros, desde a escritura notarial até à fábrica pronta para operar, sob o PP 28/2025, Permeninves 5/2025 alt. pela 7/2026 e Permenperin 37/2025.",
+    "relatedClusterLabel": "Cluster 02: Constituição de PT PMA e Investimento",
+    "steps": [
+      {
+        "checklist": [
+          "Mínimo de 2 acionistas (sem acordo de nominee)",
+          "Código de atividade KBLI 2025 de 5 dígitos (Regulamento BPS 7/2025)",
+          "Capital integralizado mín. de IDR 2,5 mil milhões + plano de investimento >IDR 10 mil milhões/KBLI/localização"
+        ],
+        "narrative": "Uma PT PMA exige um mínimo de 2 acionistas, aplica-se exclusivamente a empreendimentos de grande porte e proíbe estritamente acordos de testa de ferro (nominee). Garanta o uso dos códigos de atividade KBLI 2025 e registe o NPWP da pessoa coletiva através do portal Coretax DJP.",
+        "num": "01",
+        "redFlag": "O capital social subscrito e integralizado mínimo é de IDR 2,5 mil milhões por empresa (retido durante 12 meses), mas o compromisso do plano de investimento mantém-se obrigatoriamente superior a IDR 10 mil milhões por código KBLI de 5 dígitos e por localização, excluindo terreno e edifícios.",
+        "regulation": "Permeninves/BKPM 5/2025 alt. pela 7/2026 (Artigo 26)",
+        "shortLabel": "Escritura e Capital PMA",
+        "sla": "3–7 Dias Úteis (Escritura, Decreto do Kemenkum e NPWP Coretax)",
+        "title": "Etapa 1 — Estrutura Societária, KBLI 2025 e Escritura Notarial (AHU Online)"
+      },
+      {
+        "checklist": [
+          "Comprovativo de posse/arrendamento do terreno e coordenadas poligonais em SHP",
+          "Declaração da entidade gestora da Zona Industrial ou comprovativo dos 9 critérios de exceção",
+          "Confirmação da emissão do KKPR ou PKKPR pelo OSS-RBA"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Reduz significativamente o prazo da aprovação ambiental",
+            "id": "dalam-ki",
+            "label": "Dentro de Zona Industrial",
+            "outcomeText": "Cumpre o requisito obrigatório de localização industrial, bastando elaborar o RKL-RPL Detalhado aprovado pelo gestor da zona industrial através do Amdalnet.",
+            "outcomeTitle": "Via Rápida (Fast-Track KKPR e RKL-RPL Detalhado)"
+          },
+          {
+            "extraSla": "Triagem de ordenamento territorial e PKKPR em 25 dias úteis",
+            "id": "luar-ki",
+            "label": "Fora de Zona Industrial",
+            "outcomeText": "Deve comprovar os critérios de exceção (ex.: KBLI do Anexo III de matérias-primas/localização específica ou indústria de médio porte isenta de AMDAL) antes da emissão do PKKPR.",
+            "outcomeTitle": "Aprovação Obrigatória na Triagem dos 9 Critérios da Permenperin 37/2025"
+          }
+        ],
+        "decisionPrompt": "Selecione a localização prevista para a fábrica da sua PT PMA:",
+        "narrative": "Para projetos industriais, a legislação indonésia exige que a fábrica esteja localizada numa Zona Industrial. Exceções fora de zona industrial só são concedidas se cumprirem os 9 critérios da Permenperin 37/2025 (incluindo 142 entradas de KBLI de matérias-primas/localizações específicas no Anexo III).",
+        "num": "02",
+        "redFlag": "Não compre nem arrende terreno fabril fora de Zona Industrial antes de ser aprovado na triagem dos 9 critérios de exceção da Permenperin 37/2025 e na validação do RDTR.",
+        "regulation": "Permenperin 37/2025 • PP 28/2025",
+        "shortLabel": "Localização e KKPR",
+        "sla": "1 Dia (KKPR RDTR) • 25 Dias Úteis (PKKPR Não-RDTR, Deferimento Tácito)",
+        "title": "Etapa 2 — Triagem de Localização: Zona Industrial vs. Exceções e KKPR"
+      },
+      {
+        "checklist": [
+          "Triagem SPPL / UKL-UPL (PKPLH) / AMDAL (SKKL) / RKL-RPL Detalhado",
+          "Submissão paralela de Pertek de Águas Residuais, Emissões e Andalalin (quando aplicável)",
+          "Documento Rintek TPS de Resíduos B3 integrado"
+        ],
+        "narrative": "Desde o PP 28/2025, os pareceres técnicos (Pertek) de Águas Residuais, Emissões e Impacto de Tráfego (Andalalin) podem ser tramitados em paralelo com o UKL-UPL ou o AMDAL no Amdalnet — enquanto o armazenamento de resíduos perigosos (B3) de produção própria requer apenas o Rintek TPS B3, dispensando Pertek.",
+        "num": "03",
+        "redFlag": "Fábricas que apenas armazenam temporariamente resíduos perigosos (B3) resultantes da sua própria produção não necessitam de Pertek nem de SLO de Resíduos B3; basta o Rintek TPS B3.",
+        "regulation": "PP n.º 28/2025 • PTSP KLH/BPLH",
+        "shortLabel": "Amdalnet e Pertek",
+        "sla": "14–90 Dias Úteis (RKL-RPL Detalhado / UKL-UPL / AMDAL em paralelo)",
+        "title": "Etapa 3 — Aprovação Ambiental e Pertek em Paralelo (Amdalnet)"
+      },
+      {
+        "checklist": [
+          "Aprovação de Edificação (PBG) emitida no SIMBG",
+          "Lista de máquinas novas (Masterlist BKPM) aprovada antes do embarque",
+          "Cumprimento das normas de segurança e saúde na construção (K3)"
+        ],
+        "narrative": "Antes de construir ou remodelar a fábrica, é obrigatória a emissão da PBG através do SIMBG. É nesta fase de construção que pode solicitar o regime Masterlist do BKPM via OSS para isenção de direitos aduaneiros na importação de máquinas e equipamentos de produção novos.",
+        "num": "04",
+        "redFlag": "A isenção de direitos aduaneiros da Masterlist do BKPM aplica-se apenas a máquinas e equipamentos novos importados na fase de construção/expansão, não abrangendo máquinas usadas.",
+        "regulation": "PP 28/2025 • Guia de Masterlist do BKPM",
+        "shortLabel": "PBG e Masterlist",
+        "sla": "28 Dias Úteis (PBG) • 14 Dias Úteis (Masterlist de Máquinas Novas)",
+        "title": "Etapa 4 — Construção (PBG SIMBG) e Incentivo à Importação de Máquinas (Masterlist)"
+      },
+      {
+        "checklist": [
+          "Certificado de Aptidão Funcional (SLF) emitido no SIMBG",
+          "Conta SIINas ativa e Certificado de Padrão/Licença verificado",
+          "Calendário de reporte trimestral do LKPM (sincronizado com Coretax) e relatório SIINas ativos"
+        ],
+        "narrative": "A antiga IUI foi revogada pela Permenperin 37/2025. Novas fábricas devem possuir conta no SIINas, obter o SLF da edificação, validar o Certificado de Padrão/Licença (limite máximo de 2 correções de 10 dias úteis cada) e entregar os relatórios trimestrais do LKPM e do SIINas.",
+        "num": "05",
+        "redFlag": "O limite de correção documental na verificação do SIINas é de no máximo 2 vezes @10 dias úteis, e fábricas inativas por 3 anos consecutivos podem ter a sua licença revogada (Artigo 21).",
+        "regulation": "Permenperin 37/2025 Artigos 13 e 21 • LKPM OSS",
+        "shortLabel": "SIINas, SLF e LKPM",
+        "sla": "10 Dias Úteis/Ciclo de Verificação • Relatório Trimestral",
+        "title": "Etapa 5 — Verificação no SIINas, SLF e Relatórios Contínuos"
+      }
+    ],
+    "title": "Simulação de Constituição de PT PMA e Instalação de Nova Fábrica (Ponta a Ponta)",
+    "totalTime": "3–6 Meses (da Escritura até ao SIINas e SLF)"
+  },
+  {
+    "code": "03",
+    "complexity": "Média–Alta • 5 Etapas Control Tower",
+    "focusSummary": "Sequência obrigatória para exportadores ou produtores de alimentos, cosméticos, dispositivos médicos e bens sujeitos a SNI obrigatório para evitar bloqueios na comercialização.",
+    "relatedClusterLabel": "Cluster 06: Saúde, BPOM, Halal, SNI Obrigatório e K3L",
+    "steps": [
+      {
+        "checklist": [
+          "Pesquisa de anterioridade e semelhança de marca na Base de Dados do DJKI",
+          "Definição das classes de produtos/serviços (Classificação de Nice)",
+          "Comprovativo de pedido ou certificado de marca do DJKI emitido"
+        ],
+        "narrative": "O erro mais frequente de titulares de marcas estrangeiros e locais é tratar do BPOM ou do SPPT SNI antes de registar a marca no DJKI. A Indonésia adota o sistema first-to-file: quem regista primeiro torna-se o titular legítimo.",
+        "num": "01",
+        "redFlag": "As taxas PNBP de marca nos termos do PP 30/2026 (em vigor em ago/2026) são de IDR 2,8 milhões/classe (geral) e IDR 500 mil/classe (MPME/UMK). O comprovativo do pedido de marca é obrigatório antes de requerer SNI ou franquia.",
+        "regulation": "PP n.º 30 de 2026 (Taxas PNBP de Marcas)",
+        "shortLabel": "Marca DJKI",
+        "sla": "1 Dia (Comprovativo de Depósito do Pedido) • ~9 Meses (Certificado)",
+        "title": "Etapa 1 — Prioridade no Registo de Marca (First-to-File) no DJKI"
+      },
+      {
+        "checklist": [
+          "Planta das instalações e POPs de higienização/distribuição",
+          "Certificado CPPOB/GMP ou CDAKB/CPAKB emitido"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Avançar para o registo e-BPOM MD/ML",
+            "id": "pangan-kosmetik",
+            "label": "Alimentos Processados / Cosméticos (BPOM)",
+            "outcomeText": "Exige recomendação técnica do Balai POM local ou documento GMP/CFS apostilado (Apostila de Haia) para produtos importados.",
+            "outcomeTitle": "Auditoria das Instalações CPPOB / GMP e Balai POM"
+          },
+          {
+            "extraSla": "Avançar para o registo no Regalkes Kemenkes",
+            "id": "alkes-pkrt",
+            "label": "Dispositivos Médicos / Saneantes Domissanitários PKRT (Kemenkes)",
+            "outcomeText": "Os pedidos de NIE para Dispositivos Médicos das Classes A–D no Regalkes só podem ser processados após a emissão do certificado CDAKB/CPAKB.",
+            "outcomeTitle": "Certificado CDAKB / CPAKB Obrigatório Previamente"
+          }
+        ],
+        "decisionPrompt": "Selecione a categoria do produto a ser comercializado:",
+        "narrative": "Antes de registar os produtos para obtenção do número de autorização de comercialização, as instalações fabris ou o armazém do importador devem ser verificados em conformidade com as normas de boas práticas de fabricação ou distribuição.",
+        "num": "02",
+        "redFlag": "Não solicite o Número de Autorização de Comercialização (NIE) de Dispositivos Médicos no Regalkes antes de obter o certificado CDAKB (distribuidor) ou CPAKB (fabricante).",
+        "regulation": "CPPOB / GMP • CDAKB / CPAKB do Ministério da Saúde (Kemenkes)",
+        "shortLabel": "Instalações Produtivas",
+        "sla": "14–30 Dias Úteis (Auditoria das Instalações)",
+        "title": "Etapa 2 — Certificação das Instalações de Produção / Distribuição"
+      },
+      {
+        "checklist": [
+          "Fórmula de composição, laudos laboratoriais e arte do rótulo em língua indonésia",
+          "Número de Autorização de Comercialização (NIE) MD/ML ou Notificação de Cosméticos emitida",
+          "Pedido de SKI no e-BPOM submetido para cada embarque de importação"
+        ],
+        "narrative": "Submeta o registo de alimentos processados MD/ML (válido por 5 anos; taxa PNBP pelo PP 15/2026 de IDR 200 mil a IDR 3 milhões/item, gratuito IDR 0 para MPME/UMK) ou a notificação de cosméticos. Para produtos importados, cada embarque exige um SKI no e-BPOM.",
+        "num": "03",
+        "redFlag": "Cada embarque de produtos importados sujeitos ao BPOM deve possuir uma Carta de Declaração de Importação (SKI) por carregamento antes da chegada da mercadoria ao porto.",
+        "regulation": "PP n.º 15 de 2026 (PNBP BPOM)",
+        "shortLabel": "e-BPOM / Regalkes",
+        "sla": "15–45 Dias Úteis (Avaliação da Autorização de Comercialização)",
+        "title": "Etapa 3 — Registo de Autorização de Comercialização do Produto (e-BPOM / Regalkes)"
+      },
+      {
+        "checklist": [
+          "Definição da via Self-Declare (UMK) ou Regular (LPH)",
+          "Documentação do Sistema de Garantia de Produto Halal (SJPH)",
+          "Certificado Halal da BPJPH ou Número de Registo Halal Estrangeiro emitido"
+        ],
+        "narrative": "Verifique a categoria do seu produto face aos prazos ajustados de certificação Halal obrigatória nos termos do PP n.º 40 de 2026. Alimentos e bebidas nacionais de empresas não-UMK exigem certificação Halal obrigatória, enquanto MPME (UMK), importados, cosméticos, suplementos e bens de consumo beneficiam de prorrogação até outubro de 2028.",
+        "num": "04",
+        "redFlag": "Certificados Halal estrangeiros emitidos por organismos parceiros (HCB) não são automaticamente válidos na Indonésia — devem ser registados novamente no sistema SIHALAL da BPJPH.",
+        "regulation": "PP n.º 40 de 2026 (Alteração do PP 42/2024)",
+        "shortLabel": "Halal BPJPH",
+        "sla": "21–45 Dias Úteis (Auditoria LPH e Fatwa / Registo Estrangeiro)",
+        "title": "Etapa 4 — Conformidade Obrigatória Halal (SIHALAL BPJPH e PP 40/2026)"
+      },
+      {
+        "checklist": [
+          "Auditoria fabril (nacional/estrangeira) e ensaios laboratoriais por LSPro acreditado pelo KAN",
+          "SPPT SNI e NPB emitidos através do OSS-RBA",
+          "Registo do número K3L (caso integre a lista dos 42 produtos K3L)"
+        ],
+        "narrative": "Se o produto integrar os 132 itens com SNI obrigatório (pneus, aço, brinquedos, cabos, eletrodomésticos), deve passar por auditoria de organismo LSPro acreditado pelo KAN e obter o NPB no OSS (SLA de 3 dias úteis). Para os 42 produtos K3L, exige-se o registo do número K3L antes da circulação.",
+        "num": "05",
+        "redFlag": "Produtos sujeitos a SNI obrigatório importados sem Número de Registo de Mercadoria (NPB) não receberão autorização de desembaraço aduaneiro no CEISA 4.0.",
+        "regulation": "Permendag n.º 33/2025 • 132 SNI Obrigatórios e 42 K3L",
+        "shortLabel": "SNI, NPB e K3L",
+        "sla": "3 Dias Úteis (NPB após emissão do SPPT SNI)",
+        "title": "Etapa 5 — SPPT SNI Obrigatório, NPB e Registo K3L (Permendag 33/2025)"
+      }
+    ],
+    "title": "Simulação de Autorização de Comercialização de Produtos de Consumo (Marca, BPOM, Halal e SNI)",
+    "totalTime": "1–4 Meses (da Marca até ao Registo Sanitário e NPB)"
+  },
+  {
+    "code": "04",
+    "complexity": "Média • 5 Etapas Control Tower",
+    "focusSummary": "Transição da submissão do RPTKA para o sistema OSS (novembro de 2026), Lei n.º 27/2026, distinção entre Visto de Trabalho e de Investidor, e inspeção técnica de equipamentos pesados fabris.",
+    "relatedClusterLabel": "Cluster 09: Trabalho, SLO de K3 e Imigração de TKA",
+    "steps": [
+      {
+        "checklist": [
+          "Comprovativo de declaração WLKP ativo no SIAPkerja/OSS",
+          "Carta de designação do Trabalhador Indonésio Acompanhante",
+          "Regulamento Interno da Empresa homologado (se houver ≥10 trabalhadores)"
+        ],
+        "narrative": "Antes de contratar trabalhadores estrangeiros ou locais, a empresa deve efetuar a Declaração Obrigatória de Trabalho na Empresa (WLKP) no SIAPkerja/OSS e designar um Trabalhador Indonésio Acompanhante para o programa de transferência de conhecimento.",
+        "num": "01",
+        "redFlag": "O pedido de RPTKA será automaticamente retido se o estatuto WLKP da empresa estiver inativo ou não tiver sido atualizado no período de dezembro.",
+        "regulation": "Lei n.º 27 de 2026 • Regulamento Interno da Empresa",
+        "shortLabel": "WLKP e Tutor Nacional",
+        "sla": "1–3 Dias Úteis (Submissão do WLKP)",
+        "title": "Etapa 1 — Conformidade Inicial da Empresa (WLKP e Trabalhador Indonésio Acompanhante)"
+      },
+      {
+        "checklist": [
+          "Minuta do RPTKA e contrato de trabalho do TKA carregados no OSS",
+          "Pagamento da guia DKPTKA de USD 100/cargo/mês",
+          "Aprovação do RPTKA emitida eletronicamente"
+        ],
+        "narrative": "Desde 23 de novembro de 2026, a aprovação do RPTKA passou para o sistema OSS sob a égide da Lei n.º 27 de 2026. Após a aprovação do RPTKA, a empresa deve liquidar antecipadamente a taxa DKPTKA de USD 100 por cargo e por mês.",
+        "num": "02",
+        "redFlag": "Assegure-se de que o cargo do TKA corresponde ao organograma e não consta na lista de funções interditas a trabalhadores estrangeiros.",
+        "regulation": "Lei n.º 27 de 2026 (Em vigor desde 23 nov 2026)",
+        "shortLabel": "RPTKA via OSS",
+        "sla": "4–7 Dias Úteis (Aprovação do RPTKA)",
+        "title": "Etapa 2 — Submissão do RPTKA via OSS e Pagamento da DKPTKA"
+      },
+      {
+        "checklist": [
+          "Passaporte válido por pelo menos 18 meses",
+          "RPTKA emitido (para E23) ou comprovativo de participação ≥IDR 10 mil milhões (para E28 isento de RPTKA)"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Tramitado após quitação do RPTKA e DKPTKA",
+            "id": "e23-kerja",
+            "label": "Diretor / Especialista Técnico (e-Visa de Trabalho E23)",
+            "outcomeText": "Adequado para especialistas técnicos fabris ou administradores com participação societária inferior a IDR 10 mil milhões.",
+            "outcomeTitle": "Obrigatórios RPTKA e DKPTKA de USD 100/mês"
+          },
+          {
+            "extraSla": "Verificar o valor da participação societária na Escritura e no Decreto AHU",
+            "id": "e28-investor",
+            "label": "Acionista Investidor (e-Visa E28)",
+            "outcomeText": "Se a participação pessoal na escritura e no registo AHU for inferior a IDR 10 mil milhões, o investidor não pode ficar isento de RPTKA e deve migrar para o regime E23.",
+            "outcomeTitle": "Isento de RPTKA Apenas com Participação Pessoal ≥IDR 10 Mil Milhões"
+          }
+        ],
+        "decisionPrompt": "Selecione o perfil do requerente de visto estrangeiro na sua empresa:",
+        "narrative": "A escolha do índice de visto determina a obrigatoriedade do RPTKA e os requisitos de participação societária pessoal para acionistas ou administradores estrangeiros em PT PMA.",
+        "num": "03",
+        "redFlag": "Armadilha clássica de PT PMA: embora o capital social integralizado da empresa tenha sido reduzido para IDR 2,5 mil milhões, a isenção de RPTKA para KITAS de Investidor (E28) continua a exigir participação societária pessoal mínima de IDR 10 mil milhões.",
+        "regulation": "Regulamentos de Imigração e Permeninves 5/2025",
+        "shortLabel": "e-Visa E23 vs. E28",
+        "sla": "5–7 Dias Úteis (Emissão do e-Visa)",
+        "title": "Etapa 3 — Escolha do Visto: Trabalhador (e-Visa E23) vs. Investidor (e-Visa E28)"
+      },
+      {
+        "checklist": [
+          "e-Visa E23/E28 utilizado para entrada em território indonésio",
+          "Fotografia e biometria realizadas no posto de imigração do domicílio",
+          "e-ITAS e SKTT emitidos"
+        ],
+        "narrative": "Após a validação do RPTKA e da DKPTKA via integração de API Kemenaker–Imigração, o e-Visa é emitido. À chegada à Indonésia e após a recolha biométrica no posto de imigração, é emitido o e-ITAS (autorização de residência eletrónica que substitui o cartão físico).",
+        "num": "04",
+        "redFlag": "Não se esqueça de requerer o SKTT (Certificado de Residência Temporária) no Dukcapil e efetuar a comunicação de presença do TKA após a emissão do e-ITAS.",
+        "regulation": "Lei da Imigração",
+        "shortLabel": "e-ITAS e Registo",
+        "sla": "3–7 Dias Úteis (Pós-Chegada e Biometria)",
+        "title": "Etapa 4 — Emissão do e-ITAS e Comunicação de Presença do TKA"
+      },
+      {
+        "checklist": [
+          "Inspeção e ensaios técnicos realizados por entidade PJK3 certificada",
+          "Suket K3 / SIA de Equipamentos Pesados e Máquinas emitido pelo Disnaker Provincial",
+          "SIO do Operador ativa"
+        ],
+        "narrative": "Para operações fabris ou projetos que utilizem empilhadores, guindastes, escavadoras, caldeiras ou vasos de pressão, é obrigatória a inspeção por entidade PJK3 certificada até à emissão do Certificado de Cumprimento de Requisitos de K3 (Suket K3 / SIA) pelo Disnaker Provincial.",
+        "num": "05",
+        "redFlag": "Os operadores de empilhadores/guindastes também devem possuir Licença de Operador (SIO) ativa, não bastando apenas o certificado de aptidão do equipamento.",
+        "regulation": "Permenaker 8/2020 • 38/2016 • 11/2026",
+        "shortLabel": "Suket K3 de Equipamentos",
+        "sla": "7–14 Dias Úteis (Inspeção PJK3 e Emissão do Suket K3)",
+        "title": "Etapa 5 — Conformidade de K3 para Equipamentos de Produção e Pesados (Suket K3 / SIA)"
+      }
+    ],
+    "title": "Simulação de Tramitação de Trabalhadores Estrangeiros - TKA (RPTKA, e-Visa e e-ITAS) e K3 Fabril",
+    "totalTime": "14–30 Dias Úteis"
+  },
+  {
+    "code": "05",
+    "complexity": "Média • 4 Etapas Control Tower",
+    "focusSummary": "Guia para empresas de tecnologia, comércio eletrónico e importadores de equipamentos eletrónicos evitarem o bloqueio de acesso pelo Komdigi e sanções da UU PDP.",
+    "relatedClusterLabel": "Cluster 08: Digital, PSE Komdigi, Postel e Geoespacial",
+    "steps": [
+      {
+        "checklist": [
+          "NIB ativo com código KBLI digital/comércio eletrónico",
+          "Estrutura societária válida de PT Local / PT PMA ou KP3A PMSE"
+        ],
+        "narrative": "Assegure-se de que o código KBLI de portal web, aplicação móvel ou comércio de dispositivos de telecomunicações consta no NIB com a codificação KBLI 2025 correta.",
+        "num": "01",
+        "redFlag": "Plataformas de e-commerce / marketplace devem utilizar obrigatoriamente o KBLI de portal web comercial (63122), que possui requisitos específicos de PB-UMKU e TDPSE.",
+        "regulation": "PP 28/2025 • KBLI 2025",
+        "shortLabel": "KBLI Digital",
+        "sla": "1–2 Dias Úteis",
+        "title": "Etapa 1 — Definição do KBLI Digital e NIB (OSS-RBA)"
+      },
+      {
+        "checklist": [
+          "Registo separado de sistemas eletrónicos para o website e a aplicação móvel",
+          "Certificado de Registo PSE (TDPSE) emitido para todas as plataformas ativas"
+        ],
+        "narrative": "Plataformas digitais nacionais ou estrangeiras que sirvam o mercado indonésio devem registar-se como PSE de Âmbito Privado via OSS–Komdigi (gratuito). Websites e aplicações móveis autónomas devem ter registos separados para cada um.",
+        "num": "02",
+        "redFlag": "A omissão de registo para cada sistema eletrónico (web e app em separado) acarreta risco de suspensão imediata de acesso (blocking) sem notificação prévia escalonada.",
+        "regulation": "PP 28/2025 • Guia PSE Komdigi",
+        "shortLabel": "TDPSE Komdigi",
+        "sla": "1–3 Dias Úteis (Emissão do TDPSE)",
+        "title": "Etapa 2 — Registo de PSE de Âmbito Privado (TDPSE Komdigi)"
+      },
+      {
+        "checklist": [
+          "Relatório de ensaios (LHU) de laboratório nacional/estrangeiro acreditado",
+          "Certificado Postel/DJID emitido (válido para importação por 3 anos)",
+          "Envio da foto da Etiqueta QR até 30 dias úteis pós-emissão"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Válido para importação durante 3 anos",
+            "id": "wireless",
+            "label": "Sim — Possui Funcionalidade Sem Fios / RF",
+            "outcomeText": "Exige aprovação em ensaios de espectro/EMC, pagamento de PNBP a partir de IDR 12 milhões, certificado DJID prévio à importação e reporte da Etiqueta QR em 30 dias úteis.",
+            "outcomeTitle": "Obrigatórios os 7 Passos da Certificação Postel/DJID"
+          },
+          {
+            "extraSla": "Consultar a lista de Lartas por Código HS no INSW",
+            "id": "non-wireless",
+            "label": "Não — Com Fios / Passivo (Sem Rádio Frequência)",
+            "outcomeText": "Não requer certificado Postel/DJID, devendo contudo verificar se consta na lista dos 132 itens com SNI Obrigatório ou dos 42 produtos K3L.",
+            "outcomeTitle": "Isento de Postel; Verificar Obrigatoriedade de SNI e K3L"
+          }
+        ],
+        "decisionPrompt": "O dispositivo eletrónico possui funcionalidades Bluetooth / Wi-Fi / Celular?",
+        "narrative": "Todo dispositivo sem fios importado ou fabricado deve cumprir os 7 passos da certificação Postel (DJID) nos termos da Permenkominfo 3/2024: ensaios em laboratório acreditado, verificação documental (1 dia útil), pagamento da PNBP (a partir de IDR 12 milhões) até ao envio da foto da Etiqueta QR.",
+        "num": "03",
+        "redFlag": "O titular do certificado Postel/DJID deve carregar a fotografia comprovativa da afixação da Etiqueta QR no dispositivo no prazo máximo de 30 dias úteis após a emissão do certificado.",
+        "regulation": "Permenkominfo n.º 3 de 2024",
+        "shortLabel": "Postel / DJID",
+        "sla": "1 Dia (Verificação Documental) • 14–21 Dias (Ensaios Lab e Certificado)",
+        "title": "Etapa 3 — Certificação de Dispositivos de Telecomunicações / Sem Fios (Postel DJID)"
+      },
+      {
+        "checklist": [
+          "Elaboração da Avaliação de Impacto sobre a Proteção de Dados (DPIA)",
+          "Nomeação de Encarregado de Proteção de Dados (DPO) independente",
+          "Atualização do Acordo de Tratamento de Dados (DPA) e transferências transfronteiriças"
+        ],
+        "narrative": "Com o termo do período transitório em 16 de janeiro de 2027, o Responsável pelo Tratamento de Dados Pessoais deve realizar a Avaliação de Impacto sobre a Proteção de Dados (DPIA), nomear um Encarregado de Proteção de Dados (DPO) independente para tratamentos em grande escala e estabelecer mecanismos para transferências internacionais de dados.",
+        "num": "04",
+        "redFlag": "As coimas administrativas por violação da UU PDP podem atingir até 2% da faturação anual, acrescidas da obrigação de notificação de incidentes de violação de dados em 3×24 horas.",
+        "regulation": "PP PDP n.º 33 de 2026 (Transição até 16 jan 2027)",
+        "shortLabel": "UU PDP 33/2026",
+        "sla": "2–4 Semanas (Auditoria DPIA e Contratos com Subcontratantes)",
+        "title": "Etapa 4 — Conformidade com a Proteção de Dados Pessoais (PP PDP n.º 33/2026)"
+      }
+    ],
+    "title": "Simulação de Conformidade Digital, Dispositivos Sem Fios e Lei de Proteção de Dados (UU PDP)",
+    "totalTime": "2–6 Semanas"
+  },
+  {
+    "code": "06",
+    "complexity": "Alta • Multiautoridade",
+    "focusSummary": "Diferenças nos fluxos de licenciamento de setores de alto risco (SIUJPT, Transporte de Cargas Perigosas B3, ESDM, BAPETEN) e dos 4 setores financeiros/commodities fora do OSS (OJK, BI, Bappebti).",
+    "relatedClusterLabel": "Cluster 13: Setores Fora do OSS (OJK, BI e Bappebti)",
+    "steps": [
+      {
+        "checklist": [
+          "Escritura de constituição e Decreto do Kemenkum adequados ao ramo específico",
+          "NIB emitido pelo OSS-RBA como identidade empresarial base"
+        ],
+        "narrative": "Todos os operadores económicos — incluindo bancos, fintechs, transitários (freight forwarding), mineração e instalações radiológicas — continuam a iniciar o processo com a emissão do NIB no OSS-RBA com o código KBLI 2025 adequado.",
+        "num": "01",
+        "redFlag": "Para o setor financeiro (OJK, BI, Bappebti), o NIB não constitui licença operacional; a empresa está proibida de captar recursos ou operar comercialmente antes da emissão da autorização pela autoridade setorial.",
+        "regulation": "PP n.º 28 de 2025",
+        "shortLabel": "Base NIB",
+        "sla": "1–2 Dias Úteis",
+        "title": "Etapa 1 — Emissão da Identidade Base NIB no OSS-RBA"
+      },
+      {
+        "checklist": [
+          "Definição da via regulatória correta conforme o KBLI 2025",
+          "Cumprimento do capital integralizado / garantias / certificações técnicas específicas"
+        ],
+        "decisionOptions": [
+          {
+            "extraSla": "Estimativa de 30–45 dias úteis",
+            "id": "jalur-a-transport",
+            "label": "Via A: Transportes SIUJPT (KBLI 52311) e Transporte B3",
+            "outcomeText": "A SIUJPT migra para o KBLI 52311: capital social mínimo de IDR 1,2 mil milhões, arrendamento de escritório mín. 2 anos, ISO 9001, especialistas certificados e joint venture obrigatória para PMA. O transporte de cargas B3 exige parecer do KLH/BPLH (fundo de garantia mín. IDR 5 mil milhões) antes do KPS no SPIONAM.",
+            "outcomeTitle": "Novos Requisitos da Permenhub PM 1/2026 e SPIONAM"
+          },
+          {
+            "extraSla": "Estimativa de 1–3 meses",
+            "id": "jalur-b-esdm-bapeten",
+            "label": "Via B: Serviços Mineiros ESDM e Radiação BAPETEN",
+            "outcomeText": "Serviços de execução mineira exigem IUJP (consultoria basta Certificado de Padrão). Equipamentos de radiação médica/END industrial exigem licença da BAPETEN (BALIS 2.5) com cálculo de blindagem e Responsável pela Proteção Radiológica (PPR).",
+            "outcomeTitle": "IUJP (PP 39/2025) e BALIS 2.5 (1–3 Meses)"
+          },
+          {
+            "extraSla": "Estimativa de 60–120 dias úteis",
+            "id": "jalur-c-luar-oss",
+            "label": "Via C: Finanças OJK, Banco da Indonésia e Bappebti (Fora do OSS)",
+            "outcomeText": "Fintech/finanças/Cooperativas Open Loop tramitam no SPRINT OJK; sistemas de pagamentos (PJP) seguem os Pacotes de Atividades 1A/1B/2/3 no Banco da Indonésia; mercados futuros e Recibos de Armazém (Resi Gudang) subordinam-se à Bappebti (exigindo 6 normas SNI de armazém).",
+            "outcomeTitle": "Portal SPRINT OJK, PBI 10/2025 BI e Perbappebti 2/2026"
+          }
+        ],
+        "decisionPrompt": "Selecione a via setorial especial que pretende executar:",
+        "narrative": "Após a emissão do NIB, o processo de licenciamento ramifica-se para portais técnicos ministeriais ou autoridades reguladoras independentes fora do sistema OSS.",
+        "num": "02",
+        "redFlag": "Cada via possui requisitos próprios de capital social, garantias ambientais ou pacotes de atividades distintos e não permutáveis entre si.",
+        "regulation": "PM 1/2026 • PP 39/2025 • PBI 10/2025 • Perbappebti 2/2026",
+        "shortLabel": "Via da Autoridade",
+        "sla": "30–90 Dias Úteis",
+        "title": "Etapa 2 — Seleção da Via de Autoridade Especial (Transportes, ESDM ou Fora do OSS)"
+      },
+      {
+        "checklist": [
+          "Licença operacional setorial oficial emitida fora ou integrada ao OSS",
+          "Sistema de reportes periódicos de conformidade e TP Doc (se houver transações com partes relacionadas) ativo"
+        ],
+        "narrative": "Concluídas a verificação técnica, a avaliação de idoneidade (fit-and-proper test) ou a auditoria de campo, a autoridade emite a licença operacional oficial. A empresa deve manter o cumprimento dos reportes periódicos (OJK/BI/MODI/BALIS/SPIONAM), bem como auditorias fiscais e documentação de preços de transferência (TP Doc).",
+        "num": "03",
+        "redFlag": "Alterações de acionistas, administradores ou pacotes de atividades em licenças da OJK e do Banco da Indonésia devem ser comunicadas e aprovadas previamente antes de produzirem efeitos.",
+        "regulation": "Conformidade Setorial e PMK 172/2023 (TP Doc)",
+        "shortLabel": "Autorização e Auditoria",
+        "sla": "Contínuo (Mensal / Trimestral)",
+        "title": "Etapa 3 — Emissão da Licença de Autoridade Especial e Conformidade de Reporte Periódico"
+      }
+    ],
+    "title": "Simulação de Setores Especiais (Transportes, Energia/ESDM-BAPETEN e Keuangan/Finanças Fora do OSS)",
+    "totalTime": "1–4 Meses (Conforme a Autoridade Setorial)"
+  }
+]

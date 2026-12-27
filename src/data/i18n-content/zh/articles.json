@@ -1,0 +1,744 @@
+{
+  "articles": [
+    {
+      "caseStudy": {
+        "result": "OSS 系统校验一次性通过，未再遭遇反复退回；原本需时 25 个工作日的空间规划审批排队流程，因适用共有建筑豁免核验而大幅压缩。",
+        "rootCause": "内部团队未先将公证设立章程更新至 KBLI 2025 便直接在 OSS 中提交了旧版 KBLI 编码（52291），同时在办公楼已具备母体许可的情况下重复申报了独立的 PKKPR。",
+        "scenario": "一家成立于 2023 年的货运代理与仓储外商投资企业（PT PMA）于 2026 年中拓展业务线，在雅加达租赁了新办公室并在芝卡朗（Cikarang）增设仓库。",
+        "solutionSteps": [
+          "在 AHU Online 系统中将公司章程调整为 KBLI 2025 编码（52311），并按每个 KBLI 规划超过 100 亿印尼盾的投资额。",
+          "援引 PP No. 28/2025 第 13 条，直接采用雅加达办公楼管理方持有的母体 KKPR、环境批准、PBG 及 SLF。",
+          "在 Amdalnet 系统中编制《详细环境管理与监测计划》（RKL-RPL Rinci），并由芝卡朗工业园区管理方核准。"
+        ],
+        "title": "外商物流企业 KBLI 2025 转换失误及第 13 条豁免适用案例"
+      },
+      "comparisonTable": {
+        "caption": "旧体制（PP 5/2021）与新体制（PP 28/2025 及 KBLI 2025）对比",
+        "headers": [
+          "监管参数",
+          "旧体制（PP 5/2021 及 KBLI 2020）",
+          "新体制（PP 28/2025 及 KBLI 2025）",
+          "主要运营影响"
+        ],
+        "rows": [
+          [
+            "PBBR 行业覆盖范围",
+            "16 个主要行业部门",
+            "22 个 PBBR 行业部门 + 4 个非 OSS 部门（OJK、BI、Bappebti、大宗商品）",
+            "创意经济、劳动就业、地理空间、电子系统运营商（PSE）、合作社及生态环境部门纳入 OSS"
+          ],
+          [
+            "KBLI 行业分类",
+            "KBLI 2020",
+            "KBLI 2025（22 个大类 A–V，参照 ISIC Rev. 5）",
+            "自 2026 年 6 月 15 日起，所有新设企业及章程/OSS 变更均须转换至新版编码"
+          ],
+          [
+            "审批时限确定性（SLA）",
+            "多数许可缺乏自动触发的办结期限",
+            "明确规定 SLA 时限及默示核准机制（第 225 条）",
+            "陆域 KKPR 评估超过 25 个工作日未决的，系统将自动签发生效"
+          ],
+          [
+            "违规处罚机制",
+            "分散于各行业部门规章及旧版 BKPM 规定中",
+            "通过 OSS 实施 6 级阶梯式行政处罚（第 355 条）",
+            "涵盖从书面警告直至吊销 NIB、基础要件、PB 及 PB-UMKU 许可"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "2025 年第 28 号政府条例（PP No. 28/2025）正式废止 2021 年第 5 号政府条例（PP No. 5/2021），并自 2025 年 10 月 5 日起在 OSS-RBA 系统中全面生效，将基于风险的营业许可（PBBR）覆盖范围从 16 个行业扩大至 22 个行业外加 4 个非 OSS 监管部门。自 2026 年 6 月 15 日起，在 OSS 与 AHU Online 办理的所有新设申请及企业信息变更，均须将营业范围编码转换至包含 22 个大类（A–V）的 KBLI 2025。",
+        "keyTakeaways": [
+          "厘清四层法律架构顺序：基础要件、营业许可（PB）、商业及运营支撑许可（PB-UMKU）以及交易型/非 OSS 许可。",
+          "通过默示核准机制（第 225 条）锁定服务时限（SLA），涵盖陆域空间合规批复 KKPR（25 个工作日）与海域 KKPRL（31 天）。",
+          "针对共有建筑/园区承租户豁免重复办理基础要件（第 13 条），并为微型企业提供自主声明通道（第 32 条）。",
+          "确立通过 OSS 系统统一执行的 6 级阶梯式行政处罚体系（第 355 条）。"
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "不会。根据 PP No. 28/2025 第 549 条 b 项及第 550 条 a 项，在 2025 年 6 月 5 日前或 2026 年 6 月 15 日前依法签发的营业许可依然有效。但企业在修订公司章程、新增 KBLI 编码或扩建项目选址时，必须同步完成 KBLI 2025 转换。",
+          "question": "在 PP No. 28/2025 和 KBLI 2025 生效前签发的 NIB 与营业许可会自动失效吗？"
+        },
+        {
+          "answer": "仅当楼宇或园区管理方已持有合法且在有效期内的母体 KKPR、环境批准、PBG 及 SLF 时方可豁免（PP No. 28/2025 第 13 条）。签署租赁合同前，务必向管理方索取上述母体许可副本核验。",
+          "question": "所有分支机构或写字楼租户都可以免于办理 KKPR 和 PBG 吗？"
+        },
+        {
+          "answer": "对于中高风险（Menengah Tinggi）行业，“未核验”（belum terverifikasi）状态仅适用于筹备或建设阶段。企业须在相关部委门户完成技术标准核验后，方可正式开展商业运营活动。",
+          "question": "为什么 NIB 已签发，但 OSS 中的标准证书仍显示“未核验”？"
+        },
+        {
+          "answer": "BPOM 食品药品注册、医疗器械注册及 Postel 电信设备认证属于通过 OSS 办理的 PB-UMKU 层级；而进口批文（PI）、出口批文（PE）及商品平衡配额（Neraca Komoditas）则依据贸易部长条例 Permendag 16/2025 及其修订案 18/2026，在 SINSW–Sinas NK–INATRADE 系统中受理审批。",
+          "question": "进口批文（PI）和 BPOM 产品注册在 PP No. 28/2025 体系中处于哪一层级？"
+        }
+      ],
+      "layerLabel": "第一层 · 宏观框架与监管基石",
+      "macroStats": [
+        {
+          "label": "PBBR 行业部门及非 OSS 部门",
+          "value": "22+4"
+        },
+        {
+          "label": "KBLI 2025 分类大类（A–V）",
+          "value": "22"
+        },
+        {
+          "label": "PKKPR 审批 SLA（默示核准）",
+          "value": "25 个工作日"
+        },
+        {
+          "label": "第 355 条行政处罚层级",
+          "value": "6 级"
+        }
+      ],
+      "nextArticleTitle": "第二层：深度解析进口许可、API-U 与 API-P 对比、PI 批文及 SINSW–CEISA 4.0 协同机制",
+      "officialLinksLabels": [
+        "OSS-RBA 官方门户网站（BKPM）",
+        "印尼国家审计署法规库（JDIH BPK RI）— 2025 年第 28 号政府条例",
+        "BKPM 法规库 — 投资部长条例 5/2025 及 7/2026",
+        "印尼中央统计局（BPS RI）— KBLI 2025 发布公告（PerBPS 7/2025）"
+      ],
+      "readTime": "预计阅读 14 分钟",
+      "relatedSimulationLabel": "PT PMA 设立、KBLI 2025 转换及 OSS-RBA 沙盘模拟",
+      "reviewer": "CV Alkanara 法规研究团队（始于 2015 年）",
+      "sections": [
+        {
+          "heading": "1. 为何 PP No. 28/2025 重塑了印尼国家营业许可版图",
+          "id": "mengapa-pp-28-2025",
+          "paragraphs": [
+            "2025 年 6 月 5 日颁布施行的 PP No. 28/2025，正式终结了此前四年间屡屡在各技术部委及地方政府执行层面陷入僵局的 PP No. 5/2021 时代。为期四个月的过渡期于 2025 年 10 月 5 日届满，同日《投资部长/BKPM 条例 2025 年第 5 号》（经 2026 年第 7 号修订）正式生效。",
+            "PP No. 28/2025 的改革核心在于：四级风险矩阵虽保持不变，但审批流程的确定性与办结时限通过“默示核准”（fiktif positif）机制以电子化方式予以刚性锁定，同时借由《BKPM 通函 2026 年第 1.S 号》完善了微型企业的系统适配。"
+          ]
+        },
+        {
+          "bullets": [
+            "第一层 — 基础要件（Persyaratan Dasar）：陆域 KKPR / 海域 KKPRL、环境批准（Amdalnet）以及 PBG 与 SLF（SIMBG）。",
+            "第二层 — 营业许可（PB）：依据四级风险分类签发的 NIB、标准证书（自主声明或经核验）及许可证（Izin）。",
+            "第三层 — 商业及运营支撑许可（PB-UMKU）：PB 签发后针对特定产品或设备的专项许可（e-BPOM、Regalkes、Postel/DJID、K3 安全合格证）。",
+            "第四层 — 交易型及非 OSS 许可：SINSW–INATRADE 系统的 PI/PE/商品平衡配额、DJKI 商标注册以及 OJK/BI/Bappebti 金融期货许可。"
+          ],
+          "heading": "2. 四层法律架构与经营阶段划分",
+          "id": "arsitektur-4-lapisan",
+          "paragraphs": [
+            "PP No. 28/2025 第 2 条与第 4 条将营业许可体系划分为依次递进的 4 个层级，并严格区分“筹备阶段（启动业务）”与“运营/商业阶段（开展经营）”："
+          ]
+        },
+        {
+          "heading": "3. 扩围 22 个 PBBR 行业、4 个非 OSS 部门及 3 个 OSS 新子系统",
+          "id": "perluasan-22-sektor",
+          "paragraphs": [
+            "PP No. 28/2025 将 OSS 的覆盖范围由 16 个扩展至 22 个 PBBR 行业部门（15 个核心部门 + 第 5 条第 2 款新增的 7 个部门），同时继续保留 4 个 OSS 体系外的独立监管部门（金融服务管理局 OJK、印尼央行 BI、期货交易监管机构 Bappebti 以及仓单/拍卖市场监管）。",
+            "为支撑上述跨部门整合，OSS 系统新增了三个功能子系统，使基础要件初筛、技术部委核验与投资便利政策得以在统一互联的数字生态中协同运转。"
+          ]
+        },
+        {
+          "heading": "4. 强制转换 KBLI 2025：BPS 2025 年第 7 号条例的影响",
+          "id": "transisi-kbli-2025",
+          "paragraphs": [
+            "依据参照国际标准行业分类修订第 5 版（ISIC Rev. 5）编制的《BPS 条例 2025 年第 7 号》（经《BPS 条例 2026 年第 6 号》微调），KBLI 2025 将商业活动划分为 22 个大类（A–V）。自 2026 年 6 月 15 日起，所有新设公司及章程变更均必须使用 5 位数的 KBLI 2025 编码。",
+            "需高度警惕编码拆分与迁移（split code）：例如货运代理（SIUJPT）已由原 52291 调整为 52311，安保服务（BUJP）则由原 80100 调整为 80110。"
+          ]
+        },
+        {
+          "heading": "5. 实务突破：第 13 条共有建筑豁免、第 32 条小微便利及默示核准",
+          "id": "terobosan-pasal-13-225",
+          "paragraphs": [
+            "租赁写字楼单元、联合办公空间或标准厂房的企业，只要楼宇/园区管理方已取得母体 KKPR、环境批准、PBG 及 SLF，即可免于重复办理基础要件（第 13 条）。低风险微型企业仅需提交经营场所自主声明（第 32 条）；而若 KKPR 技术考量审批超出 SLA 时限（陆域 25 个工作日；海域 31 天），则触发默示核准自动生效（第 225 条）。"
+          ]
+        },
+        {
+          "heading": "6. 监管与阶梯式行政处罚体系（第 355 条）",
+          "id": "pengawasan-pasal-355",
+          "paragraphs": [
+            "第 355 条确立了通过 OSS 电子系统执行的六级阶梯式行政处罚：（1）书面警告、（2）临时停业、（3）行政罚款、（4）行政强制措施、（5）吊销特定执照或认证，直至（6）吊销基础要件、PB/NIB 及 PB-UMKU 许可。"
+          ]
+        }
+      ],
+      "slug": "bedah-tuntas-pp-28-2025-dan-transisi-kbli-2025",
+      "standfirst": "深入解析 PP No. 28/2025 如何将 OSS 覆盖范围扩至 22 个 PBBR 行业 + 4 个非 OSS 部门、通过默示核准锁定审批 SLA，以及自 2026 年 6 月 15 日起强制转换 KBLI 2025。",
+      "title": "深度解析 PP No. 28/2025 与 KBLI 2025 强制过渡：OSS-RBA 基于风险营业许可新格局"
+    },
+    {
+      "caseStudy": {
+        "result": "所有集装箱均以绿灯通道（Jalur Hijau）顺利放行，成功享受 Form E 优惠关税，并在免箱期（free time）内完成提柜，未产生任何滞箱费（demurrage）。",
+        "rootCause": "该批 BMTB 二手设备尚未在起运国完成装运前检验（LS），TPT 技术意见所需的 SIINas 账户尚未激活，且商业发票品名描述存在触发红灯查验（Jalur Merah）及 400%–700% 累进堆存费的高风险。",
+        "scenario": "位于卡拉旺（Karawang）的一家外资工厂自中国采购了一批使用年限 17 年的二手生产线设备及纺织原料（TPT），在仅持有 NIB（API-P）的情况下险些直接装船发运。",
+        "solutionSteps": [
+          "立即暂缓装船（hold shipment），核实 BMTB 设备年龄分组对应的 HS Code，并同步推进 SIINas 技术考量意见及 INATRADE 进口批文（PI）审批。",
+          "协调驻华检验机构依据设备物理铭牌（nameplate）照片开展装运前检验，直至签发 LS 报告。",
+          "在 CEISA 4.0 系统调取 PIB 报关单前，执行“H-5 单证预审”并完成东盟自贸区 Form E 原产地证核验。"
+        ],
+        "title": "紧急挽救生产设备与纺织原料进口：规避滞箱费实战案例"
+      },
+      "comparisonTable": {
+        "caption": "六大战略性进口批文（PI）商品类别对照图谱",
+        "headers": [
+          "商品类别",
+          "技术要求与对接系统",
+          "现场及单证核验关键点"
+        ],
+        "rows": [
+          [
+            "林产品 PI",
+            "环境与林业部（KLHK）推荐函、SVLK/尽职调查、原产地证（COO）",
+            "深加工木材 8 位 HS Code 编码一致性"
+          ],
+          [
+            "纺织品及成衣 PI（TPT）",
+            "活跃的 SIINas 账户、技术考量意见（Pertek）/ Sinas NK",
+            "面料纤维成分与工厂机器产能匹配度"
+          ],
+          [
+            "钢铁及合金钢 PI",
+            "Pertek / Sinas NK、钢厂材质证明（MTC）、SNI 认证",
+            "卸货港一致性及 MTC 规格与 PIB 报关单吻合度"
+          ],
+          [
+            "二手资本货物 PI（BMTB）",
+            "仅限 API-P、Pertek、设备铭牌（Nameplate）、起运国 LS 报告",
+            "A/B/C 类设备机龄上限须严格符合 Permendag 24/2025 附件规定"
+          ],
+          [
+            "园艺产品 PI",
+            "农业部 RIPH 推荐函、Sinas NK、冷链仓储证明",
+            "季节性配额及检疫局 Barantin 抵港前预报（Prior Notice）"
+          ],
+          [
+            "轮胎产品 PI",
+            "Pertek / Sinas NK、尺寸及型号清单、强制性 SNI 认证",
+            "轮胎尺寸精度及适配车型（乘用车/商用车/重型机械）核验"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "根据《贸易部长条例 2025 年第 16 号》（经 2026 年第 18 号修订），进口合规架构分为三层：作为 API-U 或 API-P 资质载体的 NIB、在 SINSW–INATRADE（而非 OSS 的 PB-UMKU）办理的进口营业许可（IT、IP、PI），以及装运前检验报告（LS）。进口身份仅允许从 API-U 单向变更为 API-P；此外，无论当月是否有实际进口，持证企业均须于每月 15 日前提交进口执行情况报告（含零申报）。",
+        "keyTakeaways": [
+          "HS Code 归类错误约占清关延误原因的 40%，并极易引发 Pelindo 港口 400%–700% 的累进堆存费。",
+          "二手机器设备（BMTB）进口仅面向 API-P 生产型企业开放，API-U 贸易企业无权申报。",
+          "根据 Permendag 18/2026，逾期未在每月 15 日前提交执行报告将触发跨周期冻结进口许可的处罚。",
+          "PMK 89/2026 允许企业在海关稽查启动前通过自主申报与自主补税机制（Voluntary Declaration & Voluntary Payment）进行合规修正。"
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "不可以。根据 Permendag 24/2025 及其修订案 23/2026，二手资本货物（BMTB）仅允许 API-P 持有者（直接终端用户、翻新厂或再制造企业）进口自用，严禁转售交易。",
+          "question": "持有通用进口资质（API-U）的贸易公司可以进口二手机器设备用于转售吗？"
+        },
+        {
+          "answer": "即使当月无任何进口到货，仍必须执行零申报。漏报将导致警告乃至冻结下一周期同类商品进口批文的行政处罚（Permendag 18/2026）。",
+          "question": "如果当月没有实际进口货物，忘记在每月 15 日前提交进口执行报告会怎样？"
+        },
+        {
+          "answer": "最常见的原因包括：税务总局（DJP）纳税人合规状态（KSWP）未通过校验（Permendag 16/2025 第 9 条）、SIINas 账户未激活或未完成季度申报，或 NIB 中的行业编码尚未转换至 KBLI 2025。",
+          "question": "为什么 INATRADE 显示尚有配额，但在 SINSW 提交 PI 申请时却频繁被拒？"
+        },
+        {
+          "answer": "应在海关官员作出核定（penetapan）之前或海关稽查正式启动前，依据 PMK 89/2026 启用自主申报与自主补税机制（Voluntary Declaration & Voluntary Payment）。",
+          "question": "何时才是对进口申报货值或数量进行自主更正的最安全窗口期？"
+        }
+      ],
+      "layerLabel": "第二层 · 单一主题全流程深度剖析（模块 01）",
+      "macroStats": [
+        {
+          "label": "PI 审核与签发 SLA 时限",
+          "value": "15+5 天"
+        },
+        {
+          "label": "月度执行报告截止日",
+          "value": "每月 15 日"
+        },
+        {
+          "label": "因 HS Code 错误导致的延误占比",
+          "value": "40%"
+        },
+        {
+          "label": "累进堆存费涨幅风险",
+          "value": "400–700%"
+        }
+      ],
+      "nextArticleTitle": "第三层：2026 行业实战手册 — 从零到一设立 PT PMA 制造业工厂全指南",
+      "officialLinksLabels": [
+        "印尼国家单一窗口门户（INSW）",
+        "贸易部 INATRADE 许可系统",
+        "工业部 SIINas 工业信息门户",
+        "印尼海关与消费税总署（CEISA 4.0）"
+      ],
+      "readTime": "预计阅读 16 分钟",
+      "relatedSimulationLabel": "Lartas 管制商品及二手设备（BMTB）进口沙盘模拟",
+      "reviewer": "CV Alkanara 海关与贸易监管研究团队（始于 2015 年）",
+      "sections": [
+        {
+          "heading": "1. 常被混淆的三层进口合法性架构",
+          "id": "tiga-lapisan-impor",
+          "paragraphs": [
+            "Permendag 16/2025 第 3 条第（1）款将进口识别号（API）职能整合于 NIB 之中，但 NIB 仅仅是第一层门槛。针对 Lartas 管制商品，进口商必须在船舶启运前取得 IT/IP/PI（第二层）并在起运国完成装运前检验报告 LS（第三层）。"
+          ]
+        },
+        {
+          "heading": "2. API-U 与 API-P 的合规陷阱及单向变更规则",
+          "id": "jebakan-api-u-vs-api-p",
+          "paragraphs": [
+            "在 OSS 系统中，API 资质仅支持从 API-U（贸易型）单向变更为 API-P（生产型），不可逆转。以 API-P 名义进口的货物严禁用于商业销售；同时，二手机器设备（BMTB）进口权限仅对 API-P 持证企业开放。"
+          ]
+        },
+        {
+          "heading": "3. 为何进口批文在 SINSW–INATRADE 办理而非 OSS 的 PB-UMKU",
+          "id": "orkestrasi-sinsw-inatrade",
+          "paragraphs": [
+            "依据 PP No. 28/2025 第 135 条，进口许可与商品平衡配额不属于 OSS 的 PB-UMKU 范畴。数据流转路径为：OSS-RBA（校验有效 NIB 与 KSWP）→ SIINas/农业部/KLHK（签发 Pertek 技术意见）→ 汇入 SINSW/Sinas NK → INATRADE 签发 PI → 申报 PIB 时由 CEISA 4.0 自动抓取核销。"
+          ]
+        },
+        {
+          "heading": "4. 每月 15 日报告义务、2026 年 LS 放宽及 Permendag 18/2026 罚则",
+          "id": "laporan-tgl-15-relaksasi-ls",
+          "paragraphs": [
+            "IT/IP/PI 持证企业须于次月 15 日前提交执行报告（包括零申报）。Permendag 18/2026 强化了漏报即跨周期冻结许可的罚则，同时针对船舶已在 PI 有效期内抵港的情形，对 LS 报告的签发给予了实务放宽。"
+          ]
+        },
+        {
+          "heading": "5. 海关便利政策、自主更正（PMK 89/2026）与 H-5 单证预审协同",
+          "id": "fasilitas-koreksi-pra-audit",
+          "paragraphs": [
+            "企业可统筹运用保税区（Kawasan Berikat）、出口导向进口便利（KITE）、MITA/AEO 认证通道、将于 2027 年 2 月 9 日生效的 PMK 89/2026 自主申报/补税机制，并联合 PT Alkanara Pratama Logistik 在船舶靠泊前 5 天执行“H-5 单证预审”（交叉比对商业发票、装箱单、提单 B/L、Form E、LS 及 PI）。"
+          ]
+        }
+      ],
+      "slug": "bedah-tuntas-izin-impor-api-pi-insw",
+      "standfirst": "解析进口合规三层架构、API-U 转 API-P 单向锁定陷阱、含二手设备（BMTB）在内的六类战略性 PI 批文、每月 15 日强制申报及 H-5 单证预审。",
+      "title": "深度解析进口许可、API-U 与 API-P 对比、进口批文（PI）及 SINSW–CEISA 4.0 协同机制"
+    },
+    {
+      "caseStudy": {
+        "result": "SIINas 核验及产线试车（commissioning）按期顺利完成，未出现任何空间规划驳回或丹戎不鲁克港（Tanjung Priok）扣箱滞港情况。",
+        "rootCause": "投资方最初计划在工业园区外租赁旧仓库，并误以为实缴 25 亿印尼盾即可直接启动机器进口。",
+        "scenario": "一家中国包装制造集团拟在西爪哇投资 180 亿印尼盾设立工厂，计划引进 6 台全新注塑机并派遣 2 名安装工程师赴印尼调试。",
+        "solutionSteps": [
+          "设定 25 亿印尼盾实缴资本及具备 API-P 资质的 KBLI 2025 编码，并将机器与安装总投资规划设定为超过 100 亿印尼盾。",
+          "引导企业租赁位于芝卡朗/卡拉旺工业园区内的现成标准厂房，以适用快速审批的 RKL-RPL Rinci 环评路径。",
+          "为 6 台新机器申请 BKPM 主清单免税（Masterlist）、执行 H-5 单证预审及 Form E 核验，并通过 OSS 为 2 名工程师办理 E23 类 RPTKA。"
+        ],
+        "title": "中资外商塑料包装工厂从章程设立到产线调试全流程落地案例"
+      },
+      "comparisonTable": {
+        "caption": "2026 年 PT PMA 制造业工厂项目核心参数一览表",
+        "headers": [
+          "项目要素",
+          "法定标准与核心数值",
+          "对接门户及法律依据"
+        ],
+        "rows": [
+          [
+            "实缴资本 vs 投资规模",
+            "实缴资本最低 25 亿印尼盾（锁定期 12 个月）；不含土地及建筑物的总投资额须 >100 亿印尼盾/KBLI",
+            "OSS-RBA 与 AHU（Permeninves 5/2025 及其修订案 7/2026）"
+          ],
+          [
+            "工厂选址强制要求",
+            "原则上须位于工业园区（KI）内；或符合 9 项豁免情形之一（最长 5 个工作日核验）",
+            "OSS–SIINas（PP 20/2024 及 Permenperin 37/2025）"
+          ],
+          [
+            "空间规划批准",
+            "RDTR 确认函（1 天）；陆域 PKKPR（25 个工作日，适用默示核准）",
+            "OSS–Gistaru（PP 28/2025 第 225 条）"
+          ],
+          [
+            "环境审批与并行技术意见",
+            "详细 RKL-RPL（工业园区内）；或 UKL-UPL/AMDAL + 并行 Pertek（19–33 天）",
+            "Amdalnet（环境部长条例 22/2025 及 PP 28/2025）"
+          ],
+          [
+            "建筑许可与 SIINas 核验",
+            "PBG + SLF（有效期 5 年）；SIINas 核验最多允许补正 2 次，每次 10 个工作日",
+            "SIMBG 与 SIINas（Permenperin 37/2025）"
+          ],
+          [
+            "外籍劳工（TKA）准入",
+            "通过 OSS 申请 RPTKA（2026 年 11 月 23 日起实施），DKPTKA 为 100 美元/月，E23/E28 电子签转 e-ITAS",
+            "OSS–TKA 与移民局（2026 年第 27 号法律）"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "2026 年在印尼设立外资（PT PMA）制造业工厂，需要按顺序在八大政府门户系统（AHU、OSS-RBA、Gistaru、Amdalnet、SIMBG、SIINas、SINSW–INATRADE 及 Molina）间实现精准协同。虽然 PT PMA 的最低实缴资本已下调至 25 亿印尼盾（需留存满 12 个月），但按每个 5 位 KBLI 编码及每个选址计算，不含土地与建筑物的总投资计划仍须超过 100 亿印尼盾；此外，除非符合 9 项法定豁免，工厂必须落户于工业园区内。",
+        "keyTakeaways": [
+          "旧版工业营业执照（IUI）已被 Permenperin 37/2025 废止，由 NIB + 经 SIINas 核验的标准证书或许可证取代。",
+          "落户工业园区内的工厂仅需编制 RKL-RPL Rinci，大幅缩短环境审批周期。",
+          "自 2026 年 11 月 23 日起，外籍技术专家的 RPTKA 审批统一经由 OSS 办理（DKPTKA 费用为 100 美元/月）。",
+          "投产后须按季报送投资活动报告 LKPM（与 Coretax 税务系统联动）及 SIINas 季度工业数据报告。"
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "依然必须满足。Permeninves 5/2025 及其修订案 7/2026 仅将初期实缴资本门槛降至最低 25 亿印尼盾（需留存 12 个月），而按每个 5 位 KBLI 编码及每个选址计算，不含土地和建筑物的总投资计划价值仍须高于 100 亿印尼盾。",
+          "question": "既然 PT PMA 实缴资本现已降至 25 亿印尼盾，工厂是否不再需要承诺 100 亿印尼盾的投资总额？"
+        },
+        {
+          "answer": "原则上不允许，除非满足 Permenperin 37/2025 第 16–17 条规定的 9 项豁免条件之一，并需在 OSS 中通过最长 5 个工作日的合规核验。",
+          "question": "新建制造工厂可以在工业园区外租赁商铺（ruko）或普通仓库吗？"
+        },
+        {
+          "answer": "不再签发。自 Permenperin 37/2025 生效起，传统 IUI 已被废除，由通过 OSS–SIINas 一体化系统签发的 NIB + 经核验的标准证书或许可证取而代之。",
+          "question": "现在新设工厂还会签发工业营业执照（IUI）吗？"
+        },
+        {
+          "answer": "自 2026 年 11 月 23 日起，RPTKA 经由 OSS 系统审批，DKPTKA 费用为每岗位每月 100 美元。建议至少在设备抵港前 3 至 4 周提交申请。",
+          "question": "外籍工厂技术专家的 RPTKA 用工计划需要提前多久申请？"
+        }
+      ],
+      "layerLabel": "第三层 · 行业实战手册与跨领域案例剖析",
+      "macroStats": [
+        {
+          "label": "最低实缴资本（锁定期 12 个月）",
+          "value": "25 亿印尼盾"
+        },
+        {
+          "label": "单一 KBLI 投资计划总额",
+          "value": ">100 亿印尼盾"
+        },
+        {
+          "label": "跨系统门户协同数量",
+          "value": "8 大门户"
+        },
+        {
+          "label": "DKPTKA 规费 / 岗位 / 月",
+          "value": "100 美元"
+        }
+      ],
+      "nextArticleTitle": "第一层：深度解析 PP No. 28/2025 与 KBLI 2025 强制过渡",
+      "officialLinksLabels": [
+        "OSS-RBA 与 BKPM 主清单门户",
+        "国家工业信息系统（SIINas）",
+        "环境部 Amdalnet 审批门户",
+        "建筑管理门户 SIMBG（PBG 与 SLF）",
+        "JDIH BPK — 工业部长条例 2025 年第 37 号"
+      ],
+      "readTime": "预计阅读 18 分钟",
+      "relatedSimulationLabel": "PT PMA 新建工厂设立沙盘模拟（5 阶段控制塔）",
+      "reviewer": "CV Alkanara 投资设立、工业与外籍用工研究团队（始于 2015 年）",
+      "sections": [
+        {
+          "heading": "第一阶段：法人架构搭建、KBLI 2025 选码与资本规划（第 1–3 周）",
+          "id": "tahap-1-badan-usaha",
+          "paragraphs": [
+            "PT PMA 须至少由 2 名股东出资设立，严禁使用代持协议（nominee），且自 2026 年 6 月 15 日起须全面采用 KBLI 2025 编码。设定 NIB 具备 API-P 资质，确保 25 亿印尼盾以上实缴资本留存满 12 个月，并按每个 KBLI 编制不含土地及建筑物超 100 亿印尼盾的投资计划。"
+          ]
+        },
+        {
+          "heading": "第二阶段：选址筛查、工业园区准入与 KKPR 空间规划审批（第 3–6 周）",
+          "id": "tahap-2-lokasi-kkpr",
+          "paragraphs": [
+            "制造工厂须入驻工业园区，除非符合 Permenperin 37/2025 所列的 9 项豁免条件（含附件 III 中的 142 项 KBLI 条目）。选址豁免筛查须在申报 KKPR 前完成（RDTR 确认需 1 天；非 RDTR 区域 PKKPR 适用 25 个工作日默示核准）。"
+          ]
+        },
+        {
+          "heading": "第三阶段：Amdalnet 并行环境审批与 SIMBG 建筑许可（第 2–5 个月）",
+          "id": "tahap-3-lingkungan-bangunan",
+          "paragraphs": [
+            "园区内设厂仅需编制详细 RKL-RPL；若为园区外独立选址，废水排放（BMAL）、废气排放（Emisi）及交通影响（Andalalin）技术考量须与 UKL-UPL/AMDAL 并行推进，而厂内自行暂存危废仅需办理 Rintek TPS B3。施工前须取得 PBG，投产前须取得 SLF。"
+          ]
+        },
+        {
+          "heading": "第四阶段：生产设备进口（BKPM 主清单免税 / 二手设备 BMTB）与 H-5 预审（第 3–6 个月）",
+          "id": "tahap-4-pengadaan-mesin",
+          "paragraphs": [
+            "全新设备可通过 OSS 申请 BKPM 主清单关税豁免（Masterlist），二手设备则须遵循 BMTB 路径（API-P、Pertek、PI 及起运国 LS 报告）。所有设备发运均须经过 H-5 单证预审。"
+          ]
+        },
+        {
+          "heading": "第五阶段：SIINas 核验（替代 IUI）、K3 安全检测与外籍专家引入（第 5–7 个月）",
+          "id": "tahap-5-siinas-k3-tka",
+          "paragraphs": [
+            "激活 SIINas 账户以完成标准证书或工业许可核验（最多允许 2 次补正、每次 10 个工作日），委托 PJK3 机构完成生产线、锅炉及叉车的 K3 安全检测，并依据《2026 年第 27 号法律》经由 OSS 申办外籍专家 RPTKA，进而衔接 E23 电子签及 e-ITAS 居留证。"
+          ]
+        },
+        {
+          "heading": "第六阶段：投产后持续性合规管理（第 7 个月及以后）",
+          "id": "tahap-6-kepatuhan-berkelanjutan",
+          "paragraphs": [
+            "严守季度 LKPM 申报（与税务总局 Coretax 同步）、SIINas 季度工业数据填报（4 月 10 日、7 月 10 日、10 月 10 日及次年 1 月 10 日）、半年度 RKL-RPL 监测报告、12 月份 WLKP 用工年报，并在 2027 年 1 月 16 日前完成 PP PDP 33/2026 个人数据保护合规。连续 3 年未实际运营的工厂将面临吊销许可的风险（Permenperin 37/2025 第 21 条）。"
+          ]
+        }
+      ],
+      "slug": "playbook-mendirikan-pabrik-manufaktur-pt-pma",
+      "standfirst": "涵盖横跨八大政府门户的六阶段全路径指南——从 25 亿 vs >100 亿印尼盾资本架构、工业园区选址筛查、Amdalnet、主清单免税，到 SIINas 核验及经由 OSS 办理 RPTKA。",
+      "title": "2026 行业实战手册：外资（PT PMA）制造业工厂从零到商业投产全流程指南"
+    }
+  ],
+  "roadmap68": [
+    {
+      "num": 1,
+      "title": "深度解析 PP No. 28/2025 与 KBLI 2025 强制过渡"
+    },
+    {
+      "num": 2,
+      "title": "进出口贸易监管全景图：INSW、Sinas NK 与 CEISA 4.0"
+    },
+    {
+      "num": 3,
+      "title": "外商直接投资（PT PMA）监管格局与 LKPM–Coretax 数据联动"
+    },
+    {
+      "num": 4,
+      "title": "基础要件体系架构：空间规划（KKPR/KKPRL）与建筑许可（PBG/SLF）"
+    },
+    {
+      "num": 5,
+      "title": "Permenperin 37/2025 后的工业部门改革与 SIINas 系统整合"
+    },
+    {
+      "num": 6,
+      "title": "Amdalnet 环境批准一体化系统与危险废物（B3）管理"
+    },
+    {
+      "num": 7,
+      "title": "消费品合规全景：BPOM、医疗器械、2028 清真强制认证、SNI 与 K3L"
+    },
+    {
+      "num": 8,
+      "title": "商贸分销监管、法定计量检定与知识产权（HAKI）保护"
+    },
+    {
+      "num": 9,
+      "title": "数字经济治理：Komdigi 电子系统运营商（PSE）、Postel/DJID 认证与地理空间信息"
+    },
+    {
+      "num": 10,
+      "title": "劳动用工合规、工厂 K3 特种设备检测与外籍劳工移民新政（UU 27/2026）"
+    },
+    {
+      "num": 11,
+      "title": "自然资源、动植物检疫及旅游业基于风险的营业许可体系"
+    },
+    {
+      "num": 12,
+      "title": "战略性行业监管：ESDM 矿业、BAPETEN 核辐射安全与海运物流"
+    },
+    {
+      "num": 13,
+      "title": "特定领域治理：职业培训机构（LPK）、警政安保企业（BUJP）与合作社"
+    },
+    {
+      "num": 14,
+      "title": "OSS 体系外许可生态（OJK、BI、Bappebti）、转让定价文档（TP Doc）与 PP PDP 33/2026 数据合规"
+    },
+    {
+      "num": 15,
+      "title": "PP 28/2025 默示核准机制（Fiktif Positif）与审批 SLA 时限解析"
+    },
+    {
+      "num": 16,
+      "title": "第 355 条事中事后监管与阶梯式行政处罚机制"
+    },
+    {
+      "num": 17,
+      "title": "API-U 与 API-P 对比、进口批文（PI）及 Permendag 18/2026 每月 15 日申报义务"
+    },
+    {
+      "num": 18,
+      "title": "林产品、纺织品、钢铁、园艺产品及轮胎五大类进口批文（PI）全解"
+    },
+    {
+      "num": 19,
+      "title": "二手资本货物（BMTB）进口实务：Permendag 24/2025 及 23/2026 修订解析"
+    },
+    {
+      "num": 20,
+      "title": "国家商品平衡系统（Sinas NK）与年度进口配额管理"
+    },
+    {
+      "num": 21,
+      "title": "海关财政优惠便利：保税区（Kawasan Berikat）、保税物流中心（PLB）与 KITE 机制"
+    },
+    {
+      "num": 22,
+      "title": "非财政海关便利（MITA 与 AEO）及 PMK 89/2026 自主更正机制"
+    },
+    {
+      "num": 23,
+      "title": "商品归类预裁定（PKSI）、电子原产地证（e-SKA/COO）与 H-5 单证预审策略"
+    },
+    {
+      "num": 24,
+      "title": "PT PMA 资本结构拆解：25 亿实缴资本与 >100 亿投资计划总额之界定"
+    },
+    {
+      "num": 25,
+      "title": "BKPM 机器设备进口关税豁免主清单（Masterlist）全流程解析"
+    },
+    {
+      "num": 26,
+      "title": "外国公司代表处（KPPA）与 PT PMA 对比及财务报表法定审计义务"
+    },
+    {
+      "num": 27,
+      "title": "RDTR 空间确认函与陆域 PKKPR / 海域 KKPRL 审批路径对比"
+    },
+    {
+      "num": 28,
+      "title": "SIMBG 系统 PBG 与 SLF 办理及第 13 条共有建筑租户豁免实务"
+    },
+    {
+      "num": 29,
+      "title": "建筑企业资质证书（SBUJK）、专业工程师认证（SKK）与外国建筑代表处（BUJKA）"
+    },
+    {
+      "num": 30,
+      "title": "传统工业营业执照（IUI）废除与 SIINas 标准证书核验操作指南"
+    },
+    {
+      "num": 31,
+      "title": "工业园区外设厂 9 项豁免条件解析（SKPBKI 与附件 III）"
+    },
+    {
+      "num": 32,
+      "title": "Permenperin 35/2025 本土化率（TKDN）认证与自主声明（Self-Declare）通道"
+    },
+    {
+      "num": 33,
+      "title": "环评等级筛查指南：AMDAL、UKL-UPL、SPPL 与详细 RKL-RPL"
+    },
+    {
+      "num": 34,
+      "title": "四大技术考量（Pertek）并行审批与环保运营合格证（SLO）签发"
+    },
+    {
+      "num": 35,
+      "title": "危废暂存库技术细则（Rintek TPS B3）与危废经营技术考量（Pertek B3）对比"
+    },
+    {
+      "num": 36,
+      "title": "BPOM 加工食品（MD/ML）及化妆品注册与 PP 15/2026 新规费标准"
+    },
+    {
+      "num": 37,
+      "title": "卫生部医疗器械注册证及 CDAKB/CPAKB 仓储质量体系认证"
+    },
+    {
+      "num": 38,
+      "title": "PP 40/2026 印尼清真产品保障机构（BPJPH）强制清真认证至 2028 年 10 月分阶段路线图"
+    },
+    {
+      "num": 39,
+      "title": "Permendag 33/2025 项下 132 种强制 SNI/NPB 产品与 42 类 K3L 安全备案商品清单解析"
+    },
+    {
+      "num": 40,
+      "title": "经销商注册证（STP）、特许经营登记证（STPW）与仓库登记证（TDG）办理指南"
+    },
+    {
+      "num": 41,
+      "title": "外国贸易代表处（KP3A）与跨境电商代表处（SIUP3A PMSE）设立合规"
+    },
+    {
+      "num": 42,
+      "title": "DJKI 商标注册（申请在先原则）与 PP 30/2026 新版官费解析"
+    },
+    {
+      "num": 43,
+      "title": "Komdigi 私人领域电子系统运营商（PSE）备案与网站屏蔽风险缓释"
+    },
+    {
+      "num": 44,
+      "title": "Postel/DJID 无线通讯设备型号核准与二维码（QR）标签合规"
+    },
+    {
+      "num": 45,
+      "title": "电信服务运营许可与地理空间信息服务合规要点"
+    },
+    {
+      "num": 46,
+      "title": "UU 27/2026 实施后经由 OSS 办理外籍用工计划（RPTKA）与 DKPTKA 缴费实务"
+    },
+    {
+      "num": 47,
+      "title": "E23/E28 电子工作签证至 e-ITAS 居留证全流程解析"
+    },
+    {
+      "num": 48,
+      "title": "强制性用工申报（WLKP）及重型机械与工厂设备 K3 安全合格证办理"
+    },
+    {
+      "num": 49,
+      "title": "化肥与农药上市许可（PP 7/2026）及印尼检疫局（Barantin）通关流程"
+    },
+    {
+      "num": 50,
+      "title": "海域空间利用（P3K）许可与林业经营特许权（PBPH）解析"
+    },
+    {
+      "num": 51,
+      "title": "Permenpar 6/2025 旅游业企业标准证书合规指南"
+    },
+    {
+      "num": 52,
+      "title": "采矿许可证（IUP）与矿业服务许可证（IUJP）：PP 39/2025 及 ESDM 部长条例 7/2026 解析"
+    },
+    {
+      "num": 53,
+      "title": "BAPETEN 医疗与工业辐射源利用许可办理全解"
+    },
+    {
+      "num": 54,
+      "title": "国际货运代理（SIUJPT，KBLI 52311）、航运许可（SIUPAL，175 总吨）与 SPIONAM 危化品运输许可"
+    },
+    {
+      "num": 55,
+      "title": "职业技能培训机构（LPK，KBLI 78421）与 LKP 对比及劳动部 VIN 认证"
+    },
+    {
+      "num": 56,
+      "title": "安保服务许可（SIO BUJP，KBLI 80110 / BOS 警务系统）与封闭式/开放式合作社比较"
+    },
+    {
+      "num": 57,
+      "title": "OJK SPRINT 沙盒机制、印尼央行支付服务机构（PBI 10/2025）与 Bappebti 仓单仓库（SRG）许可"
+    },
+    {
+      "num": 58,
+      "title": "转让定价同期资料（PMK 172/2023）及 2027 年 1 月前落实 PP PDP 33/2026 合规指引"
+    },
+    {
+      "num": 59,
+      "title": "外资制造业实战手册：PT PMA 工厂从零设立至商业投产全攻略"
+    },
+    {
+      "num": 60,
+      "title": "进口与供应链实战手册：中印尼商业进口抗滞箱（Anti-Demurrage）高速通道"
+    },
+    {
+      "num": 61,
+      "title": "外资快消品与食品饮料实战手册：食品、饮品及化妆品合规出口印尼指南"
+    },
+    {
+      "num": 62,
+      "title": "医疗器械实战手册：设立外资医疗器械分销商及医院产品注册全流程"
+    },
+    {
+      "num": 63,
+      "title": "科技与 SaaS 实战手册：境外数字平台赴印尼扩张（PSE、数据保护与数字税）"
+    },
+    {
+      "num": 64,
+      "title": "工程建筑与 EPC 实战手册：BUJKA 资质、SBUJK、外籍专家及工程设备临时进口"
+    },
+    {
+      "num": 65,
+      "title": "物流与航运实战手册：设立货运代理（SIUJPT）及海运公司（SIUPAL）操作指南"
+    },
+    {
+      "num": 66,
+      "title": "文旅与地产实战手册：沿海及 P3K 区域外资度假村与酒店开发合规路径"
+    },
+    {
+      "num": 67,
+      "title": "矿业与能源实战手册：矿业工程承包商（IUJP）资质及环保/危废合规体系"
+    },
+    {
+      "num": 68,
+      "title": "金融科技与支付实战手册：OJK SPRINT 监管框架与印尼央行 PJP 牌照架构搭建"
+    }
+  ]
+}

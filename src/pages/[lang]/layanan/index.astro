@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { CLUSTERS } from '@/data/clusters';
+import { getLocalizedClusters } from '@/lib/localized-data';
 import { SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
 import { TRANSLATIONS } from '@/data/translations';
 import { UI_LABELS } from '@/data/ui-labels';
@@ -15,6 +15,7 @@ const { lang } = Astro.params;
 const locale: Locale = isValidLocale(lang) ? lang : 'id';
 const t = TRANSLATIONS[locale];
 const ui = UI_LABELS[locale];
+const clusters = getLocalizedClusters(locale);
 ---
 
 <BaseLayout locale={locale} title={ui.servicesHub.metaTitle} description={ui.servicesHub.metaDesc}>
@@ -40,7 +41,7 @@ const ui = UI_LABELS[locale];
       </div>
 
       <div class="clusters-grid">
-        {CLUSTERS.map((cluster) => (
+        {clusters.map((cluster) => (
           <a
             href={localizedPath(locale, `/layanan/${cluster.slug}/`)}
             class:list={[

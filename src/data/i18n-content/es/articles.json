@@ -1,0 +1,744 @@
+{
+  "articles": [
+    {
+      "caseStudy": {
+        "result": "La validación en OSS concluyó sin rechazos reiterados y la cola de revisión urbanística de 25 días hábiles se redujo a una simple verificación de edificio compartido.",
+        "rootCause": "El equipo interno presentó el código KBLI antiguo (52291) en OSS sin actualizar la escritura notarial a KBLI 2025 y solicitó una PKKPR independiente, a pesar de que el edificio de oficinas ya contaba con licencias matrices vigentes.",
+        "scenario": "Una sociedad PT PMA de servicios de tránsito aduanero de mercancías y almacenamiento constituida en 2023 amplió sus líneas de negocio a mediados de 2026 alquilando una nueva oficina en Yakarta y sumando un almacén en Cikarang.",
+        "solutionSteps": [
+          "Adecuar la escritura social en AHU Online al código KBLI 2025 (52311) con un plan de inversión superior a 10 000 millones de IDR por código KBLI.",
+          "Acogerse al artículo 13 del PP 28/2025 utilizando las licencias matrices (KKPR, PL, PBG y SLF) del administrador del edificio en Yakarta.",
+          "Elaborar el documento RKL-RPL Detallado en Amdalnet con validación del gestor del Parque Industrial de Cikarang."
+        ],
+        "title": "Error de Conversión a KBLI 2025 y Exención del Artículo 13 en una Empresa Logística PT PMA"
+      },
+      "comparisonTable": {
+        "caption": "Comparativa entre el Régimen Anterior (PP 5/2021) y el Nuevo Régimen (PP 28/2025 y KBLI 2025)",
+        "headers": [
+          "Parámetro Regulatorio",
+          "Régimen Anterior (PP 5/2021 y KBLI 2020)",
+          "Nuevo Régimen (PP 28/2025 y KBLI 2025)",
+          "Principal Impacto Operativo"
+        ],
+        "rows": [
+          [
+            "Alcance de Sectores PBBR",
+            "16 sectores principales",
+            "22 sectores PBBR + 4 sectores no-OSS (OJK, BI, Bappebti y Materias Primas)",
+            "Incorporación al OSS de Economía Creativa, Trabajo, Geoespacial, PSE, Cooperativas y Medio Ambiente"
+          ],
+          [
+            "Clasificación KBLI",
+            "KBLI 2020",
+            "KBLI 2025 (22 Categorías A–V, alineadas con CIIU Rev. 5)",
+            "Conversión obligatoria para toda nueva constitución o modificación de escritura/OSS desde el 15 de junio de 2026"
+          ],
+          [
+            "Certidumbre de Plazos (SLA)",
+            "Numerosas licencias carecían de plazos automáticos",
+            "SLA explícitos y mecanismo de Silencio Administrativo Positivo (art. 225)",
+            "La evaluación de KKPR Terrestre (25 días hábiles) se emite automáticamente si vence el plazo"
+          ],
+          [
+            "Régimen Sancionador",
+            "Disperso en normas sectoriales y reglamentos antiguos de BKPM",
+            "6 niveles de sanciones administrativas (art. 355) vía OSS",
+            "Abarca desde amonestaciones hasta la revocación del NIB, Requisitos Básicos, PB y PB-UMKU"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "El Reglamento Gubernamental (PP) n.º 28 de 2025 deroga oficialmente el PP n.º 5 de 2021 y se aplica íntegramente en el sistema OSS-RBA desde el 5 de octubre de 2025, ampliando la cobertura del Licenciamiento Empresarial Basado en Riesgos de 16 a 22 sectores, más 4 sectores fuera del OSS. Desde el 15 de junio de 2026, toda nueva solicitud o modificación de datos empresariales en OSS y AHU Online debe convertir obligatoriamente los códigos de actividad económica a KBLI 2025, compuesto por 22 categorías (A–V).",
+        "keyTakeaways": [
+          "Clarifica la secuencia de las 4 Capas Jurídicas: Requisitos Básicos, PB, PB-UMKU y Licencias Transaccionales / No-OSS.",
+          "Blinda los Acuerdos de Nivel de Servicio (SLA) mediante el silencio administrativo positivo (art. 225) para KKPR Terrestre (25 días hábiles) y KKPRL Marítimo (31 días).",
+          "Establece exenciones de Requisitos Básicos para arrendatarios en edificios o parques compartidos (art. 13) y autodeclaración para microempresas (art. 32).",
+          "Instaura un escalafón integrado de 6 niveles de sanciones administrativas a través del OSS (art. 355)."
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "No. De conformidad con el artículo 549 letra b y el artículo 550 letra a del PP 28/2025, las licencias empresariales emitidas antes del 5 de junio de 2025 o antes del 15 de junio de 2026 mantienen su plena validez. La adaptación a KBLI 2025 es obligatoria al modificar la escritura social, añadir nuevos códigos KBLI o ampliar ubicaciones de proyecto.",
+          "question": "¿Caducan automáticamente el NIB y las licencias empresariales emitidas antes del PP 28/2025 y de KBLI 2025?"
+        },
+        {
+          "answer": "Únicamente si el administrador del edificio cuenta ya con KKPR, Aprobación Ambiental, PBG y SLF válidos y vigentes (art. 13 del PP 28/2025). Solicite siempre copia de dichas licencias matrices antes de firmar el contrato de arrendamiento.",
+          "question": "¿Todas las sucursales o arrendatarios de edificios de oficinas están exentos de tramitar KKPR y PBG?"
+        },
+        {
+          "answer": "En las actividades de riesgo Medio-Alto, el estado «no verificado» solo faculta para la fase de preparación o construcción. El inicio de la actividad comercial únicamente queda autorizado tras completar la verificación de los estándares técnicos en el portal del ministerio sectorial competente.",
+          "question": "¿Por qué el Certificado Estándar en el OSS sigue figurando como «no verificado» aunque el NIB ya haya sido emitido?"
+        },
+        {
+          "answer": "El registro de productos ante BPOM, Alkes y Postel pertenece a la capa PB-UMKU a través del OSS. Por el contrario, la Aprobación de Importación (PI), la PE y el Balance de Productos Básicos se tramitan en SINSW–Sinas NK–INATRADE conforme al Permendag 16/2025 en relación con el 18/2026.",
+          "question": "¿Dónde se ubican la licencia de importación (PI) y el registro de productos BPOM dentro de la estructura del PP 28/2025?"
+        }
+      ],
+      "layerLabel": "Capa 1 · Macroestructura y Fundamentos Regulatorios",
+      "macroStats": [
+        {
+          "label": "Sectores PBBR y No-OSS",
+          "value": "22+4"
+        },
+        {
+          "label": "Categorías KBLI 2025 (A–V)",
+          "value": "22"
+        },
+        {
+          "label": "SLA PKKPR (Silencio Positivo)",
+          "value": "25 Días"
+        },
+        {
+          "label": "Sanciones Administrativas Art. 355",
+          "value": "6 Niveles"
+        }
+      ],
+      "nextArticleTitle": "Capa 2: Análisis Integral de Licencias de Importación, API-U vs. API-P, PI y SINSW–CEISA 4.0",
+      "officialLinksLabels": [
+        "Portal Oficial OSS-RBA (BKPM)",
+        "JDIH BPK RI — PP n.º 28 de 2025",
+        "JDIH BKPM — Permeninves 5/2025 y 7/2026",
+        "BPS RI — Publicación de KBLI 2025 (PerBPS 7/2025)"
+      ],
+      "readTime": "14 min de lectura",
+      "relatedSimulationLabel": "Simulación de Constitución de PT PMA, KBLI 2025 y OSS-RBA",
+      "reviewer": "Equipo de Análisis Regulatorio de CV Alkanara (Desde 2015)",
+      "sections": [
+        {
+          "heading": "1. Por qué el PP n.º 28 de 2025 Transforma el Panorama Nacional de Licencias",
+          "id": "mengapa-pp-28-2025",
+          "paragraphs": [
+            "Promulgado y publicado el 5 de junio de 2025, el PP n.º 28 de 2025 pone fin a la etapa del PP n.º 5 de 2021, que durante cuatro años sufrió frecuentes cuellos de botella en los niveles técnicos de ministerios y gobiernos regionales. El período de transición de cuatro meses concluyó el 5 de octubre de 2025, coincidiendo con la entrada en vigor del Permeninves/BKPM n.º 5 de 2025 (actualizado mediante el n.º 7 de 2026).",
+            "El núcleo de la reforma del PP 28/2025 reside en mantener la matriz de cuatro niveles de riesgo, pero blindando electrónicamente la certidumbre de los flujos y plazos mediante el silencio administrativo positivo y el perfeccionamiento del sistema para microempresas a través de la SE BKPM n.º 1.S de 2026."
+          ]
+        },
+        {
+          "bullets": [
+            "Capa 1 — Requisitos Básicos: KKPR Terrestre / KKPRL Marítimo, Aprobación Ambiental (Amdalnet), así como PBG y SLF (SIMBG).",
+            "Capa 2 — Licenciamiento Empresarial (PB): NIB, Certificado Estándar (Autodeclarado / Verificado) y Licencias según los 4 niveles de riesgo.",
+            "Capa 3 — PB-UMKU: Licencias específicas de producto o equipo tras la emisión del PB (e-BPOM, Regalkes, Postel/DJID, Certificado de Idoneidad K3).",
+            "Capa 4 — Licencias Transaccionales y No-OSS: PI/PE/Balance de Productos Básicos en SINSW–INATRADE, Marcas ante la DJKI, así como OJK/BI/Bappebti."
+          ],
+          "heading": "2. Arquitectura de 4 Capas Jurídicas y Separación de Fases Empresariales",
+          "id": "arsitektur-4-lapisan",
+          "paragraphs": [
+            "Los artículos 2 y 4 del PP 28/2025 estructuran el licenciamiento en 4 capas secuenciales y distinguen nítidamente entre la fase preparatoria (inicio del negocio) y la fase operativa o comercial (explotación del negocio):"
+          ]
+        },
+        {
+          "heading": "3. Ampliación a 22 Sectores PBBR, 4 Sectores No-OSS y 3 Nuevos Subsistemas del OSS",
+          "id": "perluasan-22-sektor",
+          "paragraphs": [
+            "El PP 28/2025 amplía la cobertura del OSS de 16 a 22 sectores PBBR (15 sectores principales + 7 sectores adicionales del art. 5 apartado 2), reconociendo al mismo tiempo 4 sectores fuera del OSS (OJK, Bank Indonesia, Bappebti de Futuros y Bappebti de Recibos de Almacén/Mercado de Subastas).",
+            "Para sostener dicha integración, el Sistema OSS se amplía con tres nuevos subsistemas de modo que el cribado de Requisitos Básicos, la verificación de los ministerios técnicos y las facilidades de inversión operen dentro de un único ecosistema interconectado."
+          ]
+        },
+        {
+          "heading": "4. Transición Obligatoria a KBLI 2025: Impacto del Reglamento BPS n.º 7/2025",
+          "id": "transisi-kbli-2025",
+          "paragraphs": [
+            "Publicado mediante el Reglamento BPS n.º 7/2025 (ajustado por el Reglamento BPS n.º 6/2026) tomando como referencia la CIIU Revisión 5, KBLI 2025 divide las actividades económicas en 22 categorías (A–V). Desde el 15 de junio de 2026, toda nueva constitución o modificación de escritura social exige utilizar el código KBLI 2025 de 5 dígitos.",
+            "Conviene vigilar el desdoblamiento de códigos (split codes): por ejemplo, los servicios de tránsito aduanero / freight forwarding (SIUJPT) pasan del 52291 al 52311, y los servicios de seguridad privada (BUJP) pasan del 80100 al 80110."
+          ]
+        },
+        {
+          "heading": "5. Avances Prácticos: Art. 13 Edificios Compartidos, Art. 32 Microempresas y Silencio Positivo",
+          "id": "terobosan-pasal-13-225",
+          "paragraphs": [
+            "Los arrendatarios de oficinas, espacios de coworking o naves dentro de edificios o parques compartidos cuyo gestor ya posea KKPR, PL, PBG y SLF matrices quedan exentos de tramitar nuevamente los Requisitos Básicos (art. 13). Las microempresas de bajo riesgo solo deben presentar una autodeclaración de ubicación (art. 32), y los retrasos en los dictámenes técnicos de KKPR más allá del SLA (25 días hábiles en tierra; 31 días en mar) se resuelven mediante silencio administrativo positivo (art. 225)."
+          ]
+        },
+        {
+          "heading": "6. Supervisión y Sanciones Administrativas Escalonadas (Art. 355)",
+          "id": "pengawasan-pasal-355",
+          "paragraphs": [
+            "El artículo 355 establece seis niveles de sanciones administrativas electrónicas vía OSS: (1) amonestación por escrito, (2) suspensión temporal de actividades, (3) multa administrativa, (4) ejecución coercitiva policial, (5) revocación de determinadas licencias o certificaciones, hasta (6) revocación de los Requisitos Básicos, PB/NIB y PB-UMKU."
+          ]
+        }
+      ],
+      "slug": "bedah-tuntas-pp-28-2025-dan-transisi-kbli-2025",
+      "standfirst": "Cómo el PP n.º 28 de 2025 amplía el alcance del OSS a 22 sectores PBBR más 4 sectores fuera del OSS, blinda los plazos (SLA) mediante el silencio administrativo positivo y exige la conversión a KBLI 2025 desde el 15 de junio de 2026.",
+      "title": "Análisis Integral del PP n.º 28 de 2025 y la Transición Obligatoria a KBLI 2025: El Nuevo Mapa del Licenciamiento Empresarial Basado en Riesgos en OSS-RBA"
+    },
+    {
+      "caseStudy": {
+        "result": "Todos los contenedores obtuvieron canal verde, accedieron al arancel preferencial del Form E y realizaron el levante (gate-out) dentro del período libre sin incurrir en demoras (demurrage).",
+        "rootCause": "La maquinaria BMTB no había pasado aún la inspección LS en el país de embarque, la cuenta SIINas estaba inactiva para el Pertek textil (TPT) y la descripción de la factura entrañaba riesgo de canal rojo y almacenaje progresivo del 400%–700%.",
+        "scenario": "Una fábrica PT PMA en Karawang encargó una línea de maquinaria usada de 17 años de antigüedad y materias primas textiles (TPT) procedentes de China, estando a punto de embarcar la carga únicamente con el NIB (API-P).",
+        "solutionSteps": [
+          "Retener el programa de embarque (hold shipment) mientras se verificaba el código HS del tramo de antigüedad BMTB y se tramitaban el Pertek en SIINas y la PI en INATRADE.",
+          "Coordinar la inspección del Inspector (Surveyor) en China basada en fotografías físicas de la placa de características (nameplate) hasta la emisión del LS.",
+          "Ejecutar la Preauditoría Documental D-5 y validar el Form E (ACFTA) antes de transmitir la declaración PIB en CEISA 4.0."
+        ],
+        "title": "Rescate de una Importación de Maquinaria Industrial y Materias Primas Textiles frente al Riesgo de Demurrage"
+      },
+      "comparisonTable": {
+        "caption": "Mapa de los 6 Grupos Estratégicos de Mercancías Sujetas a Aprobación de Importación (PI)",
+        "headers": [
+          "Grupo de Mercancías",
+          "Requisitos Técnicos y de Sistema",
+          "Puntos Críticos de Verificación sobre el Terreno"
+        ],
+        "rows": [
+          [
+            "PI Forestal",
+            "Recomendación del KLHK, SVLK / Debida Diligencia, COO",
+            "Correspondencia exacta del código HS de 8 dígitos de madera procesada"
+          ],
+          [
+            "PI TPT (Textil)",
+            "Cuenta SIINas activa, Pertek / Sinas NK",
+            "Composición de fibras textiles y capacidad instalada de la maquinaria fabril"
+          ],
+          [
+            "PI Hierro y Acero",
+            "Pertek / Sinas NK, Certificado de Ensayo de Fábrica (MTC), SNI",
+            "Coincidencia del puerto de descarga y especificaciones del MTC con la PIB"
+          ],
+          [
+            "PI BMTB (Maquinaria Usada)",
+            "Exclusivo API-P, Pertek, Placa de características (Nameplate), LS en origen",
+            "Límite de antigüedad de los Grupos A/B/C conforme al anexo del Permendag 24/2025"
+          ],
+          [
+            "PI Horticultura",
+            "RIPH del Ministerio de Agricultura, Sinas NK, Cámara Frigorífica",
+            "Cuotas estacionales y Prior Notice de Cuarentena ante Barantin"
+          ],
+          [
+            "PI Neumáticos",
+            "Pertek / Sinas NK, Listado de medidas y tipos, SNI Obligatorio",
+            "Precisión de medidas y destino vehicular (turismos/comercial/maquinaria pesada)"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "Bajo el Permendag n.º 16 de 2025, modificado por el Permendag n.º 18 de 2026, la legalidad de la importación se divide en tres capas: el NIB como API-U/API-P, el Licenciamiento Empresarial de Importación (IT, IP, PI) en SINSW–INATRADE (no en PB-UMKU del OSS) y el Informe de Inspector (LS). El cambio de modalidad opera únicamente de forma unidireccional de API-U a API-P, y el reporte de ejecución debe presentarse cada día 15 del mes incluso sin operaciones.",
+        "keyTakeaways": [
+          "Una clasificación errónea del código HS explica ~40% de los retrasos y detona tarifas de almacenaje progresivo de Pelindo del 400%–700%.",
+          "La importación de maquinaria usada (BMTB) está reservada exclusivamente para titulares de API-P y vedada al API-U.",
+          "El retraso en el reporte de ejecución del día 15 provoca la congelación de licencias entre períodos conforme al Permendag 18/2026.",
+          "El PMK 89/2026 habilita la Declaración Voluntaria y el Pago Voluntario antes de una auditoría aduanera."
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "No. Conforme al Permendag 24/2025 en relación con el 23/2026, la importación de BMTB solo está permitida para titulares de API-P (usuario directo, reacondicionamiento o remanufactura) y está prohibida su comercialización.",
+          "question": "¿Puede una empresa comercializadora (API-U) importar maquinaria usada para revenderla?"
+        },
+        {
+          "answer": "El reporte debe presentarse igualmente con valor en cero (nihil). Su omisión acarrea desde amonestaciones hasta la suspensión de licencias de importación de mercancías equivalentes en el período siguiente (Permendag 18/2026).",
+          "question": "¿Qué ocurre si se olvida presentar el reporte mensual de importación del día 15 cuando no hubo embarques?"
+        },
+        {
+          "answer": "Las causas más frecuentes son un estado de KSWP inválido ante la DJP (art. 9 del Permendag 16/2025), una cuenta SIINas inactiva o sin reporte trimestral, o un código KBLI en el NIB no convertido aún a KBLI 2025.",
+          "question": "¿Por qué las solicitudes de PI suelen ser rechazadas en SINSW aunque exista cuota visible en INATRADE?"
+        },
+        {
+          "answer": "Utilice el esquema de Declaración Voluntaria y Pago Voluntario previsto en el PMK 89/2026 antes de que se produzca una determinación oficial del funcionario aduanero o antes del inicio de una auditoría aduanera.",
+          "question": "¿Cuál es el momento más seguro para corregir voluntariamente el valor o la cantidad de una declaración de importación?"
+        }
+      ],
+      "layerLabel": "Capa 2 · Análisis Monográfico Integral A-Z (Clúster 01)",
+      "macroStats": [
+        {
+          "label": "SLA Revisión y Emisión de PI",
+          "value": "15+5 Días"
+        },
+        {
+          "label": "Límite Reporte Mensual",
+          "value": "Día 15"
+        },
+        {
+          "label": "Retrasos por Error en HS Code",
+          "value": "40%"
+        },
+        {
+          "label": "Riesgo de Almacenaje Progresivo",
+          "value": "400–700%"
+        }
+      ],
+      "nextArticleTitle": "Capa 3: Industry Playbook 2026 — Guía A-Z para Instalar una Planta Manufacturera PT PMA",
+      "officialLinksLabels": [
+        "Portal Indonesia National Single Window (INSW)",
+        "Sistema INATRADE del Ministerio de Comercio",
+        "Portal SIINas del Ministerio de Industria",
+        "Dirección General de Aduanas e Impuestos Especiales (CEISA 4.0)"
+      ],
+      "readTime": "16 min de lectura",
+      "relatedSimulationLabel": "Simulación de Importación Lartas y Maquinaria Usada (BMTB)",
+      "reviewer": "Equipo de Análisis Aduanero y de Comercio Exterior de CV Alkanara (Desde 2015)",
+      "sections": [
+        {
+          "heading": "1. Tres Capas de Legalidad en la Importación que Suelen Confundirse",
+          "id": "tiga-lapisan-impor",
+          "paragraphs": [
+            "El artículo 3 apartado (1) del Permendag 16/2025 vincula la función de API al NIB, pero el NIB constituye apenas la primera capa. Para mercancías Lartas, el importador debe contar con IT/IP/PI (Capa 2) y con el Informe de Inspector (LS) emitido en el país de embarque (Capa 3) antes de que zarpe el buque."
+          ]
+        },
+        {
+          "heading": "2. La Trampa de API-U vs. API-P y la Regla del Cambio Unidireccional",
+          "id": "jebakan-api-u-vs-api-p",
+          "paragraphs": [
+            "El cambio de estatus del API en el OSS solo procede en un sentido: de API-U (comercializador) a API-P (productor), siendo irreversible. Las mercancías importadas bajo API-P tienen prohibida su reventa, y la importación de maquinaria usada (BMTB) únicamente está habilitada para titulares de API-P."
+          ]
+        },
+        {
+          "heading": "3. Por qué las Licencias de Importación se Tramitan en SINSW–INATRADE y no en PB-UMKU del OSS",
+          "id": "orkestrasi-sinsw-inatrade",
+          "paragraphs": [
+            "Conforme al artículo 135 del PP 28/2025, las licencias de importación y el balance de productos básicos no son PB-UMKU del OSS. El flujo de datos parte de OSS-RBA (NIB y KSWP válidos) hacia SIINas/Ministerio de Agricultura/KLHK (Pertek), ingresa en SINSW/Sinas NK, genera la PI en INATRADE y es absorbido automáticamente por CEISA 4.0 al presentar la PIB."
+          ]
+        },
+        {
+          "heading": "4. Obligación de Reporte el Día 15, Flexibilización de LS 2026 y Sanciones del Permendag 18/2026",
+          "id": "laporan-tgl-15-relaksasi-ls",
+          "paragraphs": [
+            "Los titulares de IT/IP/PI deben presentar un reporte mensual de ejecución el día 15 del mes siguiente (incluso sin movimiento). El Permendag 18/2026 endurece las sanciones con la congelación de licencias entre períodos en caso de omisión, al tiempo que flexibiliza la emisión del LS cuando el buque ya ha arribado antes de vencer la vigencia de la PI."
+          ]
+        },
+        {
+          "heading": "5. Sinergia de Facilidades Aduaneras, Autocorrección (PMK 89/2026) y Preauditoría D-5",
+          "id": "fasilitas-koreksi-pra-audit",
+          "paragraphs": [
+            "Aproveche las Zonas Francas Industriales (Kawasan Berikat), KITE, MITA/AEO, el mecanismo de Declaración/Pago Voluntario bajo el PMK 89/2026 (efectivo el 9 de febrero de 2027), así como el protocolo de Preauditoría D-5 (cotejo previo de Factura, Lista de Empaque, B/L, Form E, LS y PI antes del atraque) junto a PT Alkanara Pratama Logistik."
+          ]
+        }
+      ],
+      "slug": "bedah-tuntas-izin-impor-api-pi-insw",
+      "standfirst": "Comprenda las tres capas de legalidad aduanera de importación, la trampa del cambio unidireccional de API-U a API-P, las 6 mercancías estratégicas sujetas a PI —incluida la maquinaria usada (BMTB)—, la obligación de reporte el día 15 y la Preauditoría D-5.",
+      "title": "Análisis Integral de Licencias de Importación, API-U vs. API-P, Aprobación de Importación (PI) y Orquestación SINSW–CEISA 4.0"
+    },
+    {
+      "caseStudy": {
+        "result": "La verificación en SIINas y la puesta en marcha de la línea concluyeron en plazo sin rechazos urbanísticos ni retenciones de contenedores en Tanjung Priok.",
+        "rootCause": "El inversor pretendía inicialmente alquilar un almacén antiguo fuera de Parque Industrial y creía que el capital desembolsado de 2500 millones de IDR bastaba para importar maquinaria de inmediato.",
+        "scenario": "Un grupo manufacturero chino de envases plásticos invirtió 18 000 millones de IDR en Java Occidental aportando 6 máquinas nuevas de moldeo por inyección y 2 ingenieros de instalación.",
+        "solutionSteps": [
+          "Fijar un capital desembolsado de 2500 millones de IDR con código KBLI 2025 API-P y un plan de inversión superior a 10 000 millones de IDR en maquinaria e instalación.",
+          "Orientar el arrendamiento hacia una nave lista para operar dentro de un Parque Industrial en Cikarang/Karawang para tramitar rápidamente el RKL-RPL Detallado.",
+          "Solicitar el Masterlist de BKPM para las 6 máquinas nuevas, ejecutar la Preauditoría D-5 + Form E y tramitar el RPTKA vía OSS para los 2 ingenieros con visado E23."
+        ],
+        "title": "Instalación de una Planta PT PMA China de Envases Plásticos desde la Escritura hasta la Puesta en Marcha de Línea"
+      },
+      "comparisonTable": {
+        "caption": "Mapa de Parámetros de un Proyecto de Planta Manufacturera PT PMA 2026",
+        "headers": [
+          "Componente del Proyecto",
+          "Disposición / Cifra Oficial",
+          "Portal y Base Legal"
+        ],
+        "rows": [
+          [
+            "Capital Desembolsado vs. Inversión",
+            "Desembolsado mín. 2500 M IDR (12 meses); Inversión total >10 000 M IDR/KBLI excluyendo terrenos y edificios",
+            "OSS-RBA y AHU (Permeninves 5/2025 en rel. con 7/2026)"
+          ],
+          [
+            "Ubicación Obligatoria de Planta",
+            "Obligatoria en Parque Industrial (KI); o 9 exenciones (máx. 5 días hábiles)",
+            "OSS–SIINas (PP 20/2024 en rel. con Permenperin 37/2025)"
+          ],
+          [
+            "Aprobación Urbanística",
+            "Confirmación RDTR (1 día); PKKPR Terrestre (25 días hábiles, silencio positivo)",
+            "OSS–Gistaru (PP 28/2025 art. 225)"
+          ],
+          [
+            "Medio Ambiente y Pertek Paralelo",
+            "RKL-RPL Detallado (KI); o UKL-UPL/AMDAL + Pertek paralelo (19–33 días)",
+            "Amdalnet (Permen LH 22/2025 y PP 28/2025)"
+          ],
+          [
+            "Edificación y SIINas",
+            "PBG + SLF (5 años); Verificación SIINas máx. 2 subsanaciones de 10 días hábiles c/u",
+            "SIMBG y SIINas (Permenperin 37/2025)"
+          ],
+          [
+            "Trabajadores Extranjeros (TKA)",
+            "RPTKA vía OSS (23 nov 2026), DKPTKA 100 USD/mes, e-Visa E23/E28 a e-ITAS",
+            "OSS–TKA e Inmigración (Ley n.º 27/2026)"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "Instalar una planta manufacturera PT PMA en 2026 exige una orquestación secuencial en ocho portales gubernamentales (AHU, OSS-RBA, Gistaru, Amdalnet, SIMBG, SIINas, SINSW–INATRADE y Molina). El capital desembolsado de la PT PMA se reduce a un mínimo de 2500 millones de IDR (inmovilizado 12 meses), pero el plan de inversión total debe seguir superando los 10 000 millones de IDR —excluyendo terrenos y edificios— por código KBLI de 5 dígitos y ubicación, debiendo situarse en un Parque Industrial salvo que concurra alguna de las 9 exenciones legales.",
+        "keyTakeaways": [
+          "La antigua IUI fue derogada por el Permenperin 37/2025 y sustituida por NIB + Certificado Estándar/Licencia integrado con SIINas.",
+          "Las fábricas ubicadas dentro de un Parque Industrial solo requieren elaborar el RKL-RPL Detallado, acortando drásticamente los plazos ambientales.",
+          "La aprobación del RPTKA para especialistas extranjeros se tramita vía OSS desde el 23 de noviembre de 2026 (DKPTKA de 100 USD/mes).",
+          "Tras el inicio de producción son obligatorios el reporte trimestral LKPM (sincronizado con Coretax) y el reporte trimestral de datos industriales en SIINas."
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "Sigue siendo obligatorio. El Permeninves 5/2025 en relación con el 7/2026 solo reduce el capital desembolsado inicial a un mínimo de 2500 millones de IDR (retenido 12 meses), mientras que el valor del plan de inversión total debe seguir siendo superior a 10 000 millones de IDR por código KBLI de 5 dígitos y ubicación, excluidos terrenos y edificaciones.",
+          "question": "Si el capital desembolsado de una PT PMA ahora es de solo 2500 millones de IDR, ¿ya no necesita la fábrica el compromiso de inversión de 10 000 millones de IDR?"
+        },
+        {
+          "answer": "Por regla general no, salvo que cumpla uno de los 9 criterios de exención previstos en los artículos 16–17 del Permenperin 37/2025, verificados a través del OSS en un máximo de 5 días hábiles.",
+          "question": "¿Puede una nueva planta manufacturera alquilar un local comercial (ruko) o almacén fuera de un Parque Industrial?"
+        },
+        {
+          "answer": "No. Desde la entrada en vigor del Permenperin 37/2025, la antigua IUI dejó de emitirse y fue reemplazada por el NIB más el Certificado Estándar verificado o la Licencia mediante la integración OSS–SIINas.",
+          "question": "¿Se sigue expidiendo la Licencia de Industria (IUI) para nuevas fábricas?"
+        },
+        {
+          "answer": "Desde el 23 de noviembre de 2026, el RPTKA se tramita vía OSS con una tasa DKPTKA de 100 USD/puesto/mes. Conviene presentarlo al menos entre 3 y 4 semanas antes de la fecha prevista de llegada de la maquinaria.",
+          "question": "¿Con cuánta antelación debe solicitarse el RPTKA para técnicos extranjeros de planta?"
+        }
+      ],
+      "layerLabel": "Capa 3 · Playbook Sectorial y Casos Prácticos Intersectoriales",
+      "macroStats": [
+        {
+          "label": "Capital Desembolsado Mín. (12 Meses)",
+          "value": "2500 M IDR"
+        },
+        {
+          "label": "Plan de Inversión / KBLI",
+          "value": ">10 000 M IDR"
+        },
+        {
+          "label": "Integración Intersistémica",
+          "value": "8 Portales"
+        },
+        {
+          "label": "DKPTKA / Puesto / Mes",
+          "value": "100 USD"
+        }
+      ],
+      "nextArticleTitle": "Capa 1: Análisis Integral del PP n.º 28 de 2025 y la Transición Obligatoria a KBLI 2025",
+      "officialLinksLabels": [
+        "Portal OSS-RBA y Masterlist de BKPM",
+        "Sistema de Información Industrial Nacional (SIINas)",
+        "Portal Amdalnet KLH/BPLH",
+        "Portal SIMBG (PBG y SLF)",
+        "JDIH BPK — Permenperin n.º 37 de 2025"
+      ],
+      "readTime": "18 min de lectura",
+      "relatedSimulationLabel": "Simulación de Instalación de Nueva Fábrica PT PMA (Torre de Control en 5 Fases)",
+      "reviewer": "Equipo de Estructuración de Inversiones, Industria y TKA de CV Alkanara (Desde 2015)",
+      "sections": [
+        {
+          "heading": "Fase 1: Estructuración Societaria, KBLI 2025 e Ingeniería de Capital (Semanas 1–3)",
+          "id": "tahap-1-badan-usaha",
+          "paragraphs": [
+            "La PT PMA debe contar con un mínimo de 2 accionistas, tiene prohibido el uso de testaferros (nominee) y desde el 15 de junio de 2026 debe utilizar KBLI 2025. Configure el NIB como API-P, garantice un capital desembolsado mínimo de 2500 millones de IDR inmovilizado durante 12 meses y estructure un plan de inversión superior a 10 000 millones de IDR por KBLI fuera de terrenos y edificios."
+          ]
+        },
+        {
+          "heading": "Fase 2: Cribado de Ubicación, Parque Industrial y Ordenación Territorial KKPR (Semanas 3–6)",
+          "id": "tahap-2-lokasi-kkpr",
+          "paragraphs": [
+            "La planta debe ubicarse dentro de un Parque Industrial salvo que satisfaga alguno de los 9 criterios de exención del Permenperin 37/2025 (incluidas las 142 entradas KBLI del Anexo III). El cribado de exención se realiza antes del trámite de KKPR (1 día para RDTR; 25 días hábiles con silencio positivo para PKKPR sin RDTR)."
+          ]
+        },
+        {
+          "heading": "Fase 3: Aprobación Ambiental Paralela (Amdalnet) y Edificación (SIMBG) (Meses 2–5)",
+          "id": "tahap-3-lingkungan-bangunan",
+          "paragraphs": [
+            "Las fábricas situadas dentro de un Parque Industrial solo deben elaborar el RKL-RPL Detallado. Para ubicaciones independientes, los Pertek de Vertidos (BMAL), Emisiones e Impacto Vial (Andalalin) se tramitan en paralelo al UKL-UPL/AMDAL —mientras que el almacenamiento propio de residuos peligrosos B3 requiere únicamente el Rintek TPS B3—. Toda obra exige PBG antes de construir y SLF antes de operar."
+          ]
+        },
+        {
+          "heading": "Fase 4: Adquisición de Maquinaria Importada (Masterlist BKPM / BMTB) y Preauditoría D-5 (Meses 3–6)",
+          "id": "tahap-4-pengadaan-mesin",
+          "paragraphs": [
+            "La maquinaria nueva puede acogerse a la exención arancelaria Masterlist de BKPM vía OSS, mientras que la maquinaria usada sigue el cauce BMTB (API-P, Pertek, PI y LS en origen). Todo embarque de maquinaria debe superar la Preauditoría Documental D-5."
+          ]
+        },
+        {
+          "heading": "Fase 5: Verificación SIINas (Sustituto de IUI), Inspección K3 y Especialistas TKA (Meses 5–7)",
+          "id": "tahap-5-siinas-k3-tka",
+          "paragraphs": [
+            "Active la cuenta SIINas para verificar el Certificado Estándar o Licencia (límite de subsanación de 2 veces por 10 días hábiles cada una), complete las inspecciones y ensayos K3 de equipos de producción, calderas y montacargas con una entidad PJK3, y solicite el RPTKA de especialistas extranjeros vía OSS (Ley 27/2026) hacia e-Visa E23 y e-ITAS."
+          ]
+        },
+        {
+          "heading": "Fase 6: Cumplimiento Continuo Post-Producción (Mes 7 en Adelante)",
+          "id": "tahap-6-kepatuhan-berkelanjutan",
+          "paragraphs": [
+            "Mantenga al día el calendario de reportes trimestrales LKPM (sincronizados con Coretax de la DJP), reportes trimestrales de datos industriales en SIINas (10 abr, 10 jul, 10 oct, 10 ene), RKL-RPL semestral, WLKP en diciembre y cumplimiento del PP PDP 33/2026 antes del 16 de enero de 2027. Las plantas inactivas durante 3 años consecutivos se exponen a la revocación de su licencia (art. 21 del Permenperin 37/2025)."
+          ]
+        }
+      ],
+      "slug": "playbook-mendirikan-pabrik-manufaktur-pt-pma",
+      "standfirst": "Hoja de ruta completa en seis fases para instalar una fábrica PT PMA a través de 8 portales gubernamentales: desde la ingeniería de capital de 2500 millones de IDR frente a >10 000 millones de IDR, el cribado de Parques Industriales, Amdalnet y Masterlist, hasta SIINas y RPTKA vía OSS.",
+      "title": "Industry Playbook 2026: Guía Integral A-Z para Instalar una Planta Manufacturera PT PMA en Indonesia desde Cero hasta la Producción Comercial"
+    }
+  ],
+  "roadmap68": [
+    {
+      "num": 1,
+      "title": "Análisis Integral del PP n.º 28 de 2025 y la Transición Obligatoria a KBLI 2025"
+    },
+    {
+      "num": 2,
+      "title": "Mapa General de la Regulación Comercial de Exportación–Importación, INSW, Sinas NK y CEISA 4.0"
+    },
+    {
+      "num": 3,
+      "title": "Panorama de la Inversión Extranjera (PT PMA) y Sincronización LKPM–Coretax"
+    },
+    {
+      "num": 4,
+      "title": "Arquitectura de Requisitos Básicos de Ordenación Territorial (KKPR/KKPRL) y Edificación (PBG/SLF)"
+    },
+    {
+      "num": 5,
+      "title": "Reforma del Sector Industrial tras el Permenperin 37/2025 y SIINas"
+    },
+    {
+      "num": 6,
+      "title": "Sistema Integrado de Aprobación Ambiental en Amdalnet y Gestión de Residuos B3"
+    },
+    {
+      "num": 7,
+      "title": "Mapa de Cumplimiento de Productos de Consumo: BPOM, Dispositivos Médicos (Alkes), Halal 2028, SNI y K3L"
+    },
+    {
+      "num": 8,
+      "title": "Regulación de Distribución Comercial, Metrología Legal y Protección de la Propiedad Intelectual (HAKI)"
+    },
+    {
+      "num": 9,
+      "title": "Gobernanza de la Economía Digital: PSE Komdigi, Postel/DJID y Datos Geoespaciales"
+    },
+    {
+      "num": 10,
+      "title": "Cumplimiento Laboral, Inspección K3 de Fábricas e Inmigración de Trabajadores Extranjeros (Ley 27/2026)"
+    },
+    {
+      "num": 11,
+      "title": "Licenciamiento Basado en Riesgos en los Sectores de Recursos Naturales, Cuarentena y Turismo"
+    },
+    {
+      "num": 12,
+      "title": "Regulación de Sectores Estratégicos: Minería ESDM, Radiación BAPETEN y Logística Marítima"
+    },
+    {
+      "num": 13,
+      "title": "Gobernanza de Sectores Especiales: Centros de Formación Profesional (LPK), Empresas de Seguridad BUJP Polri y Cooperativas"
+    },
+    {
+      "num": 14,
+      "title": "Ecosistema de Licencias Fuera del OSS (OJK, BI, Bappebti), Precios de Transferencia (TP Doc) y PP PDP 33/2026"
+    },
+    {
+      "num": 15,
+      "title": "Silencio Administrativo Positivo y SLA de Licenciamiento bajo el PP 28/2025"
+    },
+    {
+      "num": 16,
+      "title": "Mecanismos de Supervisión y Sanciones Administrativas del Artículo 355"
+    },
+    {
+      "num": 17,
+      "title": "API-U vs. API-P, Aprobación de Importación (PI) y Obligación de Reporte el Día 15 bajo el Permendag 18/2026"
+    },
+    {
+      "num": 18,
+      "title": "Aprobación de Importación (PI) de Productos Forestales, Textiles (TPT), Hierro y Acero, Horticultura y Neumáticos"
+    },
+    {
+      "num": 19,
+      "title": "Importación de Maquinaria Usada (BMTB) conforme al Permendag 24/2025 en relación con el 23/2026"
+    },
+    {
+      "num": 20,
+      "title": "Balance de Productos Básicos (Sinas NK) y Cuotas Anuales"
+    },
+    {
+      "num": 21,
+      "title": "Facilidades Aduaneras Fiscales (Zonas Francas Industriales, PLB, KITE)"
+    },
+    {
+      "num": 22,
+      "title": "Facilidades No Fiscales (MITA y AEO) y Autocorrección bajo el PMK 89/2026"
+    },
+    {
+      "num": 23,
+      "title": "PKSI, e-SKA/COO y Estrategia de Preauditoría D-5"
+    },
+    {
+      "num": 24,
+      "title": "Separación entre Capital Desembolsado de 2500 M IDR e Inversión >10 000 M IDR en PT PMA"
+    },
+    {
+      "num": 25,
+      "title": "Facilidad Masterlist de Exención Arancelaria para Maquinaria ante BKPM"
+    },
+    {
+      "num": 26,
+      "title": "KPPA vs. PT PMA y Obligación de Auditoría de Estados Financieros"
+    },
+    {
+      "num": 27,
+      "title": "Confirmación RDTR vs. PKKPR Terrestre y KKPRL Marítimo"
+    },
+    {
+      "num": 28,
+      "title": "PBG y SLF en SIMBG y Exención para Arrendatarios de Edificios Compartidos del Artículo 13"
+    },
+    {
+      "num": 29,
+      "title": "SBUJK de Construcción, Certificación SKK de Especialistas y BUJKA"
+    },
+    {
+      "num": 30,
+      "title": "Supresión de la Antigua IUI y Verificación del Certificado Estándar en SIINas"
+    },
+    {
+      "num": 31,
+      "title": "Las 9 Exenciones de Ubicación Fuera de Parques Industriales (SKPBKI y Anexo III)"
+    },
+    {
+      "num": 32,
+      "title": "Certificación TKDN del Permenperin 35/2025 y Vía de Autodeclaración"
+    },
+    {
+      "num": 33,
+      "title": "Cribado de AMDAL, UKL-UPL, SPPL y RKL-RPL Detallado"
+    },
+    {
+      "num": 34,
+      "title": "Tramitación Paralela de los 4 Tipos de Pertek y Emisión del Certificado Operativo Ambiental (SLO)"
+    },
+    {
+      "num": 35,
+      "title": "Rintek de Almacenamiento Temporal (TPS) de Residuos B3 frente a Pertek de Gestión de B3"
+    },
+    {
+      "num": 36,
+      "title": "Registro de Alimentos Procesados (MD/ML) y Cosméticos ante BPOM con Tarifas del PP 15/2026"
+    },
+    {
+      "num": 37,
+      "title": "Autorización de Comercialización de Dispositivos Médicos (Alkes) ante Kemenkes y Certificados CDAKB/CPAKB"
+    },
+    {
+      "num": 38,
+      "title": "Despliegue Escalonado de la Certificación Halal Obligatoria BPJPH bajo el PP 40/2026 hasta Octubre de 2028"
+    },
+    {
+      "num": 39,
+      "title": "132 Productos Sujetos a SPPT SNI/NPB Obligatorio y 42 Bienes K3L del Permendag 33/2025"
+    },
+    {
+      "num": 40,
+      "title": "Licencia de Distribuidor (STP), Franquicia (STPW) y Registro de Almacén (TDG)"
+    },
+    {
+      "num": 41,
+      "title": "Representaciones Comerciales Extranjeras (KP3A y SIUP3A de Comercio Electrónico PMSE)"
+    },
+    {
+      "num": 42,
+      "title": "Registro de Marcas ante la DJKI (Principio First-to-File) y Nuevas Tarifas del PP 30/2026"
+    },
+    {
+      "num": 43,
+      "title": "Registro de Operadores de Sistemas Electrónicos Privados (PSE) ante Komdigi y Mitigación de Bloqueos"
+    },
+    {
+      "num": 44,
+      "title": "Certificación de Equipos Inalámbricos ante Postel/DJID y Etiquetado QR"
+    },
+    {
+      "num": 45,
+      "title": "Licencia de Prestación de Servicios de Telecomunicaciones e Información Geoespacial"
+    },
+    {
+      "num": 46,
+      "title": "Aprobación del RPTKA vía OSS tras la Ley 27/2026 y Tasa DKPTKA"
+    },
+    {
+      "num": 47,
+      "title": "Flujo Migratorio de e-Visa E23/E28 hasta e-ITAS"
+    },
+    {
+      "num": 48,
+      "title": "Reporte Laboral Obligatorio (WLKP) y Certificado de Idoneidad K3 para Maquinaria Pesada y Plantas"
+    },
+    {
+      "num": 49,
+      "title": "Autorización de Comercialización de Fertilizantes y Pesticidas (PP 7/2026) y Procedimientos ante Barantin"
+    },
+    {
+      "num": 50,
+      "title": "Licencias de Aprovechamiento del Espacio Marítimo (P3K) y Concesiones Forestales (PBPH)"
+    },
+    {
+      "num": 51,
+      "title": "Certificado Estándar de Actividades Turísticas bajo el Permenpar 6/2025"
+    },
+    {
+      "num": 52,
+      "title": "IUP e IUJP de Servicios Mineros (PP 39/2025 y Permen ESDM 7/2026)"
+    },
+    {
+      "num": 53,
+      "title": "Licencias de Uso de Fuentes de Radiación ante BAPETEN en los Ámbitos Médico e Industrial"
+    },
+    {
+      "num": 54,
+      "title": "SIUJPT (KBLI 52311), SIUPAL (GT 175) y Licencias de Transporte de Residuos B3 en SPIONAM"
+    },
+    {
+      "num": 55,
+      "title": "Constitución de LPK KBLI 78421 frente a LKP y Certificación VIN ante el Ministerio de Trabajo (Kemnaker)"
+    },
+    {
+      "num": 56,
+      "title": "SIO para Empresas de Seguridad BUJP KBLI 80110 (BOS Polri) y Cooperativas de Circuito Cerrado vs. Abierto"
+    },
+    {
+      "num": 57,
+      "title": "Sandbox SPRINT de OJK, Paquete de Proveedores de Servicios de Pago (PJP) de Bank Indonesia (PBI 10/2025) y Almacenes SRG de Bappebti"
+    },
+    {
+      "num": 58,
+      "title": "Precios de Transferencia (TP Doc PMK 172/2023) y Cumplimiento del PP PDP 33/2026 antes de Enero de 2027"
+    },
+    {
+      "num": 59,
+      "title": "Playbook de Manufactura PMA: Instalación de una Nueva Planta PT PMA desde Cero hasta la Producción Comercial"
+    },
+    {
+      "num": 60,
+      "title": "Playbook de Importación y Cadena de Suministro: Ruta Comercial China–Indonesia a Prueba de Demoras (Anti-Demurrage)"
+    },
+    {
+      "num": 61,
+      "title": "Playbook de Gran Consumo (FMCG) y Alimentación y Bebidas Extranjero: Exportación de Alimentos, Bebidas y Cosméticos a Indonesia"
+    },
+    {
+      "num": 62,
+      "title": "Playbook de Dispositivos Médicos: Creación de un Distribuidor Alkes PT PMA y Registro de Productos Hospitalarios"
+    },
+    {
+      "num": 63,
+      "title": "Playbook de Tecnología y SaaS: Expansión de Plataformas Digitales Extranjeras (PSE, Protección de Datos PDP e Impuesto Digital)"
+    },
+    {
+      "num": 64,
+      "title": "Playbook de Construcción y EPC: Calificación de BUJKA, SBUJK, Especialistas Extranjeros e Importación de Equipos de Obra"
+    },
+    {
+      "num": 65,
+      "title": "Playbook de Logística y Transporte Marítimo: Constitución de Transitario (SIUJPT) y Naviera (SIUPAL)"
+    },
+    {
+      "num": 66,
+      "title": "Playbook de Turismo e Inmobiliario: Desarrollo de Resorts y Hoteles PT PMA en Zonas Costeras / P3K"
+    },
+    {
+      "num": 67,
+      "title": "Playbook de Minería y Energía: Contratistas de Servicios Mineros (IUJP) y Cumplimiento Ambiental / B3"
+    },
+    {
+      "num": 68,
+      "title": "Playbook de Fintech y Pagos: Estructuración de Licencias ante SPRINT de OJK y PJP de Bank Indonesia"
+    }
+  ]
+}

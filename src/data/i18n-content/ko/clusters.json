@@ -1,0 +1,343 @@
+[
+  {
+    "code": "00",
+    "coreService": "PP 5/2021(2021년 정부령 제5호)을 대체하는 PP No. 28/2025(2025년 정부령 제28호), 시행규칙인 Permeninves/BKPM(투자부·투자조정청 장관령) No. 5/2025 및 개정령 No. 7/2026, 그리고 KBLI 2025(표준산업분류 2025년판, BPS 규정 제7/2025호·22개 부문 A–V) 의무 전환에 따른 기업 법적 적격성 정비 자문.",
+    "ecosystemLinksLabels": [
+      "3단계 비용 감사 프로그램 (ALCOP)"
+    ],
+    "layerTag": "레이어 1–4 • PP 28/2025(위험기반 인허가 시행령) 기반",
+    "officialLinksLabels": [
+      "OSS-RBA 시스템 (BKPM 투자조정청)",
+      "KBLI 2025(표준산업분류) 조정 시행 공고 (BKPM)",
+      "PP No. 28 Tahun 2025 (2025년 정부령 제28호 원문 - Peraturan.go.id)"
+    ],
+    "qaList": [
+      {
+        "answer": "PP 28/2025는 4단계 인허가 절차(기본요건, 사업인허가 PB, 지원업무인허가 PB-UMKU, 거래별 개별인허가)의 순서를 명확히 규정하고, 제225조를 통해 처리기한(SLA) 및 Fiktif Positif(법정기한 도과 시 자동승인 간주) 제도를 확립하였으며, OSS-RBA(위험기반 온라인 통합인허가) 적용 범위를 22개 PBBR(위험기반 사업인허가) 부문으로 확대하였습니다.",
+        "question": "PP 28/2025(2025년 정부령 제28호)는 기존 PP 5/2021과 비교하여 어떤 핵심 차이가 있습니까?"
+      },
+      {
+        "answer": "KBLI 2025(표준산업분류 2025년판, BPS 규정 제7/2025호) 개정 적용은 2026년 중반부터 OSS-RBA 및 법무부 AHU Online 시스템에 의무 반영되므로, 모든 신규 법인 설립 및 KBLI 업종 코드 변경 시 최신 분류 코드를 준수해야 합니다.",
+        "question": "OSS-RBA 및 AHU Online(법무부 법인등기시스템)에서 KBLI 2025는 언제부터 의무 적용됩니까?"
+      }
+    ],
+    "shortDesc": "PP 28/2025(2025년 정부령 제28호)의 4단계 위험도 체계, KBLI 2025(인도네시아 표준산업분류 2025년 개정판, 22개 부문 A–V) 의무 전환 및 Fiktif Positif(법정기한 경과 시 자동승인 간주) 제도.",
+    "simulationLabel": "PT PMA(외국인투자법인) 설립 및 OSS-RBA 시뮬레이션",
+    "technicalPoints": "4단계 위험도(저위험·중저위험·중고위험·고위험) 매핑, OSS(온라인 통합인허가시스템) 신규 3대 하위시스템(기본요건·투자혜택·파트너십) 활용, 처리기한(SLA) 및 Fiktif Positif(법정기한 경과 시 자동승인 간주, 제225조) 모니터링, 감독·점검 행정제재(제355조) 리스크 완화."
+  },
+  {
+    "code": "01",
+    "coreService": "2015년부터 이어온 CV Alkanara의 전문 서비스로, 6종 수입승인(PI: 임산물, 섬유·의류 TPT, 철강, BMTB/중고기계, 원예작물, 타이어), 수출승인(PE), 국가상품수급균형(Sinas NK) 쿼터 신청, 수입 전 품목분류 결정(PKSI), 원산지증명(COO/e-SKA), LHVKI/LHVIU(산업기술검증보고서) 취득 및 관세지원제도(보세구역 KB, 수출용원자재면세 KITE, MITA/AEO) 연계와 H-5 사전감사를 포괄적으로 제공합니다.",
+    "ecosystemLinksLabels": [
+      "공인 통관사(PPJK) 실행 및 탄중 프리옥(Tanjung Priok) H-5 사전감사",
+      "16,500개 이상 HS Code 및 Lartas(수출입 규제) 상태 조회 디렉토리",
+      "수입 소득세(PPh 22) 계산기 및 Form E(한-아세안/중-아세안 FTA) 시뮬레이션",
+      "보세구역(KB), KITE(수출면세) 및 MITA(우선통관업체) 관세혜택 비교"
+    ],
+    "layerTag": "레이어 4 • 핵심 주력(Flagship) 거래 인허가 및 관세 컴플라이언스",
+    "officialLinksLabels": [
+      "인도네시아 국가단일창구 포털 (INSW/SINSW)",
+      "인도네시아 무역부 INATRADE 포털",
+      "인도네시아 산업부 SIINas(국가산업정보시스템) 포털"
+    ],
+    "qaList": [
+      {
+        "answer": "PP 28/2025 제135조 제2항 및 제3항에 따라 수출·수입 인허가, Lartas(수출입 제한·금지 품목 규제) 및 상품수급균형 업무는 PB-UMKU(지원업무인허가) 범주에서 제외되어 SINSW(국가단일창구)–INATRADE(무역부 포털) 및 Sinas NK 시스템을 통해 별도 처리됩니다.",
+        "question": "수입허가(PI/PE) 및 국가상품수급균형(Neraca Komoditas) 신청이 OSS의 PB-UMKU 메뉴에 없는 이유는 무엇입니까?"
+      },
+      {
+        "answer": "익월 15일까지 수입실적 보고서를 제출하지 않을 경우, 기존 수입승인(PI)의 유효기간이 이미 만료되었더라도 동일 품목에 대한 수입허가가 정지(동결)되는 제재가 발동됩니다.",
+        "question": "Permendag 18/2026에 따라 매월 15일 수입실적 보고를 지연할 경우 어떠한 제재를 받게 됩니까?"
+      }
+    ],
+    "shortDesc": "API-U/API-P(일반·생산자 수입업자등록번호), 6종 수입승인(PI), 수출승인(PE), Sinas NK(국가상품수급균형시스템), PKSI(사전품목분류), COO/e-SKA(원산지증명), KB/KITE/AEO(보세·수출환급·성실무역업체) 및 선적 전 H-5 사전감사.",
+    "simulationLabel": "Lartas(수입제한품목) 및 중고기계(BMTB) 수입 시뮬레이션",
+    "technicalPoints": "Permendag(무역부 장관령) No. 16/2025 및 개정령 No. 18/2026과 PMK(재무부 장관령) No. 89/2026에 따라 API 자격 변경은 단방향(API-U 일반수입업자에서 API-P 생산자수입업자로만 전환 가능)으로 제한되며, 매월 15일 수입실적 보고가 의무화되고 수입신고 정정은 Voluntary Declaration/Payment(자진신고·납부) 절차를 통해 처리됩니다."
+  },
+  {
+    "code": "02",
+    "coreService": "PT Lokal(내국인법인), PT PMA(외국인투자법인), CV(합자회사), 재단(Yayasan), KPPA(외국기업 주재사무소) 설립, BKPM(투자조정청) 기계류 수입관세 면제(Masterlist) 승인 대행 및 분기별/반기별 LKPM(투자활동보고서) 컴플라이언스 관리.",
+    "ecosystemLinksLabels": [
+      "기계류 운송 및 PMA(외투법인) 공장 설립 원스톱 통합 서비스"
+    ],
+    "layerTag": "레이어 2 • 투자 및 법인설립 부문",
+    "officialLinksLabels": [
+      "OSS-RBA 공식 LKPM(투자활동보고서) 작성 가이드",
+      "신규 수입기계 Masterlist(관세면제) 안내서 (BKPM)"
+    ],
+    "qaList": [
+      {
+        "answer": "PT PMA의 최소 발행·납입자본금은 법인당 Rp25억(12개월 이상 예치 유지)이며, 총투자계획금액은 토지 및 건물을 제외하고 프로젝트 위치별 5자리 KBLI 코드당 Rp100억을 초과해야 합니다.",
+        "question": "현재 인도네시아 PT PMA(외국인투자법인) 설립 시 최소 자본금 요건은 어떻게 됩니까?"
+      },
+      {
+        "answer": "아닙니다. 법인의 최소 납입자본금은 Rp25억이나, RPTKA(외국인근로자 고용계획) 면제 대상인 투자자 KITAS(E28, 단기체류허가)를 신청하려면 투자자 개인 명의 보유 지분 가치가 최소 Rp100억 이상이어야 합니다.",
+        "question": "납입자본금 Rp25억 요건을 충족하면 투자자 KITAS(E28) 발급 요건도 자동으로 충족됩니까?"
+      }
+    ],
+    "shortDesc": "PT PMA(외국인투자법인), PT Lokal(내국인법인), CV(합자회사), KPPA(외국기업 주재사무소) 설립, 자본금 구조(25억 루피아 vs 100억 루피아 초과), BKPM Masterlist(기계류 관세면제) 및 LKPM(투자활동보고).",
+    "simulationLabel": "PT PMA(외국인투자법인) 설립 및 공장 구축 시뮬레이션",
+    "technicalPoints": "Permeninves/BKPM(투자부·투자조정청 장관령) No. 5/2025 및 개정령 No. 7/2026 제26조에 따라 법인당 최소 발행·납입자본금 Rp25억(최소 12개월 예치 유지)과 토지·건물 제외 프로젝트 위치별 5자리 KBLI 업종당 총투자금액 Rp100억 초과 요건이 명확히 구분됩니다. 현재 LKPM 데이터는 국세청 Coretax DJP 세무신고 데이터와 교차 검증됩니다."
+  },
+  {
+    "code": "03",
+    "coreService": "육상 KKPR(RDTR 세부공간계획 확인 및 PKKPR 승인), 해양 KKPRL, PBG(건축승인), SLF(건축물 사용적합증명), 교통영향평가(Andalalin) 자문 및 건설업 사업자격인증(SBUJK), 기술인력자격(SKK), 외국건설사 대표사무소(BUJKA) 인허가 대행.",
+    "ecosystemLinksLabels": [],
+    "layerTag": "레이어 1 및 2 • 공간계획 및 공공사업주택부(PUPR)",
+    "officialLinksLabels": [
+      "건축물관리정보시스템 (SIMBG - 공공사업주택부)",
+      "OSS-RBA 기본요건(Persyaratan Dasar) 안내 목록"
+    ],
+    "qaList": [
+      {
+        "answer": "RDTR(세부공간계획)이 수립된 지역의 KKPR 확인은 자동(1일) 발급되며, 비(非)RDTR 지역의 PKKPR 승인은 영업일 기준 25일(특정 조건 PKKPR은 5일), 해양 KKPRL은 31일의 처리기한(SLA) 및 Fiktif Positif(기한 경과 시 자동승인 간주)가 적용됩니다.",
+        "question": "PP 28/2025에 따른 육상 KKPR 및 해양 KKPRL의 처리기한(SLA)은 어떻게 됩니까?"
+      },
+      {
+        "answer": "아닙니다. PP 28/2025 제13조에 따라 건물 관리주체가 이미 KKPR, 환경승인(PL), PBG 및 SLF를 보유한 공유건물·복합단지에 입주하는 상업·서비스 사업자는 기본요건을 다시 이행할 필요 없이 즉시 사업인허가(PB/PB-UMKU) 신청을 진행할 수 있습니다.",
+        "question": "공유 오피스나 복합상가 건물 임차인은 PBG(건축승인)와 SLF(사용적합증명)를 개별적으로 취득해야 합니까?"
+      }
+    ],
+    "shortDesc": "육상 KKPR(공간이용적합확인) 및 해양 KKPRL, SIMBG 기반 PBG(건축승인) 및 SLF(사용적합증명), 제13조 공유건물 특례 및 SBUJK/SKK/BUJKA(건설업 인증).",
+    "simulationLabel": "공장 설립 및 건축인허가 (SIMBG) 시뮬레이션",
+    "technicalPoints": "PP 28/2025 제13조 특례(관리주체가 기본요건을 갖춘 공유건물·복합단지 임차인의 기본요건 중복이행 면제), 소상공인 자가진술서 특례(SE BKPM 1.S/2026), SIMBG(건축물관리정보시스템)를 통한 PBG/SLF 신청 및 SBUJK 취득을 위한 LSBU/LPJK 요건(PJTBU/PJSKBU, SIMPK, SMKK, SMAP) 충족 관리."
+  },
+  {
+    "code": "04",
+    "coreService": "Permenperin(산업부 장관령) No. 37/2025(구 IUI 대체)에 따른 공장 인허가 취득, SIINas(국가산업정보시스템) 계정 등록 및 분기별 보고(Permenperin 13/2025), 산업단지 외 입지 예외 승인 신청, 산업기술심의(Pertek), VKI/LHVKI 검증 및 TKDN(국산화율) 인증(Permenperin 35/2025).",
+    "ecosystemLinksLabels": [
+      "기계류 운송 및 PMA(외투법인) 공장 설립 원스톱 통합 서비스"
+    ],
+    "layerTag": "레이어 2 및 3 • 산업 부문",
+    "officialLinksLabels": [
+      "JDIH BPK 법령정보 — 산업부 장관령 Permenperin No. 37/2025",
+      "인도네시아 산업부 SIINas(국가산업정보시스템) 포털"
+    ],
+    "qaList": [
+      {
+        "answer": "아닙니다. Permenperin No. 37/2025가 기존 IUI 규정(Permenperin 15/2019 및 45/2019)을 폐지함에 따라, 현재 공장의 법적 적격성은 SIINas(국가산업정보시스템) 계정과 의무 연동된 OSS 상의 NIB(사업자등록번호), 표준인증서(Sertifikat Standar) 또는 정식 허가(Izin) 형태로 발급됩니다.",
+        "question": "현재도 구(舊) 산업사업허가(IUI)가 발급되고 있습니까?"
+      },
+      {
+        "answer": "Permenperin 37/2025의 9가지 예외 기준(소규모 산업, 비-AMDAL 중규모 산업 또는 별표 III의 원자재·특수입지 관련 142개 KBLI 업종 등)을 충족하는 경우 예외가 인정되며, 적격성 사전심사는 PKKPR(공간이용승인) 발급 전에 완료되어야 합니다.",
+        "question": "공장이 산업단지(Kawasan Industri) 외부에 위치하는 것은 언제 허용됩니까?"
+      }
+    ],
+    "shortDesc": "기존 IUI(산업사업허가)를 대체하는 Permenperin 37/2025 공장 적법성 확보, SIINas(국가산업정보시스템) 계정 및 실적보고, 산업단지 외 입지 예외 승인 및 TKDN(국산화율) 인증.",
+    "simulationLabel": "제조공장 설립 및 SIINas(국가산업정보시스템) 시뮬레이션",
+    "technicalPoints": "SIINas 검증 서류 보완은 최대 2회(각 영업일 기준 10일 이내)로 제한되며, 여러 KBLI 업종 코드가 결합된 단일 통합 생산라인은 최고 위험도 기준으로 1건의 신청으로 통합할 수 있습니다(제13조). 3년 연속 가동 실적이 없는 공장은 인허가가 취소될 수 있습니다(제21조)."
+  },
+  {
+    "code": "05",
+    "coreService": "Amdalnet(환경영향평가 포털) 상의 환경승인(SPPL, UKL-UPL/PKPLH, AMDAL/SKKL, DELH/DPLH 및 산업단지 입주기업용 RKL-RPL Rinci) 스크리닝·작성, 기술승인(Pertek: 폐수·배출가스·B3 폐기물 관리·교통영향평가) 및 SLO 병행 취득, B3 폐기물 임시보관소 기술세칙(Rintek TPS Limbah B3) 대행.",
+    "ecosystemLinksLabels": [],
+    "layerTag": "레이어 1 및 2 • 환경 부문",
+    "officialLinksLabels": [
+      "환경부 Amdalnet(환경영향평가) 포털 (KLH/BPLH)",
+      "PTSP KLH/BPLH — B3(유해) 폐기물 보관 기술세칙(Rintek) 안내"
+    ],
+    "qaList": [
+      {
+        "answer": "단지 차원의 AMDAL(환경영향평가) 승인을 보유한 산업단지 내에 위치한 공장은 Amdalnet 연계를 통해 산업단지 관리주체의 승인을 받는 RKL-RPL Rinci(세부 환경관리·모니터링 계획)만 작성하면 됩니다.",
+        "question": "산업단지(Kawasan Industri) 내부에 입주한 공장은 어떠한 환경 서류가 필요합니까?"
+      },
+      {
+        "answer": "아닙니다. 환경부 통합민원실(PTSP KLH/BPLH) 규정에 따라 자사 활동에서 발생한 B3 폐기물을 임시 보관만 하는 기업은 환경승인에 통합되는 B3 폐기물 임시보관소 기술세칙(Rintek TPS Limbah B3)만 작성하면 됩니다.",
+        "question": "공장 자체에서 발생한 B3(특정·유해) 폐기물 보관에도 Pertek(기술승인)과 SLO(가동적합증명)가 필요합니까?"
+      }
+    ],
+    "shortDesc": "SPPL, UKL-UPL/PKPLH, AMDAL/SKKL, 산업단지 입주사용 RKL-RPL Rinci(세부환경관리계획), 병행 기술승인(Pertek), SLO(가동적합증명) 및 B3(특정·유해) 폐기물 보관소 기술세칙(Rintek TPS).",
+    "simulationLabel": "병행 환경승인(AMDAL/UKL-UPL & Pertek) 시뮬레이션",
+    "technicalPoints": "PP 28/2025 시행 이후 Pertek(기술승인)은 더 이상 선행 대기 병목 요인이 아니며 환경평가서와 병행 심사가 가능합니다. 자체 공정에서 발생한 B3(특정·유해) 폐기물만 임시 보관하는 기업은 Pertek이나 SLO 없이 Rintek TPS B3(기술세칙) 작성만으로 요건을 충족합니다."
+  },
+  {
+    "code": "06",
+    "coreService": "가공식품 유통허가(BPOM MD 국내산 / ML 수입산), 화장품·건강기능식품 신고, e-BPOM SKI/SKE(수입·수출증명), 보건부 의료기기(Alkes)·가정위생용품(PKRT) 유통허가 및 유통·제조품질관리인증(CDAKB/CPAKB), BPJPH 할랄 인증(SIHALAL), 강제 SNI 인증서(SPPT SNI) 및 상품등록번호(NPB, 132개 품목), SNI 면제, 42개 K3L(안전·보건·환경) 품목 등록.",
+    "ecosystemLinksLabels": [],
+    "layerTag": "레이어 3 • 유통허가(유통등록) 및 제품표준",
+    "officialLinksLabels": [
+      "보건부 의료기기 등록 포털 (Regalkes)",
+      "경제조정부 — PP 40/2026 할랄 인증 유예기한 조정 발표",
+      "무역부 소비자보호·거래질서총국(Ditjen PKTN) — 강제 SNI 상품등록번호(NPB) 발급",
+      "무역부 소비자보호·거래질서총국(Ditjen PKTN) — K3L(안전·보건·환경) 품목 등록"
+    ],
+    "qaList": [
+      {
+        "answer": "정부는 PP No. 40/2026(PP 42/2024 개정)을 통해 수입 식음료, 소상공인(UMK) 제품, 화장품, 천연의약품, 건강기능식품 및 생활용품에 대한 할랄 인증 단계적 의무화 기한을 2028년 10월까지로 조정하였습니다.",
+        "question": "수입 제품 및 화장품에 대한 할랄 인증 의무화 최종 기한은 언제입니까?"
+      },
+      {
+        "answer": "유통사 또는 제조사는 Regalkes에서 A~D등급 의료기기 유통허가번호(NIE)를 신청하기 전에 반드시 우수유통관리기준(CDAKB) 또는 우수제조관리기준(CPAKB) 적합 인증서를 먼저 취득해야 합니다.",
+        "question": "보건부 Regalkes 시스템에 의료기기(Alkes) 유통허가를 신청하기 전 필수 선행 요건은 무엇입니까?"
+      }
+    ],
+    "shortDesc": "BPOM(식약청) 가공식품 MD/ML 등록, 화장품 신고, 의료기기 CDAKB/CPAKB 인증, BPJPH 할랄 인증(PP 40/2026), 132개 강제 SNI/NPB 및 42개 K3L 등록 품목.",
+    "simulationLabel": "제품 유통허가(상표, BPOM, 할랄 및 SNI) 시뮬레이션",
+    "technicalPoints": "BPOM 식품 등록 비조세국고수입(PNBP) 수수료는 PP No. 15/2026(품목당 Rp20만~Rp300만, 소상공인 UMK 무료)을 따릅니다. 의무 할랄 인증 유예기한은 PP No. 40/2026에 의해 소상공인(UMK) 제품, 수입 식음료, 화장품, 건강기능식품 및 생활용품군에 대해 2028년 10월까지 조정되었습니다."
+  },
+  {
+    "code": "07",
+    "coreService": "상업 사업인허가(Permendag No. 33/2025): 유통/대리점 등록증(STP), 프랜차이즈 등록증(STPW), 창고등록증(TDG), 외국무역회사 대표사무소(일반 KP3A 및 전자상거래 KP3A PMSE)용 SIUP3A, 법정계량 검정·재검정(Tera/Tera Ulang), 창조경제 인허가 및 지식재산청(DJKI e-Merek) 상표·특허·디자인 출원 대행.",
+    "ecosystemLinksLabels": [],
+    "layerTag": "레이어 2 및 4 • 무역, 창조경제 및 지식재산청(DJKI)",
+    "officialLinksLabels": [
+      "인도네시아 지식재산청 (DJKI)",
+      "DJKI 상표 출원 PNBP 수수료표 (PP 30/2026)"
+    ],
+    "qaList": [
+      {
+        "answer": "인도네시아는 선출원주의(first-to-file) 원칙을 적용하므로 DJKI e-Merek에 최초로 상표를 출원·등록한 자가 정당한 권리자로 인정되며, 해당 상표 증빙은 강제 SNI 신청 및 프랜차이즈 등록(STPW) 시 필수 선행 서류로 요구되기 때문입니다.",
+        "question": "BPOM(식약청) 또는 SNI(국가표준) 인증 신청 전에 DJKI(지식재산청) 상표 등록을 먼저 진행해야 하는 이유는 무엇입니까?"
+      },
+      {
+        "answer": "예. Permeninves/BKPM No. 5/2025에 따라 일반 KP3A뿐만 아니라 일정 거래규모 또는 방문 기준을 충족하는 전자상거래(PMSE) KP3A 역시 OSS-RBA를 통해 SIUP3A를 의무적으로 취득해야 합니다.",
+        "question": "전자상거래(PMSE) 분야 외국무역대표사무소(KP3A)도 SIUP3A(외국무역대표사무소 사업허가)를 의무적으로 취득해야 합니까?"
+      }
+    ],
+    "shortDesc": "유통·대리점 등록증(STP), 프랜차이즈 등록증(STPW), 창고등록증(TDG), 외국무역대표사무소 SIUP3A/KP3A, 법정계량 검정(Tera), 창조경제 및 DJKI 상표 출원.",
+    "simulationLabel": "DJKI 상표 등록 및 제품 유통허가 시뮬레이션",
+    "technicalPoints": "인도네시아는 상표권에 대해 선출원주의(first-to-file)를 채택하고 있으며, PP No. 30/2026(2026년 8월 시행) 기준 상표 출원 PNBP 수수료는 류(Class)당 일반 Rp2,800,000, 소상공인(UMK) Rp500,000입니다."
+  },
+  {
+    "code": "08",
+    "coreService": "OSS–Komdigi(통신디지털부) 민간영역 전자시스템사업자(PSE Lingkup Privat) 등록(TDPSE), Permenkominfo 3/2024에 따른 Postel(DJID) 통신·무선기기 인증, 통신서비스/ISP 사업허가(Permenkomdigi No. 15/2025) 및 신규 공간정보(BIG) 부문 인허가 대행.",
+    "ecosystemLinksLabels": [],
+    "layerTag": "레이어 2 및 3 • 디지털, 전파인증(Postel) 및 공간정보",
+    "officialLinksLabels": [
+      "통신디지털부(Komdigi) 민간영역 전자시스템사업자(PSE) 등록 가이드",
+      "Peraturan.go.id 포털 — PP No. 28 Tahun 2025(2025년 정부령 제28호)"
+    ],
+    "qaList": [
+      {
+        "answer": "아닙니다. 통신디지털부(Komdigi) PSE 가이드라인에 따라 독립적으로 운영되는 각 전자시스템(웹사이트와 별도 모바일 앱)은 접속 차단 제재를 피하기 위해 각각 개별 등록해야 합니다.",
+        "question": "단일 법인이 운영하는 웹사이트와 모바일 앱은 하나의 TDPSE(전자시스템사업자 등록증)로 통합 등록이 가능합니까?"
+      },
+      {
+        "answer": "Postel/DJID 인증서 보유자는 인증서 발급일로부터 늦어도 30영업일 이내에 제품에 부착된 QR 라벨 증빙 사진을 시스템에 업로드하여 보고해야 합니다.",
+        "question": "Postel/DJID 인증서 발급 후 QR 라벨 부착 보고 기한은 며칠입니까?"
+      }
+    ],
+    "shortDesc": "민간영역 전자시스템사업자 등록(TDPSE), 무선통신기기 인증 Postel/DJID(7단계 및 QR 라벨), ISP(인터넷서비스사업자) 및 공간정보(Geospasial) 인허가.",
+    "simulationLabel": "디지털(PSE), 전파인증(Postel) 및 개인정보보호법(UU PDP) 시뮬레이션",
+    "technicalPoints": "Postel/DJID 전파인증은 7단계 절차로 구성되며 서류 검증 1영업일, PNBP 수수료 Rp1,200만부터 시작, 수입 유효기간 3년이 적용되고 인증서 발급 후 최대 30영업일 이내에 QR 라벨 부착 사진 보고가 의무화되어 있습니다."
+  },
+  {
+    "code": "09",
+    "coreService": "SIAPkerja/OSS 상의 WLKP(인력현황보고) 준수, 취업규칙 승인(상시근로자 10인 이상), 아웃소싱(LPTKS) 허가, 산업안전검사기관(PJK3) 검사 및 공장 중장비·설비(지게차·크레인·보일러) Suket K3/SIA(산업안전적격증명) 발급, 외국인고용계획(RPTKA)·e-Visa(E23 취업 / E28 투자)·전자체류허가(e-ITAS) 대행.",
+    "ecosystemLinksLabels": [],
+    "layerTag": "레이어 2, 3 및 4 • 노무·산업안전 및 외국인근로자(TKA)",
+    "officialLinksLabels": [
+      "OSS-RBA 시스템 (RPTKA 외국인고용계획 연계)"
+    ],
+    "qaList": [
+      {
+        "answer": "2026년 11월 23일부터 기업의 RPTKA 승인 신청은 UU No. 27/2026 법적 근거 하에 OSS 시스템 연계를 통해 처리되며, 외국인고용분담금(DKPTKA)은 직위당 월 US$100를 납부합니다.",
+        "question": "2026년 말 이후 기업은 외국인근로자(TKA) RPTKA 승인을 어느 시스템에서 신청합니까?"
+      },
+      {
+        "answer": "모든 양중기·운반기계 및 증기보일러·압력용기는 공인 산업안전검사기관(PJK3)의 정기검사를 거쳐 지방노동청(Disnaker Provinsi)으로부터 K3 요건 충족 확인서(Suket K3 / SIA)를 발급받아야 합니다.",
+        "question": "공장의 지게차, 크레인 및 보일러가 K3(산업안전) 감사를 통과하기 위한 필수 서류는 무엇입니까?"
+      }
+    ],
+    "shortDesc": "인력현황의무보고(WLKP), 취업규칙(PP), PJK3 검사 / 중장비 K3 안전인증서(Suket K3), OSS 경유 외국인고용계획(RPTKA), 취업/투자 e-Visa(E23/E28) 및 e-ITAS.",
+    "simulationLabel": "외국인근로자(RPTKA, e-Visa, e-ITAS) 및 K3 안전인증 시뮬레이션",
+    "technicalPoints": "2026년 11월 23일부터 RPTKA(외국인근로자 고용계획) 신청이 UU No. 27/2026에 의거하여 OSS 시스템으로 이관되었습니다(외국인고용분담금 DKPTKA는 직위당 월 US$100 유지). 공장 중장비는 Permenaker(노동부 장관령) 8/2020, 38/2016 및 11/2026에 따른 안전검사를 통과해야 합니다."
+  },
+  {
+    "code": "10",
+    "coreService": "비료 및 농약 유통허가(PP No. 7/2026 및 Permentan No. 34/2025), 식물·신선식물성식품(PSAT) 수출입 검역 절차(Barantin: AROPT/Phyto-Req 위험분석 및 Prior Notice 사전통지), 산림이용사업허가(PBPH), 해양·수산 인허가(KKPRL, SIUP/SIPI, P3K 해역) 및 관광사업 표준인증서(Permenpar No. 6/2025) 취득 지원.",
+    "ecosystemLinksLabels": [],
+    "layerTag": "레이어 2 및 3 • 농림·해양수산 및 관광 부문",
+    "officialLinksLabels": [
+      "검역청(Barantin) — 식물 및 PSAT 수입 절차 안내",
+      "해양수산부(KKP) — P3K 해역 및 KKPRL 대상 PP 28/2025 적용",
+      "산림부 법령정보(JDIH Kemenhut) — 산림 부문 PP 28/2025"
+    ],
+    "qaList": [
+      {
+        "answer": "수입자는 검역청(Barantin)에서 위험분석(AROPT/Phyto-Req)을 완료하고 수출국 식물위생증명서(Phytosanitary Certificate)를 첨부해야 하며, 수출자가 화물 선적 전 사전통지(Prior Notice)를 전송하도록 해야 합니다.",
+        "question": "식물 및 신선식물성식품(PSAT)을 인도네시아로 수입하기 전 필수 검역 요건은 무엇입니까?"
+      },
+      {
+        "answer": "아닙니다. Permenpar(관광부 장관령) No. 6/2025에 따라 중고위험 및 고위험 관광사업자는 사업인허가(PB) 발급일로부터 늦어도 1년 이내에 LSUP/LSPr로부터 검증된 표준인증서(Sertifikat Standar)를 취득해야 합니다.",
+        "question": "호텔, 빌라 또는 여행사를 운영하는 데 NIB(사업자등록번호)만으로 충분합니까?"
+      }
+    ],
+    "shortDesc": "비료·농약 유통허가, 검역청 Barantin(AROPT/Prior Notice), 산림사업인허가(PBPH), 해양 KKPRL/SIUP/SIPI 및 관광업 인증기관(LSUP) 표준인증.",
+    "simulationLabel": "농수산 품목 수입 및 검역 시뮬레이션",
+    "technicalPoints": "중고위험·고위험 관광사업자는 사업인허가(PB) 검증일로부터 최대 1년 이내에 LSUP/LSPr(관광인증기관)의 표준인증서를 취득해야 하며, KBLI 2025 코드(예: 여행업 KBLI 79110)에 맞춰 업종 코드를 조정해야 합니다."
+  },
+  {
+    "code": "11",
+    "coreService": "광업서비스업 인허가(PP 39/2025 및 Permen ESDM 7/2026에 따른 IUJP 및 표준인증), 전력지원사업(IUJPTL), 의료·산업용 방사선원 이용허가(BAPETEN BALIS 2.5), 국제화물운송주선업(SIUJPT), 해운업(SIUPAL), 위험물(B3) 육상운송허가(SPIONAM) 및 전용항만(Tersus) 인허가 대행.",
+    "ecosystemLinksLabels": [
+      "PT Alkanara Pratama Logistik 통합 물류 생태계"
+    ],
+    "layerTag": "레이어 2 및 3 • 에너지·원자력 및 운송 부문",
+    "officialLinksLabels": [
+      "OSS-RBA 시스템 (ESDM 에너지광물자원부 및 교통부)"
+    ],
+    "qaList": [
+      {
+        "answer": "Permenhub PM No. 1/2026 및 KBLI 2025에 따라 JPT 업종 코드가 KBLI 52311로 변경되었으며, 수권자본금 Rp12억, 최소 2년 이상의 사무실 임대차계약, ISO 9001 인증, 공인 전문인력 확보 및 외투법인(PMA)의 경우 합작법인(JV) 구조가 의무 적용됩니다.",
+        "question": "2026년 화물운송주선업(SIUJPT / Freight Forwarding) 허가의 주요 변경 요건은 무엇입니까?"
+      },
+      {
+        "answer": "OSS 및 BALIS 2.5를 통한 전리방사선원 이용허가 취득에는 차폐(shielding) 계산 평가, 방사선 방호 문서 검토 및 방사선안전관리자(PPR) 자격 인증을 포함하여 약 1~3개월이 소요됩니다.",
+        "question": "의료장비 또는 산업용 비파괴검사(NDT) 장비의 BAPETEN 방사선 허가 취득 소요 기간은 얼마나 됩니까?"
+      }
+    ],
+    "shortDesc": "에너지광물자원부(ESDM) 광업서비스업(IUJP)·전력사업(IUJPTL), 원자력규제청(BAPETEN) BALIS 2.5 방사선 허가, 화물운송주선업 SIUJPT KBLI 52311(PM 1/2026), 해운업 SIUPAL GT 175, B3 위험물 운송 및 전용항만(Tersus).",
+    "simulationLabel": "특수 산업(운송, ESDM 에너지·광업 및 BAPETEN 원자력) 시뮬레이션",
+    "technicalPoints": "교통부 장관령 Permenhub PM No. 1/2026에 따라 화물운송주선업(JPT) 코드는 KBLI 52311로 전환되었으며, 수권자본금 Rp12억, 최소 2년 사무실 임대계약, ISO 9001 인증, 유자격 전문인력 배치 및 PMA(외국인투자법인)의 경우 합작투자(Joint Venture) 형태가 의무화되었습니다. 해운업 SIUPAL은 최소 GT 175 이상 선박 보유를 요건으로 합니다."
+  },
+  {
+    "code": "12",
+    "coreService": "직업훈련기관 인허가(지방노동청/노동부 VIN 연동 LPK KBLI 78421 vs 교육부 소관 LKP), 보안서비스업 운영허가(KBLI 80110 SIO BUJP 및 경찰청 BOS 감사) 및 협동조합 부문 인허가(Permenkop No. 4/2025) 대행.",
+    "ecosystemLinksLabels": [],
+    "layerTag": "레이어 2 및 3 • OSS 특수 업종 부문",
+    "officialLinksLabels": [
+      "JDIH BPK 법령정보 — 협동조합부 장관령 Permenkop No. 4/2025"
+    ],
+    "qaList": [
+      {
+        "answer": "직업훈련기관(LPK, KBLI 78421)은 지방노동청/노동부의 지도·감독 아래 직무 직업능력 훈련에 중점을 두며 기관식별번호(VIN)가 필수인 반면, LKP는 교육부 소관의 비정규 평생교육 강좌에 초점을 맞춥니다.",
+        "question": "인도네시아에서 LPK(직업훈련기관)와 LKP(학원·강습소) 허가의 차이점은 무엇입니까?"
+      },
+      {
+        "answer": "조합원만을 대상으로 운영하는 폐쇄형(Close Loop) 협동조합은 Permenkop 4/2025에 따라 OSS를 통해 협동조합부의 감독을 받으나, 조합원 외 일반을 대상으로 자금을 조달·운용하는 개방형(Open Loop) 협동조합은 반드시 금융감독청(OJK)으로부터 사업허가를 취득해야 합니다.",
+        "question": "개방형(Open Loop) vs 폐쇄형(Close Loop) 신용협동조합의 인허가 규정은 어떻게 다릅니까?"
+      }
+    ],
+    "shortDesc": "직업훈련기관 LPK(KBLI 78421 / VIN) vs 비정규교육 LKP, 경비·보안업 운영허가 SIO BUJP(KBLI 80110 및 경찰청 BOS 점수 85점 이상), 폐쇄형 vs 개방형 협동조합.",
+    "simulationLabel": "특수 업종 및 협동조합 시뮬레이션",
+    "technicalPoints": "신용협동조합(Koperasi Simpan Pinjam)은 폐쇄형(Close Loop: OSS를 통해 중소기업협동조합부 감독)과 개방형(Open Loop: OJK 금융감독청 인허가 필수)으로 구분되며, SIO BUJP(보안업 운영허가) 신청 시 최고위 보안책임자(Gada Utama) 자격 및 경찰청 BOS 감사 점수 85점 이상이 요구됩니다."
+  },
+  {
+    "code": "13",
+    "coreService": "OSS 적용 제외 4대 부문—금융·핀테크·보험(SPRINT OJK 원스톱 포털), 지급결제사업자 PJP(Bank Indonesia PBI No. 10/2025: 활동패키지 1A, 1B, 2, 3), 선물거래·창고증권(Bappebti, Perbappebti No. 2/2026)—에 대한 NIB 발급 후속 인허가 지원 및 MUC Consulting과의 협업을 통한 이전가격문서(TP Doc, PMK 172/2023) 및 개인정보보호법 시행령(PP PDP No. 33/2026) 컴플라이언스 자문.",
+    "ecosystemLinksLabels": [
+      "MUC Consulting 협업 법인세무 및 이전가격문서(TP Doc) 자문"
+    ],
+    "layerTag": "레이어 4 • 비(非)OSS 4대 금융규제 부문, 세무 및 개인정보보호법(UU PDP)",
+    "officialLinksLabels": [
+      "금융감독청(OJK) — SPRINT 원스톱 인허가 서비스",
+      "인도네시아 중앙은행(Bank Indonesia) — PJP 및 PIP 지급결제 인허가",
+      "상품선물거래감독청(Bappebti) — PBK(선물)·SRG(창고증권)·경매시장 인허가 회람",
+      "재무부 법령정보(JDIH Kemenkeu) — PMK No. 172/2023 (이전가격문서 TP Doc)"
+    ],
+    "qaList": [
+      {
+        "answer": "OSS의 NIB는 기본 사업자 식별번호일 뿐이며, 금융서비스업의 영업허가는 금융감독청 SPRINT OJK 포털에서, 지급결제시스템 인허가는 중앙은행(Bank Indonesia)에서 PBI No. 10/2025의 활동패키지(1A, 1B, 2 또는 3) 분류에 따라 별도 심사를 받아야 합니다.",
+        "question": "핀테크 또는 지급결제사업자(PJP) 법인이 OSS에서 NIB(사업자등록번호)를 발급받은 후 후속 인허가 절차는 어떻게 됩니까?"
+      },
+      {
+        "answer": "개인정보처리자(Pengendali Data Pribadi)는 2027년 1월 16일 이전까지 개인정보영향평가(DPIA) 완료, 대규모 처리 기준 해당 시 개인정보보호책임자(DPO) 지정, 개인정보처리수탁자(Prosesor Data) 계약 갱신 및 국외 데이터 이전에 대한 법적 근거 확보를 완료해야 합니다.",
+        "question": "2027년 1월 시행 전 PP PDP No. 33/2026(개인정보보호 시행령)과 관련하여 기업이 이행해야 할 핵심 의무는 무엇입니까?"
+      }
+    ],
+    "shortDesc": "NIB 발급 후 SPRINT OJK(금융감독청), 중앙은행 Bank Indonesia(지급결제사업자 PJP), 상품선물거래감독청(Bappebti) 후속 허가, MUC Consulting 협업 이전가격문서(TP Doc) 및 PP PDP 33/2026(개인정보보호 시행령).",
+    "simulationLabel": "비(非)OSS 금융규제 부문(OJK, BI 및 Bappebti) 시뮬레이션",
+    "technicalPoints": "PP PDP No. 33/2026의 유예기간은 2027년 1월 16일에 종료되며, 이에 따라 개인정보영향평가(DPIA), 대규모 처리 시 독립적인 개인정보보호책임자(DPO) 선임, 수탁자(Data Processor) 계약 체결 및 국외 이전 적법성 요건 구비가 의무화됩니다."
+  }
+]

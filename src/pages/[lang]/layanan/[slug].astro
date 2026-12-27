@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EditableMediaSlot from '@/components/EditableMediaSlot.astro';
-import { CLUSTERS, getClusterBySlug } from '@/data/clusters';
+import { CLUSTERS } from '@/data/clusters';
+import { getLocalizedClusters, getLocalizedClusterBySlug } from '@/lib/localized-data';
 import { LOCALE_META, SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
 import { TRANSLATIONS } from '@/data/translations';
 import { UI_LABELS } from '@/data/ui-labels';
@@ -18,12 +19,13 @@ export function getStaticPaths() {
 
 const { lang, slug } = Astro.params;
 const locale: Locale = isValidLocale(lang) ? lang : 'id';
-const cluster = getClusterBySlug(slug || '') || CLUSTERS[0];
+const allClusters = getLocalizedClusters(locale);
+const cluster = getLocalizedClusterBySlug(locale, slug || '') || allClusters[0];
 const t = TRANSLATIONS[locale];
 const ui = UI_LABELS[locale];
 const meta = LOCALE_META[locale];
 
-const relatedClusters = CLUSTERS.filter((c) => cluster.relatedSlugs.includes(c.slug));
+const relatedClusters = allClusters.filter((c) => cluster.relatedSlugs.includes(c.slug));
 
 const serviceSchema = {
   '@context': 'https://schema.org',

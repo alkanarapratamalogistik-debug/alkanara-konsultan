@@ -1,0 +1,158 @@
+[
+  {
+    "id": "kelautan-perikanan",
+    "legalBasis": "GR 28/2025 (15 Primary Sectors)",
+    "name": "1. Marine and Fisheries",
+    "notes": "Coastal and Small Islands (P3K) zones, Marine Spatial Utilization Conformity (KKPRL; 31-day deemed-approval SLA), Fishery Business License (SIUP) & Fishing License (SIPI)."
+  },
+  {
+    "id": "pertanian",
+    "legalBasis": "GR 28/2025 • GR 7/2026",
+    "name": "2. Agriculture",
+    "notes": "Fertilizer & pesticide distribution permits, plant quarantine & Fresh Food of Plant Origin (PSAT) (AROPT/Prior Notice)."
+  },
+  {
+    "id": "kehutanan",
+    "legalBasis": "GR 28/2025",
+    "name": "3. Forestry",
+    "notes": "Forest Utilization Business Licensing (PBPH), Timber Legality Verification System (SVLK), and Forestry Product Import Approval (PI)."
+  },
+  {
+    "id": "esdm",
+    "legalBasis": "GR 28/2025 • GR 39/2025",
+    "name": "4. Energy and Mineral Resources (ESDM)",
+    "notes": "Mining Business License (IUP), Mining Services Business License (IUJP), and Electricity Support Services Business License (IUJPTL)."
+  },
+  {
+    "id": "ketenaganukliran",
+    "legalBasis": "GR 28/2025",
+    "name": "5. Nuclear Energy",
+    "notes": "Utilization permits for medical/industrial NDT radiation sources & Radiation Protection Officer (PPR) certification."
+  },
+  {
+    "id": "perindustrian",
+    "legalBasis": "GR 28/2025 • Minister of Industry Reg. 37/2025",
+    "name": "6. Industry",
+    "notes": "Successor to legacy Industrial Business License (IUI), SIINas accounts & reporting, Industrial Estate exemptions, and Domestic Component Level (TKDN)."
+  },
+  {
+    "id": "perdagangan-metrologi",
+    "legalBasis": "GR 28/2025 • Minister of Trade Reg. 33/2025",
+    "name": "7. Trade & Legal Metrology",
+    "notes": "Distributor Registration Certificate (STP), Franchise Registration Certificate (STPW), Warehouse Registration Certificate (TDG), Foreign Trade Representative Office (SIUP3A/KP3A), Calibration/Re-calibration (Tera/Tera Ulang), and Import/Export Approvals (PI/PE)."
+  },
+  {
+    "id": "pupr",
+    "legalBasis": "GR 28/2025 Article 13",
+    "name": "8. Public Works & Public Housing",
+    "notes": "Spatial Utilization Conformity (KKPR), Building Approval (PBG), Certificate of Worthiness (SLF), Construction Business Entity Certificate (SBUJK), Work Competency Certificate (SKK), and Foreign Construction Service Entity (BUJKA) representative offices."
+  },
+  {
+    "id": "transportasi",
+    "legalBasis": "GR 28/2025 • Minister of Transportation Reg. PM 1/2026",
+    "name": "9. Transportation",
+    "notes": "Freight Forwarding License (SIUJPT, KBLI 52311), Sea Transportation License (SIUPAL, GT 175), Hazardous/Toxic Material (B3) transport, Traffic Impact Analysis (Andalalin), and Special Terminals (Tersus)."
+  },
+  {
+    "id": "kesehatan",
+    "legalBasis": "GR 28/2025",
+    "name": "10. Health",
+    "notes": "Hospitals, clinics, Medical Device (Alkes) & Household Health Supplies (PKRT) distribution permits, and Good Distribution/Manufacturing Practice certificates for medical devices (CDAKB/CPAKB)."
+  },
+  {
+    "id": "obat-makanan",
+    "legalBasis": "GR 28/2025 • GR 15/2026 • GR 40/2026",
+    "name": "11. Drugs and Food",
+    "notes": "BPOM MD/ML product registration, cosmetics/supplements notification, Import/Export Certificates (SKI/SKE), and BPJPH Halal certification."
+  },
+  {
+    "id": "pendidikan-kebudayaan",
+    "legalBasis": "GR 28/2025",
+    "name": "12. Education and Culture",
+    "notes": "Vocational Training Institutions (LPK, KBLI 78421 / VIN) and non-formal Course and Training Institutions (LKP)."
+  },
+  {
+    "id": "pariwisata",
+    "legalBasis": "GR 28/2025 • Minister of Tourism Reg. 6/2025",
+    "name": "13. Tourism",
+    "notes": "Hotels, villas, restaurants, and travel agencies (KBLI 79110) with Tourism Business Certification Body (LSUP) certification."
+  },
+  {
+    "id": "keagamaan",
+    "legalBasis": "GR 28/2025",
+    "name": "14. Religious Affairs (Pilgrimage Travel Administration)",
+    "notes": "Umrah (PPIU) and Special Hajj (PIHK) travel organizers indexed under the 15 primary sectors of GR 28/2025 via OSS-RBA."
+  },
+  {
+    "id": "postel-pse",
+    "legalBasis": "GR 28/2025 • Minister of Communication and Digital Affairs Reg. 15/2025",
+    "name": "15. Postal, Telecommunications, Broadcasting & Electronic Systems",
+    "notes": "Private-Scope Electronic System Operator Registration (TDPSE), Postel/DJID wireless device certification & QR labels, and ISPs."
+  },
+  {
+    "id": "penanaman-modal",
+    "legalBasis": "GR 28/2025 Article 5(2) • Minister of Investment Reg. 5/2025",
+    "name": "16. Investment",
+    "notes": "Foreign Investment Companies (PT PMA: IDR 2.5B paid-up capital vs. >IDR 10B investment), Foreign Representative Offices (KPPA), Masterlist, and Investment Activity Reports (LKPM)."
+  },
+  {
+    "id": "lingkungan-hidup",
+    "legalBasis": "GR 28/2025 Article 5(2)",
+    "name": "17. Environment",
+    "notes": "SPPL, UKL-UPL/PKPLH, AMDAL/SKKL, Detailed RKL-RPL, parallel Technical Approvals (Pertek), and Hazardous Waste Technical Details (Rintek B3)."
+  },
+  {
+    "id": "ketenagakerjaan",
+    "legalBasis": "GR 28/2025 Article 5(2) • Law 27/2026",
+    "name": "18. Manpower",
+    "notes": "Mandatory Manpower Report (WLKP), Company Regulations, Private Job Placement Agencies (LPTKS), OHS inspection & testing for heavy equipment, Foreign Manpower Utilization Plan (RPTKA) & e-ITAS."
+  },
+  {
+    "id": "pertahanan-keamanan",
+    "legalBasis": "GR 28/2025 Article 5(2)",
+    "name": "19. Defense and Security",
+    "notes": "Operational Permit (SIO) for Security Service Business Entities (BUJP, KBLI 80110) & defense industry."
+  },
+  {
+    "id": "perkoperasian",
+    "legalBasis": "GR 28/2025 Article 5(2) • Minister of Cooperatives Reg. 4/2025",
+    "name": "20. Cooperatives",
+    "notes": "Separation between Closed-Loop Cooperatives (OSS) and Open-Loop Cooperatives (OJK licensing)."
+  },
+  {
+    "id": "ekonomi-kreatif",
+    "legalBasis": "GR 28/2025 Article 5(2)",
+    "name": "21. Creative Economy",
+    "notes": "Creative subsectors and Intellectual Property Rights (HAKI) covering Trademarks, Patents, and Copyrights (GR 30/2026)."
+  },
+  {
+    "id": "informasi-geospasial",
+    "legalBasis": "GR 28/2025 Article 5(2)",
+    "name": "22. Geospatial Information",
+    "notes": "Provision of geospatial information services and surveying/mapping."
+  },
+  {
+    "id": "ojk-keuangan",
+    "legalBasis": "P2SK Law • Non-OSS",
+    "name": "23. Financial Sector, Fintech & Insurance (OJK)",
+    "notes": "Operational licenses for financial services, P2P fintech lending, insurance, and open-loop cooperatives."
+  },
+  {
+    "id": "bi-sistem-pembayaran",
+    "legalBasis": "Bank Indonesia Reg. (PBI) No. 10/2025 • Non-OSS",
+    "name": "24. Payment Systems & Foreign Exchange (Bank Indonesia)",
+    "notes": "Payment Service Providers (PJP) Activity Packages 1A, 1B, 2, 3 & Payment System Infrastructure Providers (PIP)."
+  },
+  {
+    "id": "bappebti-berjangka",
+    "legalBasis": "Bappebti Reg. No. 2/2026 • Non-OSS",
+    "name": "25. Commodity Futures Trading (Bappebti)",
+    "notes": "Futures brokers, exchanges, clearing houses, and commodity assets."
+  },
+  {
+    "id": "bappebti-srg",
+    "legalBasis": "Bappebti Reg. No. 2/2026 • Non-OSS",
+    "name": "26. Warehouse Receipt System & Auction Market (Bappebti)",
+    "notes": "Warehouse Receipt System (SRG) warehouse operators, conformity assessment bodies, and commodity auction markets."
+  }
+]

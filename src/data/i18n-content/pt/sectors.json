@@ -1,0 +1,158 @@
+[
+  {
+    "id": "kelautan-perikanan",
+    "legalBasis": "PP 28/2025 (15 Setores Principais)",
+    "name": "1. Assuntos Marítimos e Pescas",
+    "notes": "Zonas costeiras P3K, KKPRL Marítimo (SLA de 31 dias com deferimento tácito positivo), SIUP/SIPI."
+  },
+  {
+    "id": "pertanian",
+    "legalBasis": "PP 28/2025 • PP 7/2026",
+    "name": "2. Agricultura",
+    "notes": "Autorização de comercialização de fertilizantes e pesticidas, quarentena fitossanitária e PSAT (AROPT/Notificação Prévia)."
+  },
+  {
+    "id": "kehutanan",
+    "legalBasis": "PP 28/2025",
+    "name": "3. Silvicultura",
+    "notes": "Licenciamento PBPH florestal, certificação SVLK e Autorização de Importação (PI) de produtos florestais."
+  },
+  {
+    "id": "esdm",
+    "legalBasis": "PP 28/2025 • PP 39/2025",
+    "name": "4. Energia e Recursos Minerais (ESDM)",
+    "notes": "Licença de Mineração (IUP), serviços de apoio à mineração (IUJP) e energia elétrica (IUJPTL)."
+  },
+  {
+    "id": "ketenaganukliran",
+    "legalBasis": "PP 28/2025",
+    "name": "5. Energia Nuclear",
+    "notes": "Licenciamento de utilização de fontes de radiação médica/ensaio não destrutivo (NDT) industrial e certificação PPR."
+  },
+  {
+    "id": "perindustrian",
+    "legalBasis": "PP 28/2025 • Permenperin 37/2025",
+    "name": "6. Indústria",
+    "notes": "Substituição da antiga IUI, conta e relatórios SIINas, isenções em Zonas Industriais e conteúdo local (TKDN)."
+  },
+  {
+    "id": "perdagangan-metrologi",
+    "legalBasis": "PP 28/2025 • Permendag 33/2025",
+    "name": "7. Comércio e Metrologia Legal",
+    "notes": "Certificado de Distribuidor (STP), Registo de Franquia (STPW), Registo de Armazém (TDG), SIUP3A/KP3A, verificação metrológica inicial/periódica (Tera/Tera Ulang), PI/PE."
+  },
+  {
+    "id": "pupr",
+    "legalBasis": "PP 28/2025, Art. 13",
+    "name": "8. Obras Públicas e Habitação",
+    "notes": "KKPR, licença de construção (PBG), certificado de conformidade funcional (SLF), qualificação SBUJK de construção, SKK e representação BUJKA."
+  },
+  {
+    "id": "transportasi",
+    "legalBasis": "PP 28/2025 • Permenhub PM 1/2026",
+    "name": "9. Transportes",
+    "notes": "Licença SIUJPT (KBLI 52311), SIUPAL (GT 175), transporte de substâncias perigosas (B3), avaliação de impacto de tráfego (Andalalin) e terminal privativo (Tersus)."
+  },
+  {
+    "id": "kesehatan",
+    "legalBasis": "PP 28/2025",
+    "name": "10. Saúde",
+    "notes": "Hospitais, clínicas, autorização de comercialização de dispositivos médicos (Alkes) e produtos domésticos de saúde (PKRT), certificação de boas práticas CDAKB/CPAKB."
+  },
+  {
+    "id": "obat-makanan",
+    "legalBasis": "PP 28/2025 • PP 15/2026 • PP 40/2026",
+    "name": "11. Medicamentos e Alimentos",
+    "notes": "Registo BPOM MD/ML, notificação de cosméticos e suplementos, autorizações de importação/exportação SKI/SKE e certificação Halal BPJPH."
+  },
+  {
+    "id": "pendidikan-kebudayaan",
+    "legalBasis": "PP 28/2025",
+    "name": "12. Educação e Cultura",
+    "notes": "Centros de Formação Profissional (LPK KBLI 78421 / VIN) e instituições de ensino não formal (LKP)."
+  },
+  {
+    "id": "pariwisata",
+    "legalBasis": "PP 28/2025 • Permenpar 6/2025",
+    "name": "13. Turismo",
+    "notes": "Hotéis, moradias turísticas, restaurantes e agências de viagens (KBLI 79110) com certificação LSUP."
+  },
+  {
+    "id": "keagamaan",
+    "legalBasis": "PP 28/2025",
+    "name": "14. Assuntos Religiosos (Organização de Peregrinações)",
+    "notes": "Operadores PPIU/PIHK indexados nos 15 setores principais do PP 28/2025 através do OSS-RBA."
+  },
+  {
+    "id": "postel-pse",
+    "legalBasis": "PP 28/2025 • Permenkomdigi 15/2025",
+    "name": "15. Correios, Telecomunicações, Radiodifusão e Sistemas Eletrónicos",
+    "notes": "Registo TDPSE para o Setor Privado, certificação de equipamentos sem fios Postel/DJID e Etiqueta QR, fornecedores de acesso à Internet (ISP)."
+  },
+  {
+    "id": "penanaman-modal",
+    "legalBasis": "PP 28/2025, Art. 5(2) • Permeninves 5/2025",
+    "name": "16. Investimento",
+    "notes": "Sociedade de investimento estrangeiro PT PMA (capital realizado de Rp 2,5 mil milhões vs. investimento >Rp 10 mil milhões), KPPA, Masterlist e relatórios periódicos de investimento (LKPM)."
+  },
+  {
+    "id": "lingkungan-hidup",
+    "legalBasis": "PP 28/2025, Art. 5(2)",
+    "name": "17. Ambiente",
+    "notes": "Declaração SPPL, UKL-UPL/PKPLH, avaliação de impacto ambiental AMDAL/SKKL, RKL-RPL Detalhado, pareceres técnicos paralelos (Pertek) e especificações técnicas de resíduos perigosos (Rintek B3)."
+  },
+  {
+    "id": "ketenagakerjaan",
+    "legalBasis": "PP 28/2025, Art. 5(2) • UU 27/2026",
+    "name": "18. Trabalho e Emprego",
+    "notes": "Registo obrigatório de mão de obra (WLKP), Regulamento Interno da Empresa, agências privadas de colocação (LPTKS), inspeção e ensaio de segurança no trabalho (K3) para equipamentos pesados, RPTKA e e-ITAS."
+  },
+  {
+    "id": "pertahanan-keamanan",
+    "legalBasis": "PP 28/2025, Art. 5(2)",
+    "name": "19. Defesa e Segurança",
+    "notes": "Licença Operacional (SIO) para Empresas de Serviços de Segurança Privada (BUJP KBLI 80110) e indústria de defesa."
+  },
+  {
+    "id": "perkoperasian",
+    "legalBasis": "PP 28/2025, Art. 5(2) • Permenkop 4/2025",
+    "name": "20. Cooperativas",
+    "notes": "Separação entre Cooperativas de Circuito Fechado / Close Loop (OSS) e Cooperativas de Circuito Aberto / Open Loop (licença da OJK)."
+  },
+  {
+    "id": "ekonomi-kreatif",
+    "legalBasis": "PP 28/2025, Art. 5(2)",
+    "name": "21. Economia Criativa",
+    "notes": "Subsetores criativos, Propriedade Intelectual (HAKI): Marcas, Patentes e Direitos de Autor (PP 30/2026)."
+  },
+  {
+    "id": "informasi-geospasial",
+    "legalBasis": "PP 28/2025, Art. 5(2)",
+    "name": "22. Informação Geoespacial",
+    "notes": "Prestação de serviços de informação geoespacial e levantamentos cartográficos."
+  },
+  {
+    "id": "ojk-keuangan",
+    "legalBasis": "Lei P2SK (UU P2SK) • Fora do OSS",
+    "name": "23. Setor Financeiro, Fintech e Seguros (OJK)",
+    "notes": "Licenças operacionais para serviços financeiros, fintech P2P, seguros e cooperativas de circuito aberto (open loop)."
+  },
+  {
+    "id": "bi-sistem-pembayaran",
+    "legalBasis": "PBI N.º 10/2025 • Fora do OSS",
+    "name": "24. Sistemas de Pagamento e Câmbio (Bank Indonesia)",
+    "notes": "Prestadores de Serviços de Pagamento (PJP) — Pacotes de Atividades 1A, 1B, 2, 3 e PIP."
+  },
+  {
+    "id": "bappebti-berjangka",
+    "legalBasis": "Perbappebti N.º 2/2026 • Fora do OSS",
+    "name": "25. Negociação de Futuros de Mercadorias (Bappebti)",
+    "notes": "Corretoras, bolsas, câmaras de compensação de futuros e ativos de mercadorias (commodities)."
+  },
+  {
+    "id": "bappebti-srg",
+    "legalBasis": "Perbappebti N.º 2/2026 • Fora do OSS",
+    "name": "26. Sistema de Certificados de Depósito em Armazém e Mercado de Leilões (Bappebti)",
+    "notes": "Entidades gestoras de armazéns SRG, organismos de avaliação da conformidade e mercados de leilão de mercadorias."
+  }
+]

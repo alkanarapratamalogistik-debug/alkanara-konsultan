@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { ARTICLES, ARTICLE_ROADMAP_68 } from '@/data/articles';
+import { getLocalizedArticles, getLocalizedRoadmap68 } from '@/lib/localized-data';
 import { SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
 import { UI_LABELS } from '@/data/ui-labels';
 
@@ -13,10 +13,12 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const locale: Locale = isValidLocale(lang) ? lang : 'id';
 const ui = UI_LABELS[locale];
+const localizedArticles = getLocalizedArticles(locale);
+const localizedRoadmap = getLocalizedRoadmap68(locale);
 
-const l1Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 1);
-const l2Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 2);
-const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
+const l1Roadmap = localizedRoadmap.filter((a) => a.layer === 1);
+const l2Roadmap = localizedRoadmap.filter((a) => a.layer === 2);
+const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
 ---
 
 <BaseLayout locale={locale} title={ui.analisisHub.metaTitle} description={ui.analisisHub.metaDesc}>
@@ -35,7 +37,7 @@ const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
       <section class="flagship-articles">
         <h2 class="group-heading">{ui.analisisHub.flagshipHeading}</h2>
         <div class="flagship-grid">
-          {ARTICLES.map((art) => (
+          {localizedArticles.map((art) => (
             <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="bento-card bento-card--interactive art-card">
               <div class="art-card__top">
                 <span class="pill-badge">

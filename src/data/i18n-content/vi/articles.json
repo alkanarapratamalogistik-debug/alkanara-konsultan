@@ -1,0 +1,744 @@
+{
+  "articles": [
+    {
+      "caseStudy": {
+        "result": "Xác thực trên OSS hoàn tất không còn tình trạng bị trả hồ sơ lặp lại, và thời gian chờ xét duyệt quy hoạch 25 ngày làm việc được rút gọn xuống chỉ còn bước xác minh tòa nhà dùng chung.",
+        "rootCause": "Đội ngũ nội bộ đã nộp mã KBLI cũ (52291) trên hệ thống OSS mà chưa cập nhật điều lệ công chứng sang KBLI 2025, đồng thời nộp hồ sơ xin PKKPR độc lập dù tòa nhà văn phòng đã có giấy phép gốc đầy đủ.",
+        "scenario": "Một công ty PT PMA hoạt động trong lĩnh vực giao nhận vận tải và kho bãi thành lập năm 2023 mở rộng mảng kinh doanh vào giữa năm 2026 bằng việc thuê văn phòng mới tại Jakarta và bổ sung thêm kho hàng tại Cikarang.",
+        "solutionSteps": [
+          "Điều chỉnh điều lệ doanh nghiệp trên AHU Online sang mã KBLI 2025 (52311) với kế hoạch đầu tư trên 10 tỷ IDR cho mỗi mã KBLI.",
+          "Vận dụng Điều 13 Nghị định PP 28/2025 để sử dụng bộ hồ sơ gốc KKPR, Chấp thuận môi trường (PL), PBG và SLF của đơn vị quản lý tòa nhà tại Jakarta.",
+          "Lập Báo cáo quản lý và quan trắc môi trường chi tiết (RKL-RPL Rinci) trên hệ thống Amdalnet và được ban quản lý Khu công nghiệp Cikarang phê duyệt."
+        ],
+        "title": "Sai sót khi chuyển đổi KBLI 2025 & Ngoại lệ Điều 13 tại doanh nghiệp dịch vụ logistics PT PMA"
+      },
+      "comparisonTable": {
+        "caption": "So sánh Cơ chế cũ (PP 5/2021) và Cơ chế mới (PP 28/2025 & KBLI 2025)",
+        "headers": [
+          "Tiêu chí pháp lý",
+          "Cơ chế cũ (PP 5/2021 & KBLI 2020)",
+          "Cơ chế mới (PP 28/2025 & KBLI 2025)",
+          "Tác động vận hành chính"
+        ],
+        "rows": [
+          [
+            "Phạm vi ngành nghề PBBR",
+            "16 ngành chính",
+            "22 ngành PBBR + 4 ngành ngoài OSS (OJK, BI, Bappebti, Hàng hóa)",
+            "Đưa Kinh tế sáng tạo, Lao động, Địa không gian, PSE, Hợp tác xã và Môi trường vào hệ thống OSS"
+          ],
+          [
+            "Phân loại KBLI",
+            "KBLI 2020",
+            "KBLI 2025 (22 Nhóm A–V, tham chiếu ISIC Rev. 5)",
+            "Bắt buộc chuyển đổi khi thành lập mới hoặc sửa đổi điều lệ/hồ sơ OSS từ ngày 15/06/2026"
+          ],
+          [
+            "Đảm bảo thời hạn (SLA)",
+            "Nhiều giấy phép không có thời hạn xử lý tự động",
+            "SLA minh bạch cùng cơ chế Mặc định chấp thuận – Fiktif Positif (Điều 225)",
+            "Thẩm định KKPR đất liền (25 ngày làm việc) tự động được cấp nếu quá thời hạn xử lý"
+          ],
+          [
+            "Chế tài xử phạt vi phạm",
+            "Phân tán tại các quy định chuyên ngành và văn bản cũ của BKPM",
+            "6 cấp độ xử phạt hành chính (Điều 355) thực thi qua OSS",
+            "Từ cảnh cáo bằng văn bản đến thu hồi NIB, Điều kiện cơ bản, PB và PB-UMKU"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "Nghị định Chính phủ số 28 năm 2025 (PP 28/2025) chính thức bãi bỏ Nghị định số 5 năm 2021 và có hiệu lực toàn diện trên hệ thống OSS-RBA từ ngày 05/10/2025, mở rộng phạm vi Cấp phép kinh doanh theo mức độ rủi ro (PBBR) từ 16 lên 22 ngành nghề cùng 4 ngành ngoài hệ thống OSS. Kể từ ngày 15/06/2026, toàn bộ hồ sơ đăng ký mới hoặc thay đổi thông tin doanh nghiệp trên OSS và AHU Online bắt buộc phải chuyển đổi mã ngành sang KBLI 2025 gồm 22 nhóm ngành (A–V).",
+        "keyTakeaways": [
+          "Làm rõ trình tự 4 Tầng pháp lý: Điều kiện cơ bản (Persyaratan Dasar), Giấy phép kinh doanh (PB), Giấy phép chuyên ngành/sản phẩm (PB-UMKU) và Giấy phép giao dịch/ngoài OSS.",
+          "Khóa chặt Cam kết mức độ dịch vụ (SLA) bằng cơ chế mặc định chấp thuận (Fiktif Positif – Điều 225) đối với KKPR đất liền (25 ngày làm việc) và KKPRL vùng biển (31 ngày).",
+          "Áp dụng miễn trừ Điều kiện cơ bản cho bên thuê mặt bằng trong tòa nhà/khu tổ hợp dùng chung (Điều 13) và cơ chế tự kê khai cho doanh nghiệp siêu nhỏ (Điều 32).",
+          "Thiết lập 6 cấp độ xử phạt hành chính thống nhất thông qua hệ thống OSS (Điều 355)."
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "Không. Theo điểm b Điều 549 và điểm a Điều 550 Nghị định PP 28/2025, các giấy phép kinh doanh được cấp trước ngày 05/06/2025 cũng như trước ngày 15/06/2026 vẫn tiếp tục có hiệu lực. Việc cập nhật sang KBLI 2025 là bắt buộc khi doanh nghiệp sửa đổi điều lệ, bổ sung mã ngành KBLI mới hoặc mở rộng địa điểm dự án.",
+          "question": "Mã số NIB và giấy phép kinh doanh cấp trước khi có PP 28/2025 và KBLI 2025 có tự động hết hiệu lực không?"
+        },
+        {
+          "answer": "Chỉ khi đơn vị quản lý tòa nhà đã sở hữu đầy đủ KKPR, Chấp thuận môi trường, PBG và SLF hợp lệ và còn hiệu lực (Điều 13 PP 28/2025). Doanh nghiệp cần yêu cầu bản sao các giấy phép gốc này trước khi ký kết hợp đồng thuê mặt bằng.",
+          "question": "Có phải tất cả văn phòng chi nhánh hoặc đơn vị thuê tòa nhà văn phòng đều được miễn xin KKPR và PBG không?"
+        },
+        {
+          "answer": "Đối với ngành nghề có mức độ rủi ro Trung bình – Cao, trạng thái \"chưa được xác minh\" chỉ có giá trị pháp lý cho giai đoạn chuẩn bị hoặc xây dựng. Hoạt động thương mại chính thức chỉ được phép triển khai sau khi hoàn tất thẩm định tiêu chuẩn kỹ thuật trên cổng thông tin của bộ chuyên ngành liên quan.",
+          "question": "Vì sao Chứng nhận tiêu chuẩn (Sertifikat Standar) trên OSS vẫn hiển thị trạng thái \"chưa được xác minh\" dù NIB đã được cấp?"
+        },
+        {
+          "answer": "Đăng ký sản phẩm BPOM, Thiết bị y tế (Alkes) và Viễn thông (Postel) nằm ở tầng PB-UMKU thông qua OSS. Ngược lại, Giấy phép nhập khẩu (PI), Giấy phép xuất khẩu (PE) và Cân đối hàng hóa được xử lý trên hệ thống SINSW–Sinas NK–INATRADE theo Thông tư Permendag 16/2025 sửa đổi bổ sung bởi Permendag 18/2026.",
+          "question": "Giấy phép nhập khẩu (PI) và đăng ký sản phẩm BPOM nằm ở vị trí nào trong cấu trúc của PP 28/2025?"
+        }
+      ],
+      "layerLabel": "Tầng 1 · Tổng quan Vĩ mô & Nền tảng Pháp lý",
+      "macroStats": [
+        {
+          "label": "Ngành PBBR & Ngoài OSS",
+          "value": "22+4"
+        },
+        {
+          "label": "Nhóm ngành KBLI 2025 (A–V)",
+          "value": "22"
+        },
+        {
+          "label": "SLA PKKPR (Mặc định chấp thuận)",
+          "value": "25 ngày"
+        },
+        {
+          "label": "Cấp độ chế tài hành chính (Đ.355)",
+          "value": "6 cấp độ"
+        }
+      ],
+      "nextArticleTitle": "Tầng 2: Phân tích toàn diện Giấy phép Nhập khẩu, API-U vs API-P, PI & SINSW–CEISA 4.0",
+      "officialLinksLabels": [
+        "Cổng thông tin chính thức OSS-RBA (BKPM)",
+        "Cổng thông tin pháp luật BPK RI — Nghị định PP số 28/2025",
+        "Cổng thông tin pháp luật BKPM — Thông tư Permeninves 5/2025 & 7/2026",
+        "Cục Thống kê BPS RI — Công bố KBLI 2025 (PerBPS 7/2025)"
+      ],
+      "readTime": "14 phút đọc",
+      "relatedSimulationLabel": "Mô phỏng Thành lập PT PMA, KBLI 2025 & OSS-RBA",
+      "reviewer": "Đội ngũ Phân tích Pháp lý CV Alkanara (Từ năm 2015)",
+      "sections": [
+        {
+          "heading": "1. Vì sao Nghị định PP số 28 năm 2025 làm thay đổi toàn bộ bức tranh cấp phép quốc gia",
+          "id": "mengapa-pp-28-2025",
+          "paragraphs": [
+            "Được ban hành và công bố vào ngày 05/06/2025, Nghị định PP số 28/2025 đã chấm dứt giai đoạn áp dụng PP số 5/2021 – văn bản suốt bốn năm thường xuyên gặp bế tắc ở khâu triển khai kỹ thuật tại các bộ ngành và chính quyền địa phương. Thời gian chuyển tiếp kéo dài bốn tháng kết thúc vào ngày 05/10/2025, trùng thời điểm Thông tư Permeninves/BKPM số 5/2025 (được cập nhật qua Thông tư số 7/2026) chính thức có hiệu lực.",
+            "Cốt lõi cải cách của PP 28/2025 là: ma trận bốn cấp độ rủi ro vẫn giữ nguyên, nhưng tính chắc chắn của quy trình và thời hạn giải quyết hồ sơ được khóa chặt bằng điện tử thông qua cơ chế mặc định chấp thuận (fiktif positif) cùng việc hoàn thiện hệ thống cho doanh nghiệp siêu nhỏ theo Công văn SE BKPM số 1.S/2026."
+          ]
+        },
+        {
+          "bullets": [
+            "Tầng 1 — Điều kiện cơ bản (Persyaratan Dasar): KKPR đất liền/KKPRL vùng biển, Chấp thuận môi trường (Amdalnet), cùng PBG & SLF (SIMBG).",
+            "Tầng 2 — Giấy phép kinh doanh (PB): NIB, Chứng nhận tiêu chuẩn (Tự kê khai / Đã xác minh), và Giấy phép tương ứng với 4 mức độ rủi ro.",
+            "Tầng 3 — PB-UMKU: Giấy phép chuyên biệt cho sản phẩm/thiết bị sau khi đã có PB (e-BPOM, Regalkes, Postel/DJID, Giấy chứng nhận an toàn K3).",
+            "Tầng 4 — Giấy phép giao dịch & Ngoài OSS: PI/PE/Cân đối hàng hóa trên SINSW–INATRADE, Nhãn hiệu DJKI, cùng các giấy phép của OJK/BI/Bappebti."
+          ],
+          "heading": "2. Kiến trúc 4 Tầng pháp lý & Tách bạch các giai đoạn hoạt động của doanh nghiệp",
+          "id": "arsitektur-4-lapisan",
+          "paragraphs": [
+            "Điều 2 và Điều 4 của PP 28/2025 phân tách hoạt động cấp phép thành 4 tầng kế tiếp nhau, đồng thời phân định rạch ròi giữa giai đoạn chuẩn bị (khởi sự kinh doanh) và giai đoạn vận hành/thương mại (triển khai kinh doanh):"
+          ]
+        },
+        {
+          "heading": "3. Mở rộng lên 22 ngành PBBR, 4 ngành ngoài OSS và 3 phân hệ mới trên OSS",
+          "id": "perluasan-22-sektor",
+          "paragraphs": [
+            "PP 28/2025 mở rộng phạm vi của hệ thống OSS từ 16 lên 22 ngành PBBR (15 ngành chính + 7 ngành bổ sung theo khoản 2 Điều 5), đồng thời vẫn công nhận 4 lĩnh vực ngoài hệ thống OSS (OJK, Ngân hàng Trung ương Indonesia – BI, Sàn giao dịch kỳ hạn Bappebti và Hệ thống biên lai lưu kho/Đấu giá Bappebti).",
+            "Để vận hành sự tích hợp này, Hệ thống OSS được bổ sung ba phân hệ mới giúp sàng lọc Điều kiện cơ bản, thẩm định từ bộ chuyên ngành và quản lý ưu đãi đầu tư diễn ra đồng bộ trong một hệ sinh thái kết nối liên thông."
+          ]
+        },
+        {
+          "heading": "4. Chuyển đổi bắt buộc sang KBLI 2025: Tác động từ Quy định BPS số 7/2025",
+          "id": "transisi-kbli-2025",
+          "paragraphs": [
+            "Ban hành theo Quy định của Cục Thống kê BPS số 7/2025 (điều chỉnh bởi Quy định BPS số 6/2026) trên cơ sở chuẩn ISIC Phiên bản 5, hệ thống KBLI 2025 phân chia ngành nghề kinh doanh thành 22 nhóm (A–V). Từ ngày 15/06/2026, mọi hồ sơ thành lập mới hoặc sửa đổi điều lệ đều bắt buộc áp dụng mã KBLI 2025 gồm 5 chữ số.",
+            "Doanh nghiệp cần đặc biệt lưu ý các mã ngành bị tách (split code): ví dụ dịch vụ giao nhận vận tải (SIUJPT) chuyển từ mã 52291 sang 52311, còn dịch vụ bảo vệ (BUJP) chuyển từ mã 80100 sang 80110."
+          ]
+        },
+        {
+          "heading": "5. Đột phá thực tiễn: Điều 13 về Tòa nhà dùng chung, Điều 32 về UMK & Mặc định chấp thuận",
+          "id": "terobosan-pasal-13-225",
+          "paragraphs": [
+            "Đơn vị thuê văn phòng, coworking space hoặc nhà xưởng trong tòa nhà/khu tổ hợp dùng chung mà đơn vị quản lý đã có KKPR, PL, PBG và SLF gốc sẽ được miễn xin lại các Điều kiện cơ bản (Điều 13). Doanh nghiệp siêu nhỏ rủi ro thấp chỉ cần nộp bản tự cam kết địa điểm (Điều 32), và việc chậm trễ ý kiến kỹ thuật KKPR vượt quá thời hạn SLA (25 ngày làm việc trên đất liền; 31 ngày trên biển) sẽ được giải quyết tự động qua cơ chế mặc định chấp thuận (Điều 225)."
+          ]
+        },
+        {
+          "heading": "6. Giám sát & Xử phạt hành chính theo cấp bậc (Điều 355)",
+          "id": "pengawasan-pasal-355",
+          "paragraphs": [
+            "Điều 355 thiết lập sáu cấp độ xử phạt hành chính điện tử thông qua OSS: (1) cảnh cáo bằng văn bản, (2) tạm đình chỉ hoạt động, (3) phạt tiền hành chính, (4) cưỡng chế hành chính, (5) thu hồi một số chứng nhận/giấy phép cụ thể, cho đến (6) thu hồi Điều kiện cơ bản, Giấy phép kinh doanh (PB/NIB) và PB-UMKU."
+          ]
+        }
+      ],
+      "slug": "bedah-tuntas-pp-28-2025-dan-transisi-kbli-2025",
+      "standfirst": "Cách Nghị định PP số 28 năm 2025 mở rộng phạm vi OSS lên 22 ngành PBBR + 4 ngành ngoài OSS, khóa chặt thời hạn SLA bằng cơ chế mặc định chấp thuận (fiktif positif) và bắt buộc chuyển đổi sang KBLI 2025 từ ngày 15/06/2026.",
+      "title": "Phân tích toàn diện Nghị định PP số 28/2025 & Lộ trình chuyển đổi bắt buộc KBLI 2025: Bản đồ mới về Cấp phép kinh doanh theo rủi ro trên OSS-RBA"
+    },
+    {
+      "caseStudy": {
+        "result": "Toàn bộ các container đều thông quan theo luồng xanh, được hưởng thuế suất ưu đãi Form E và đưa hàng ra khỏi cảng trong thời gian miễn phí lưu bãi (free time) mà không phát sinh phí demurrage.",
+        "rootCause": "Máy móc BMTB chưa được giám định LS tại nước xuất hàng, tài khoản SIINas chưa kích hoạt để xin Pertek ngành dệt may TPT, đồng thời mô tả trên hóa đơn thương mại tiềm ẩn nguy cơ bị phân vào luồng đỏ và chịu phí lưu bãi lũy tiến 400%–700%.",
+        "scenario": "Một nhà máy PT PMA tại Karawang đặt mua dây chuyền máy móc đã qua sử dụng 17 năm và nguyên phụ liệu dệt may (TPT) từ Trung Quốc, suýt cho tàu khởi hành khi trong tay mới chỉ có NIB (API-P).",
+        "solutionSteps": [
+          "Tạm giữ lịch xuất tàu (hold shipment) để xác minh mã HS Code theo nhóm tuổi BMTB, đồng thời hoàn tất Pertek trên SIINas và Giấy phép nhập khẩu (PI) tại INATRADE.",
+          "Điều phối đơn vị giám định viên (Surveyor) tại Trung Quốc kiểm tra trực tiếp dựa trên ảnh chụp bảng thông số máy (nameplate) cho đến khi phát hành Báo cáo LS.",
+          "Thực hiện Tiền kiểm chứng từ H-5 (Pra-Audit H-5) và xác thực C/O Form E (ACFTA) trước khi truyền tờ khai nhập khẩu (PIB) lên hệ thống CEISA 4.0."
+        ],
+        "title": "Giải cứu lô hàng nhập khẩu máy móc sản xuất & nguyên liệu dệt may khỏi nguy cơ phạt lưu container (Demurrage)"
+      },
+      "comparisonTable": {
+        "caption": "Bản đồ 6 nhóm hàng hóa chiến lược phải xin Giấy phép nhập khẩu (PI)",
+        "headers": [
+          "Nhóm hàng hóa",
+          "Điều kiện kỹ thuật & Hệ thống",
+          "Điểm trọng yếu khi kiểm tra thực tế"
+        ],
+        "rows": [
+          [
+            "PI Lâm sản",
+            "Văn bản khuyến nghị của Bộ Môi trường & Lâm nghiệp (KLHK), SVLK/Thẩm định chuỗi cung ứng (Due Diligence), C/O (COO)",
+            "Độ chính xác mã HS Code 8 chữ số đối với gỗ chế biến"
+          ],
+          [
+            "PI TPT (Dệt may)",
+            "Tài khoản SIINas đang hoạt động, Ý kiến kỹ thuật (Pertek) / Sinas NK",
+            "Thành phần sợi vải và công suất máy móc của nhà máy"
+          ],
+          [
+            "PI Sắt thép",
+            "Pertek / Sinas NK, Chứng chỉ xuất xưởng (Mill Test Certificate – MTC), Tiêu chuẩn SNI",
+            "Sự trùng khớp giữa cảng dỡ hàng và thông số MTC với tờ khai PIB"
+          ],
+          [
+            "PI BMTB (Máy móc cũ)",
+            "Chỉ dành cho API-P, Pertek, Bảng thông số (Nameplate), Báo cáo LS tại nước xuất hàng",
+            "Giới hạn tuổi máy theo Nhóm A/B/C phải tuân thủ đúng phụ lục Thông tư Permendag 24/2025"
+          ],
+          [
+            "PI Rau quả (Hortikultura)",
+            "Giấy xác nhận nhập khẩu nông sản (RIPH) của Bộ Nông nghiệp, Sinas NK, Kho lạnh (Cold Storage)",
+            "Hạn ngạch theo mùa vụ & Thông báo trước (Prior Notice) kiểm dịch Barantin"
+          ],
+          [
+            "PI Lốp xe",
+            "Pertek / Sinas NK, Danh mục kích cỡ & chủng loại, Chứng nhận SNI bắt buộc",
+            "Độ chính xác về kích cỡ và mục đích sử dụng cho từng loại phương tiện (xe con/xe thương mại/xe cơ giới hạng nặng)"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "Theo Thông tư Bộ Thương mại số 16/2025 được sửa đổi, bổ sung bởi Thông tư số 18/2026, tính hợp pháp của hoạt động nhập khẩu được chia thành ba tầng: NIB đóng vai trò là API-U/API-P, Giấy phép kinh doanh nhập khẩu (IT, IP, PI) xử lý trên SINSW–INATRADE (không phải PB-UMKU trên OSS), và Báo cáo giám định (LS). Việc chuyển đổi trạng thái chỉ được phép một chiều từ API-U sang API-P, đồng thời báo cáo tình hình thực hiện nhập khẩu phải nộp định kỳ vào ngày 15 hàng tháng ngay cả khi không phát sinh lô hàng (báo cáo trắng).",
+        "keyTakeaways": [
+          "Phân loại sai mã HS Code chiếm khoảng 40% nguyên nhân gây chậm trễ thông quan và kéo theo phí lưu bãi lũy tiến tại cảng Pelindo lên tới 400%–700%.",
+          "Nhập khẩu máy móc đã qua sử dụng (BMTB) chỉ dành riêng cho đơn vị có API-P và hoàn toàn đóng cửa đối với API-U.",
+          "Chậm nộp báo cáo thực hiện vào ngày 15 hàng tháng sẽ dẫn đến việc bị đình chỉ giấy phép sang các kỳ tiếp theo theo Permendag 18/2026.",
+          "Thông tư PMK 89/2026 cung cấp cơ chế Tự khai báo bổ sung (Voluntary Declaration) & Tự nộp thuế bổ sung (Voluntary Payment) trước khi cơ quan hải quan tiến hành kiểm tra sau thông quan."
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "Không thể. Theo Thông tư Permendag 24/2025 sửa đổi bởi 23/2026, nhập khẩu BMTB chỉ được phép đối với doanh nghiệp sở hữu API-P (để trực tiếp sử dụng, phục hồi hoặc tái chế tạo) và nghiêm cấm việc mua đi bán lại trên thị trường.",
+          "question": "Doanh nghiệp thương mại (API-U) có được nhập khẩu máy móc đã qua sử dụng để bán lại không?"
+        },
+        {
+          "answer": "Doanh nghiệp vẫn bắt buộc phải nộp báo cáo kể cả khi bằng không (nihil). Việc bỏ sót sẽ dẫn đến cảnh cáo và thậm chí đình chỉ giấy phép nhập khẩu đối với nhóm hàng tương tự ở chu kỳ tiếp theo (theo Permendag 18/2026).",
+          "question": "Điều gì xảy ra nếu doanh nghiệp quên nộp báo cáo thực hiện nhập khẩu vào ngày 15 khi không có lô hàng nào về?"
+        },
+        {
+          "answer": "Nguyên nhân phổ biến nhất là trạng thái tuân thủ thuế KSWP tại Tổng cục Thuế (DJP) không hợp lệ (Điều 9 Permendag 16/2025), tài khoản SIINas chưa kích hoạt/chưa nộp báo cáo quý, hoặc mã KBLI trên NIB chưa được chuyển đổi sang KBLI 2025.",
+          "question": "Tại sao hồ sơ xin PI thường bị từ chối trên SINSW dù hạn ngạch trên INATRADE vẫn hiển thị còn trống?"
+        },
+        {
+          "answer": "Doanh nghiệp nên áp dụng cơ chế Tự khai báo & Tự nộp bổ sung (Voluntary Declaration & Voluntary Payment) theo Thông tư PMK 89/2026 trước thời điểm công chức hải quan ban hành ấn định thuế hoặc trước khi bắt đầu cuộc thanh tra hải quan.",
+          "question": "Thời điểm nào an toàn nhất để doanh nghiệp tự điều chỉnh trị giá hoặc số lượng trên tờ khai nhập khẩu?"
+        }
+      ],
+      "layerLabel": "Tầng 2 · Phân tích chuyên sâu Đơn chủ đề từ A–Z (Nhóm 01)",
+      "macroStats": [
+        {
+          "label": "SLA thẩm định & cấp PI",
+          "value": "15+5 ngày"
+        },
+        {
+          "label": "Hạn nộp báo cáo thực hiện hàng tháng",
+          "value": "Ngày 15"
+        },
+        {
+          "label": "Tỷ lệ chậm trễ do sai mã HS Code",
+          "value": "40%"
+        },
+        {
+          "label": "Rủi ro phí lưu bãi lũy tiến",
+          "value": "400–700%"
+        }
+      ],
+      "nextArticleTitle": "Tầng 3: Cẩm nang Ngành 2026 — Thành lập Nhà máy Sản xuất PT PMA từ A–Z",
+      "officialLinksLabels": [
+        "Cổng thông tin Một cửa Quốc gia Indonesia (INSW)",
+        "Hệ thống INATRADE của Bộ Thương mại (Kemendag)",
+        "Cổng thông tin SIINas của Bộ Công nghiệp (Kemenperin)",
+        "Tổng cục Hải quan và Thuế tiêu thụ đặc biệt (CEISA 4.0)"
+      ],
+      "readTime": "16 phút đọc",
+      "relatedSimulationLabel": "Mô phỏng Nhập khẩu Lartas & Máy móc đã qua sử dụng (BMTB)",
+      "reviewer": "Đội ngũ Phân tích Hải quan & Quản lý Thương mại CV Alkanara (Từ năm 2015)",
+      "sections": [
+        {
+          "heading": "1. Ba tầng pháp lý nhập khẩu thường xuyên bị nhầm lẫn",
+          "id": "tiga-lapisan-impor",
+          "paragraphs": [
+            "Khoản 1 Điều 3 Thông tư Permendag 16/2025 gắn chức năng API vào mã số NIB, tuy nhiên NIB mới chỉ là tầng thứ nhất. Đối với hàng hóa thuộc diện quản lý chuyên ngành (Lartas), nhà nhập khẩu bắt buộc phải có IT/IP/PI (Tầng 2) và Báo cáo giám định (LS) tại nước xuất hàng (Tầng 3) trước khi tàu rời cảng."
+          ]
+        },
+        {
+          "heading": "2. Cạm bẫy giữa API-U và API-P & Quy tắc chuyển đổi một chiều",
+          "id": "jebakan-api-u-vs-api-p",
+          "paragraphs": [
+            "Việc thay đổi trạng thái API trên OSS chỉ đi được một chiều từ API-U (thương mại) sang API-P (sản xuất) và không thể đảo ngược. Hàng hóa nhập khẩu bằng API-P bị cấm đem ra kinh doanh thương mại, và quyền nhập khẩu máy móc đã qua sử dụng (BMTB) chỉ dành cho doanh nghiệp sở hữu API-P."
+          ]
+        },
+        {
+          "heading": "3. Vì sao Giấy phép nhập khẩu được xử lý tại SINSW–INATRADE mà không phải PB-UMKU trên OSS",
+          "id": "orkestrasi-sinsw-inatrade",
+          "paragraphs": [
+            "Theo Điều 135 Nghị định PP 28/2025, giấy phép nhập khẩu và cân đối hàng hóa không thuộc phạm vi PB-UMKU của OSS. Luồng dữ liệu di chuyển từ OSS-RBA (NIB & KSWP hợp lệ) đến SIINas/Bộ Nông nghiệp/KLHK (cấp Pertek), đi vào SINSW/Sinas NK, phát hành PI trên INATRADE và được hệ thống CEISA 4.0 tự động truy xuất khi mở tờ khai hải quan (PIB)."
+          ]
+        },
+        {
+          "heading": "4. Nghĩa vụ báo cáo ngày 15, Nới lỏng LS năm 2026 & Chế tài của Permendag 18/2026",
+          "id": "laporan-tgl-15-relaksasi-ls",
+          "paragraphs": [
+            "Đơn vị sở hữu IT/IP/PI bắt buộc phải nộp báo cáo thực hiện trước ngày 15 của tháng kế tiếp (bao gồm cả trường hợp không phát sinh giao dịch). Thông tư Permendag 18/2026 siết chặt chế tài đình chỉ giấy phép sang các kỳ tiếp theo nếu chậm báo cáo, đồng thời cho phép linh hoạt phát hành LS nếu tàu đã cập cảng trước khi PI hết hiệu lực."
+          ]
+        },
+        {
+          "heading": "5. Kết hợp ưu đãi Hải quan, Tự điều chỉnh (PMK 89/2026) & Tiền kiểm H-5",
+          "id": "fasilitas-koreksi-pra-audit",
+          "paragraphs": [
+            "Doanh nghiệp nên tận dụng cơ chế Khu chế xuất/Kho ngoại quan (Kawasan Berikat), KITE, doanh nghiệp ưu tiên MITA/AEO, quy trình Tự khai báo/Tự nộp bổ sung theo PMK 89/2026 (có hiệu lực từ 09/02/2027), cùng quy trình Tiền kiểm chứng từ H-5 (đối chiếu Invoice, Packing List, B/L, Form E, LS và PI trước khi tàu cập cảng) với sự đồng hành của PT Alkanara Pratama Logistik."
+          ]
+        }
+      ],
+      "slug": "bedah-tuntas-izin-impor-api-pi-insw",
+      "standfirst": "Nắm vững ba tầng pháp lý nhập khẩu, cạm bẫy chuyển đổi một chiều từ API-U sang API-P, 6 nhóm hàng hóa chiến lược cần xin PI bao gồm máy móc cũ (BMTB), nghĩa vụ báo cáo ngày 15 hàng tháng và quy trình Tiền kiểm H-5.",
+      "title": "Phân tích toàn diện Giấy phép Nhập khẩu, API-U vs API-P, Giấy phép nhập khẩu (PI) & Điều phối SINSW–CEISA 4.0"
+    },
+    {
+      "caseStudy": {
+        "result": "Quy trình xác minh trên SIINas và chạy thử dây chuyền hoàn tất đúng tiến độ mà không bị từ chối về quy hoạch hay giữ container tại cảng Tanjung Priok.",
+        "rootCause": "Nhà đầu tư ban đầu dự định thuê một nhà kho cũ nằm ngoài Khu công nghiệp và lầm tưởng rằng mức vốn điều lệ thực góp 2,5 tỷ IDR là đã đủ điều kiện để nhập khẩu máy móc ngay lập tức.",
+        "scenario": "Một tập đoàn sản xuất bao bì nhựa của Trung Quốc rót vốn đầu tư 18 tỷ IDR vào Tây Java, đưa vào 6 máy ép phun nhựa mới cùng 2 kỹ sư lắp đặt.",
+        "solutionSteps": [
+          "Thiết lập vốn điều lệ thực góp 2,5 tỷ IDR với mã KBLI 2025 loại API-P và kế hoạch đầu tư trên 10 tỷ IDR phân bổ vào máy móc và lắp đặt.",
+          "Chuyển hướng sang thuê nhà xưởng xây sẵn bên trong Khu công nghiệp Cikarang/Karawang để thực hiện nhanh báo cáo môi trường RKL-RPL Rinci.",
+          "Nộp hồ sơ xin miễn thuế Masterlist BKPM cho 6 máy mới, thực hiện Tiền kiểm H-5 + Form E, đồng thời xin cấp RPTKA qua OSS cho 2 kỹ sư theo diện thị thực E23."
+        ],
+        "title": "Thiết lập nhà máy bao bì nhựa PT PMA Trung Quốc từ bước công chứng thành lập đến chạy thử dây chuyền"
+      },
+      "comparisonTable": {
+        "caption": "Bản đồ thông số dự án Nhà máy Sản xuất PT PMA năm 2026",
+        "headers": [
+          "Hạng mục dự án",
+          "Quy định / Chỉ số chính thức",
+          "Cổng thông tin & Cơ sở pháp lý"
+        ],
+        "rows": [
+          [
+            "Vốn thực góp so với Tổng mức đầu tư",
+            "Thực góp tối thiểu 2,5 tỷ IDR (duy trì 12 tháng); Tổng đầu tư >10 tỷ IDR/mã KBLI ngoài đất và nhà xưởng",
+            "OSS-RBA & AHU (Permeninves 5/2025 sửa đổi bởi 7/2026)"
+          ],
+          [
+            "Nghĩa vụ vị trí nhà máy",
+            "Bắt buộc đặt trong Khu công nghiệp (KI); hoặc thuộc 9 trường hợp ngoại lệ (tối đa 5 ngày làm việc)",
+            "OSS–SIINas (PP 20/2024 sửa đổi bởi Permenperin 37/2025)"
+          ],
+          [
+            "Chấp thuận quy hoạch sử dụng đất",
+            "Xác nhận RDTR (1 ngày); PKKPR đất liền (25 ngày làm việc, mặc định chấp thuận)",
+            "OSS–Gistaru (PP 28/2025 Điều 225)"
+          ],
+          [
+            "Môi trường & Pertek song song",
+            "RKL-RPL Rinci (trong KI); hoặc UKL-UPL/AMDAL + Pertek song song (19–33 ngày)",
+            "Amdalnet (Permen LH 22/2025 & PP 28/2025)"
+          ],
+          [
+            "Xây dựng & SIINas",
+            "PBG + SLF (chu kỳ 5 năm); Xác minh SIINas tối đa 2 lần sửa đổi, mỗi lần 10 ngày làm việc",
+            "SIMBG & SIINas (Permenperin 37/2025)"
+          ],
+          [
+            "Lao động nước ngoài (TKA)",
+            "RPTKA qua OSS (từ 23/11/2026), phí DKPTKA 100 USD/tháng, e-Visa E23/E28 chuyển sang e-ITAS",
+            "OSS–TKA & Cơ quan Di trú (Luật UU số 27/2026)"
+          ]
+        ]
+      },
+      "executiveBrief": {
+        "directAnswer": "Việc thành lập nhà máy sản xuất PT PMA trong năm 2026 đòi hỏi sự điều phối tuần tự trên tám cổng thông tin chính phủ (AHU, OSS-RBA, Gistaru, Amdalnet, SIMBG, SIINas, SINSW–INATRADE và Molina). Mức vốn điều lệ thực góp của PT PMA đã giảm xuống tối thiểu 2,5 tỷ IDR (duy trì trong 12 tháng), nhưng tổng kế hoạch đầu tư vẫn phải vượt mức 10 tỷ IDR chưa tính tiền đất và nhà xưởng cho mỗi mã KBLI 5 chữ số tại mỗi địa điểm, đồng thời nhà máy bắt buộc phải đặt trong Khu công nghiệp trừ khi đáp ứng 9 điều kiện ngoại lệ.",
+        "keyTakeaways": [
+          "Giấy phép kinh doanh công nghiệp cũ (IUI) đã bị bãi bỏ theo Permenperin 37/2025 và thay thế bằng NIB + Chứng nhận tiêu chuẩn/Giấy phép tích hợp trên SIINas.",
+          "Nhà máy nằm trong Khu công nghiệp chỉ cần lập Báo cáo RKL-RPL Rinci, giúp rút ngắn đáng kể thời gian xin chấp thuận môi trường.",
+          "Việc phê duyệt RPTKA cho chuyên gia nước ngoài được xử lý trực tiếp qua OSS từ ngày 23/11/2026 (mức phí DKPTKA 100 USD/tháng).",
+          "Sau khi đi vào sản xuất, doanh nghiệp bắt buộc phải nộp báo cáo LKPM hàng quý (đồng bộ với hệ thống thuế Coretax) và báo cáo dữ liệu công nghiệp SIINas hàng quý."
+        ]
+      },
+      "faqs": [
+        {
+          "answer": "Vẫn bắt buộc. Thông tư Permeninves 5/2025 sửa đổi bởi 7/2026 chỉ giảm mức vốn điều lệ thực góp ban đầu xuống tối thiểu 2,5 tỷ IDR (giữ trong 12 tháng), trong khi giá trị kế hoạch đầu tư tổng thể vẫn phải đạt trên 10 tỷ IDR cho mỗi mã KBLI 5 chữ số tại một địa điểm, không bao gồm giá trị đất đai và công trình xây dựng.",
+          "question": "Nếu vốn điều lệ thực góp của PT PMA hiện chỉ cần 2,5 tỷ IDR, vậy nhà máy có còn phải cam kết mức đầu tư trên 10 tỷ IDR không?"
+        },
+        {
+          "answer": "Về nguyên tắc là không, trừ trường hợp đáp ứng một trong 9 tiêu chí ngoại lệ tại Điều 16–17 Thông tư Permenperin 37/2025 và được thẩm định qua hệ thống OSS trong thời hạn tối đa 5 ngày làm việc.",
+          "question": "Nhà máy sản xuất mới thành lập có được thuê nhà phố thương mại (ruko) hoặc kho xưởng ngoài Khu công nghiệp không?"
+        },
+        {
+          "answer": "Không. Kể từ khi Permenperin 37/2025 có hiệu lực, giấy phép IUI cũ không còn được cấp mới mà được thay thế bằng NIB + Chứng nhận tiêu chuẩn đã xác minh hoặc Giấy phép thông qua liên thông OSS–SIINas.",
+          "question": "Giấy phép Kinh doanh Công nghiệp (IUI) có còn được cấp cho các nhà máy mới nữa không?"
+        },
+        {
+          "answer": "Từ ngày 23/11/2026, hồ sơ RPTKA được xử lý qua OSS với mức phí DKPTKA 100 USD/vị trí/tháng. Doanh nghiệp nên nộp hồ sơ trước ít nhất 3–4 tuần so với lịch dự kiến máy móc về cảng.",
+          "question": "Thời điểm hợp lý để nộp hồ sơ xin RPTKA cho chuyên gia kỹ thuật nước ngoài sang lắp đặt nhà máy là khi nào?"
+        }
+      ],
+      "layerLabel": "Tầng 3 · Cẩm nang Ngành & Nghiên cứu Tình huống Liên ngành",
+      "macroStats": [
+        {
+          "label": "Vốn thực góp tối thiểu (12 tháng)",
+          "value": "2,5 tỷ IDR"
+        },
+        {
+          "label": "Kế hoạch đầu tư / mã KBLI",
+          "value": ">10 tỷ IDR"
+        },
+        {
+          "label": "Liên thông đa hệ thống",
+          "value": "8 Cổng TT"
+        },
+        {
+          "label": "Phí DKPTKA / Vị trí / Tháng",
+          "value": "100 USD"
+        }
+      ],
+      "nextArticleTitle": "Tầng 1: Phân tích toàn diện Nghị định PP số 28/2025 & Chuyển đổi bắt buộc KBLI 2025",
+      "officialLinksLabels": [
+        "Cổng thông tin OSS-RBA & Masterlist BKPM",
+        "Hệ thống Thông tin Công nghiệp Quốc gia (SIINas)",
+        "Cổng thông tin Amdalnet của Bộ Môi trường (KLH/BPLH)",
+        "Cổng thông tin SIMBG (PBG & SLF)",
+        "Cổng thông tin pháp luật BPK — Thông tư Permenperin số 37/2025"
+      ],
+      "readTime": "18 phút đọc",
+      "relatedSimulationLabel": "Mô phỏng Thiết lập Nhà máy Mới PT PMA (Tháp kiểm soát 5 Giai đoạn)",
+      "reviewer": "Đội ngũ Thiết lập Đầu tư, Công nghiệp & Lao động nước ngoài CV Alkanara (Từ năm 2015)",
+      "sections": [
+        {
+          "heading": "Giai đoạn 1: Cấu trúc Pháp nhân, KBLI 2025 & Hoạch định Nguồn vốn (Tuần 1–3)",
+          "id": "tahap-1-badan-usaha",
+          "paragraphs": [
+            "Công ty PT PMA bắt buộc phải có tối thiểu 2 cổ đông, nghiêm cấm sử dụng cổ đông đứng tên hộ (nominee), và từ ngày 15/06/2026 bắt buộc sử dụng mã ngành KBLI 2025. Doanh nghiệp cần thiết lập NIB ở dạng API-P, đảm bảo vốn thực góp tối thiểu 2,5 tỷ IDR duy trì đủ 12 tháng, đồng thời xây dựng kế hoạch đầu tư trên 10 tỷ IDR cho mỗi mã KBLI ngoài giá trị đất và nhà xưởng."
+          ]
+        },
+        {
+          "heading": "Giai đoạn 2: Sàng lọc Địa điểm, Khu công nghiệp & Quy hoạch KKPR (Tuần 3–6)",
+          "id": "tahap-2-lokasi-kkpr",
+          "paragraphs": [
+            "Nhà máy bắt buộc phải đặt bên trong Khu công nghiệp, trừ khi thỏa mãn 9 tiêu chí ngoại lệ của Permenperin 37/2025 (bao gồm 142 mục mã KBLI tại Phụ lục III). Việc sàng lọc ngoại lệ được thực hiện trước quy trình xin KKPR (1 ngày đối với khu vực có RDTR, 25 ngày làm việc theo cơ chế mặc định chấp thuận đối với PKKPR chưa có RDTR)."
+          ]
+        },
+        {
+          "heading": "Giai đoạn 3: Chấp thuận Môi trường song song (Amdalnet) & Xây dựng (SIMBG) (Tháng 2–5)",
+          "id": "tahap-3-lingkungan-bangunan",
+          "paragraphs": [
+            "Nhà máy trong Khu công nghiệp chỉ cần lập RKL-RPL Rinci. Đối với địa điểm độc lập, các giấy phép kỹ thuật Pertek về nước thải (BMAL), khí thải và đánh giá tác động giao thông (Andalalin) được xử lý song song cùng UKL-UPL/AMDAL — trong khi việc tự lưu trữ chất thải nguy hại B3 chỉ cần Rintek TPS B3. Mọi công trình xây dựng phải có PBG trước khi khởi công và SLF trước khi đi vào vận hành."
+          ]
+        },
+        {
+          "heading": "Giai đoạn 4: Mua sắm Máy móc Nhập khẩu (Masterlist BKPM / BMTB) & Tiền kiểm H-5 (Tháng 3–6)",
+          "id": "tahap-4-pengadaan-mesin",
+          "paragraphs": [
+            "Máy móc mới có thể tận dụng ưu đãi miễn thuế nhập khẩu Masterlist BKPM qua hệ thống OSS, còn máy móc đã qua sử dụng phải tuân thủ lộ trình BMTB (API-P, Pertek, PI và Báo cáo giám định LS tại nước xuất hàng). Toàn bộ các lô máy móc nhập khẩu đều phải trải qua quy trình Tiền kiểm chứng từ H-5."
+          ]
+        },
+        {
+          "heading": "Giai đoạn 5: Xác minh SIINas (Thay thế IUI), Kiểm định K3 & Chuyên gia TKA (Tháng 5–7)",
+          "id": "tahap-5-siinas-k3-tka",
+          "paragraphs": [
+            "Kích hoạt tài khoản SIINas để hoàn tất xác minh Chứng nhận tiêu chuẩn/Giấy phép (giới hạn tối đa 2 lần chỉnh sửa, mỗi lần 10 ngày làm việc), hoàn thành kiểm định an toàn K3 cho thiết bị sản xuất/nồi hơi/xe nâng cùng đơn vị PJK3, đồng thời nộp hồ sơ xin RPTKA cho chuyên gia nước ngoài qua OSS (theo Luật UU 27/2026) để tiến tới cấp e-Visa E23 và e-ITAS."
+          ]
+        },
+        {
+          "heading": "Giai đoạn 6: Tuân thủ Định kỳ Sau khi Đi vào Sản xuất (Từ tháng thứ 7 trở đi)",
+          "id": "tahap-6-kepatuhan-berkelanjutan",
+          "paragraphs": [
+            "Duy trì nghiêm lịch nộp báo cáo LKPM hàng quý (đồng bộ với hệ thống thuế Coretax của DJP), báo cáo dữ liệu công nghiệp trên SIINas hàng quý (10/04, 10/07, 10/10, 10/01), báo cáo RKL-RPL định kỳ 6 tháng, báo cáo lao động WLKP vào tháng 12, và tuân thủ Nghị định bảo vệ dữ liệu cá nhân PP PDP 33/2026 trước ngày 16/01/2027. Nhà máy ngừng hoạt động liên tục 3 năm có nguy cơ bị thu hồi giấy phép (Điều 21 Permenperin 37/2025)."
+          ]
+        }
+      ],
+      "slug": "playbook-mendirikan-pabrik-manufaktur-pt-pma",
+      "standfirst": "Lộ trình đầy đủ gồm sáu giai đoạn thành lập nhà máy PT PMA trên 8 cổng thông tin chính phủ — từ cấu trúc vốn 2,5 tỷ IDR so với >10 tỷ IDR, sàng lọc Khu công nghiệp, Amdalnet, Masterlist, cho đến SIINas & RPTKA qua OSS.",
+      "title": "Cẩm nang Ngành 2026: Hướng dẫn từ A–Z Thành lập Nhà máy Sản xuất PT PMA tại Indonesia từ con số 0 đến Sản xuất Thương mại"
+    }
+  ],
+  "roadmap68": [
+    {
+      "num": 1,
+      "title": "Phân tích toàn diện Nghị định PP số 28/2025 & Lộ trình chuyển đổi bắt buộc KBLI 2025"
+    },
+    {
+      "num": 2,
+      "title": "Bức tranh tổng thể Quản lý Thương mại Xuất–Nhập khẩu, INSW, Sinas NK & CEISA 4.0"
+    },
+    {
+      "num": 3,
+      "title": "Bối cảnh Đầu tư Nước ngoài (PT PMA) & Đồng bộ hóa LKPM–Coretax"
+    },
+    {
+      "num": 4,
+      "title": "Kiến trúc Điều kiện Cơ bản về Quy hoạch (KKPR/KKPRL) & Xây dựng (PBG/SLF)"
+    },
+    {
+      "num": 5,
+      "title": "Cải cách Ngành Công nghiệp hậu Permenperin 37/2025 & Hệ thống SIINas"
+    },
+    {
+      "num": 6,
+      "title": "Hệ thống Tích hợp Chấp thuận Môi trường trên Amdalnet & Quản lý Chất thải B3"
+    },
+    {
+      "num": 7,
+      "title": "Bản đồ Tuân thủ Sản phẩm Tiêu dùng: BPOM, Thiết bị Y tế (Alkes), Halal 2028, SNI & K3L"
+    },
+    {
+      "num": 8,
+      "title": "Quy định Phân phối Thương mại, Đo lường Pháp định & Bảo hộ Sở hữu trí tuệ (HAKI)"
+    },
+    {
+      "num": 9,
+      "title": "Quản trị Kinh tế Số: Hệ thống PSE Komdigi, Viễn thông Postel/DJID & Dữ liệu Địa không gian"
+    },
+    {
+      "num": 10,
+      "title": "Tuân thủ Lao động, Kiểm định An toàn K3 Nhà máy & Di trú Lao động nước ngoài (Luật UU 27/2026)"
+    },
+    {
+      "num": 11,
+      "title": "Cấp phép theo Rủi ro trong Lĩnh vực Tài nguyên Thiên nhiên, Kiểm dịch & Du lịch"
+    },
+    {
+      "num": 12,
+      "title": "Quy định các Ngành Chiến lược: Khai khoáng ESDM, Bức xạ BAPETEN & Logistics Hàng hải"
+    },
+    {
+      "num": 13,
+      "title": "Quản trị các Lĩnh vực Đặc thù: Cơ sở Đào tạo nghề (LPK), Dịch vụ Bảo vệ BUJP Polri & Hợp tác xã"
+    },
+    {
+      "num": 14,
+      "title": "Hệ sinh thái Cấp phép ngoài OSS (OJK, BI, Bappebti), Hồ sơ Chuyển giá TP Doc & PP PDP 33/2026"
+    },
+    {
+      "num": 15,
+      "title": "Cơ chế Mặc định chấp thuận (Fiktif Positif) & Thời hạn SLA Cấp phép theo PP 28/2025"
+    },
+    {
+      "num": 16,
+      "title": "Cơ chế Giám sát & Chế tài Xử phạt Hành chính tại Điều 355"
+    },
+    {
+      "num": 17,
+      "title": "API-U vs API-P, Giấy phép Nhập khẩu (PI) & Nghĩa vụ Báo cáo ngày 15 theo Permendag 18/2026"
+    },
+    {
+      "num": 18,
+      "title": "Giấy phép Nhập khẩu (PI) Lâm sản, Dệt may (TPT), Sắt thép, Rau quả & Lốp xe"
+    },
+    {
+      "num": 19,
+      "title": "Nhập khẩu Máy móc Đã qua sử dụng (BMTB) theo Permendag 24/2025 sửa đổi 23/2026"
+    },
+    {
+      "num": 20,
+      "title": "Hệ thống Cân đối Hàng hóa Quốc gia (Sinas NK) & Hạn ngạch Hàng năm"
+    },
+    {
+      "num": 21,
+      "title": "Ưu đãi Hải quan Tài khóa (Khu chế xuất Kawasan Berikat, Kho ngoại quan PLB, Miễn hoàn thuế KITE)"
+    },
+    {
+      "num": 22,
+      "title": "Ưu đãi Phi tài khóa (MITA & AEO) và Cơ chế Tự điều chỉnh theo PMK 89/2026"
+    },
+    {
+      "num": 23,
+      "title": "Xác định trước mã HS (PKSI), Chứng nhận xuất xứ điện tử e-SKA/COO & Chiến lược Tiền kiểm H-5"
+    },
+    {
+      "num": 24,
+      "title": "Tách bạch Vốn thực góp 2,5 tỷ IDR với Tổng mức Đầu tư >10 tỷ IDR của PT PMA"
+    },
+    {
+      "num": 25,
+      "title": "Ưu đãi Miễn thuế Nhập khẩu Máy móc (Masterlist BKPM)"
+    },
+    {
+      "num": 26,
+      "title": "So sánh Văn phòng đại diện KPPA với Công ty PT PMA & Nghĩa vụ Kiểm toán Báo cáo Tài chính"
+    },
+    {
+      "num": 27,
+      "title": "Xác nhận Quy hoạch Chi tiết RDTR so với PKKPR Đất liền & KKPRL Vùng biển"
+    },
+    {
+      "num": 28,
+      "title": "Giấy phép PBG & SLF trên SIMBG cùng Ngoại lệ cho Bên thuê Tòa nhà dùng chung tại Điều 13"
+    },
+    {
+      "num": 29,
+      "title": "Chứng chỉ Năng lực Xây dựng SBUJK, Chứng chỉ Hành nghề Chuyên gia SKK & Nhà thầu nước ngoài BUJKA"
+    },
+    {
+      "num": 30,
+      "title": "Bãi bỏ Giấy phép IUI cũ & Quy trình Xác minh Chứng nhận Tiêu chuẩn trên SIINas"
+    },
+    {
+      "num": 31,
+      "title": "9 Trường hợp Ngoại lệ Đặt nhà máy ngoài Khu công nghiệp (SKPBKI & Phụ lục III)"
+    },
+    {
+      "num": 32,
+      "title": "Chứng nhận Tỷ lệ Nội địa hóa TKDN theo Permenperin 35/2025 & Luồng Tự kê khai (Self-Declare)"
+    },
+    {
+      "num": 33,
+      "title": "Phân loại Hồ sơ Môi trường AMDAL, UKL-UPL, SPPL & RKL-RPL Rinci"
+    },
+    {
+      "num": 34,
+      "title": "Xử lý Song song 4 Loại Giấy phép Kỹ thuật Môi trường (Pertek) & Cấp Giấy chứng nhận SLO"
+    },
+    {
+      "num": 35,
+      "title": "Yêu cầu Kỹ thuật Kho lưu trữ Chất thải Nguy hại (Rintek TPS B3) so với Giấy phép Xử lý B3 (Pertek B3)"
+    },
+    {
+      "num": 36,
+      "title": "Đăng ký Thực phẩm Chế biến (MD/ML) & Mỹ phẩm BPOM theo Biểu phí PP 15/2026"
+    },
+    {
+      "num": 37,
+      "title": "Số lưu hành Thiết bị Y tế (Alkes) Bộ Y tế & Chứng nhận Cơ sở Đủ điều kiện CDAKB/CPAKB"
+    },
+    {
+      "num": 38,
+      "title": "Lộ trình Bắt buộc Chứng nhận Halal BPJPH theo PP 40/2026 đến tháng 10/2028"
+    },
+    {
+      "num": 39,
+      "title": "132 Sản phẩm Bắt buộc SPPT SNI/NPB & 42 Mặt hàng K3L theo Permendag 33/2025"
+    },
+    {
+      "num": 40,
+      "title": "Giấy phép Nhà phân phối (STP), Nhượng quyền Thương mại (STPW) & Đăng ký Kho hàng (TDG)"
+    },
+    {
+      "num": 41,
+      "title": "Văn phòng Đại diện Thương mại Nước ngoài (KP3A & SIUP3A Thương mại điện tử PMSE)"
+    },
+    {
+      "num": 42,
+      "title": "Đăng ký Nhãn hiệu tại DJKI (Nguyên tắc Nộp đơn đầu tiên First-to-File) & Biểu phí Mới PP 30/2026"
+    },
+    {
+      "num": 43,
+      "title": "Đăng ký Nhà cung cấp Hệ thống Điện tử Tư nhân (PSE) tại Komdigi & Phòng ngừa Chặn truy cập"
+    },
+    {
+      "num": 44,
+      "title": "Chứng nhận Hợp quy Thiết bị Không dây Postel/DJID & Nhãn mã QR"
+    },
+    {
+      "num": 45,
+      "title": "Giấy phép Cung cấp Dịch vụ Viễn thông & Thông tin Địa không gian"
+    },
+    {
+      "num": 46,
+      "title": "Phê duyệt Kế hoạch Sử dụng Lao động Nước ngoài RPTKA qua OSS hậu Luật UU 27/2026 & Phí DKPTKA"
+    },
+    {
+      "num": 47,
+      "title": "Quy trình cấp Thị thực Điện tử e-Visa E23/E28 đến Thẻ tạm trú e-ITAS"
+    },
+    {
+      "num": 48,
+      "title": "Báo cáo Lao động Bắt buộc (WLKP) & Giấy chứng nhận Đủ điều kiện An toàn K3 cho Thiết bị hạng nặng/Nhà máy"
+    },
+    {
+      "num": 49,
+      "title": "Giấy phép Lưu hành Phân bón & Thuốc bảo vệ thực vật (PP 7/2026) cùng Quy trình Kiểm dịch Barantin"
+    },
+    {
+      "num": 50,
+      "title": "Cấp phép Khai thác Không gian Biển P3K & Giấy phép Kinh doanh Lâm nghiệp PBPH"
+    },
+    {
+      "num": 51,
+      "title": "Chứng nhận Tiêu chuẩn Kinh doanh Du lịch theo Thông tư Permenpar 6/2025"
+    },
+    {
+      "num": 52,
+      "title": "Giấy phép Khai thác Khoáng sản IUP & Giấy phép Dịch vụ Khai khoáng IUJP (PP 39/2025 & Permen ESDM 7/2026)"
+    },
+    {
+      "num": 53,
+      "title": "Giấy phép Sử dụng Nguồn Bức xạ BAPETEN trong Y tế & Công nghiệp"
+    },
+    {
+      "num": 54,
+      "title": "Giấy phép Giao nhận Vận tải SIUJPT (KBLI 52311), Vận tải Biển SIUPAL (GT 175) & Vận chuyển Hàng B3 trên SPIONAM"
+    },
+    {
+      "num": 55,
+      "title": "Thành lập Cơ sở Đào tạo nghề LPK (KBLI 78421) vs LKP & Chứng nhận Mã định danh VIN Kemnaker"
+    },
+    {
+      "num": 56,
+      "title": "Giấy phép Hoạt động Dịch vụ Bảo vệ SIO BUJP (KBLI 80110 – BOS Polri) & Hợp tác xã Khép kín vs Mở rộng"
+    },
+    {
+      "num": 57,
+      "title": "Cơ chế Thử nghiệm SPRINT OJK, Gói Dịch vụ Thanh toán PJP Ngân hàng Indonesia (PBI 10/2025) & Kho Biên lai SRG Bappebti"
+    },
+    {
+      "num": 58,
+      "title": "Hồ sơ Giao dịch Liên kết (TP Doc theo PMK 172/2023) & Tuân thủ Nghị định Bảo vệ Dữ liệu Cá nhân PP PDP 33/2026 trước tháng 01/2027"
+    },
+    {
+      "num": 59,
+      "title": "Cẩm nang Sản xuất PMA: Thành lập Nhà máy Mới PT PMA từ con số 0 đến Sản xuất Thương mại"
+    },
+    {
+      "num": 60,
+      "title": "Cẩm nang Nhập khẩu & Chuỗi cung ứng: Lộ trình Nhập khẩu Thương mại Trung Quốc–Indonesia Chống phạt Demurrage"
+    },
+    {
+      "num": 61,
+      "title": "Cẩm nang FMCG & F&B Nước ngoài: Xuất khẩu Thực phẩm, Đồ uống & Mỹ phẩm vào Indonesia"
+    },
+    {
+      "num": 62,
+      "title": "Cẩm nang Thiết bị Y tế: Thành lập Nhà phân phối Thiết bị Y tế PT PMA & Đăng ký Sản phẩm Bệnh viện"
+    },
+    {
+      "num": 63,
+      "title": "Cẩm nang Công nghệ & SaaS: Mở rộng Nền tảng Số Nước ngoài (PSE, Bảo vệ Dữ liệu PDP & Thuế Kỹ thuật số)"
+    },
+    {
+      "num": 64,
+      "title": "Cẩm nang Xây dựng & EPC: Năng lực BUJKA, SBUJK, Chuyên gia Nước ngoài & Nhập khẩu Thiết bị Dự án"
+    },
+    {
+      "num": 65,
+      "title": "Cẩm nang Logistics & Hàng hải: Thành lập Công ty Giao nhận (SIUJPT) & Vận tải Biển (SIUPAL)"
+    },
+    {
+      "num": 66,
+      "title": "Cẩm nang Du lịch & Bất động sản: Phát triển Khu nghỉ dưỡng & Khách sạn PT PMA tại Vùng ven biển/P3K"
+    },
+    {
+      "num": 67,
+      "title": "Cẩm nang Khai khoáng & Năng lượng: Nhà thầu Dịch vụ Khai khoáng (IUJP) & Tuân thủ Môi trường/Chất thải B3"
+    },
+    {
+      "num": 68,
+      "title": "Cẩm nang Fintech & Thanh toán: Cấu trúc Giấy phép tại OJK SPRINT & Nhà cung cấp Dịch vụ Thanh toán PJP Ngân hàng Indonesia"
+    }
+  ]
+}

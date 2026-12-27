@@ -1,5 +1,6 @@
 ---
-import { SIMULATIONS, type SimulationScenario } from '@/data/simulations';
+import { type SimulationScenario } from '@/data/simulations';
+import { getLocalizedSimulations } from '@/lib/localized-data';
 import { localizedPath, type Locale } from '@/lib/i18n';
 import { UI_LABELS } from '@/data/ui-labels';
 
@@ -10,6 +11,7 @@ interface Props {
 
 const { locale, scenario } = Astro.props;
 const ui = UI_LABELS[locale];
+const allScenarios = getLocalizedSimulations(locale);
 ---
 
 <div class="sim-shell" id="bento-simulator" data-total-steps={scenario.steps.length}>
@@ -34,7 +36,7 @@ const ui = UI_LABELS[locale];
     <p class="sim-header__summary">{scenario.focusSummary}</p>
 
     <div class="scenario-switcher" aria-label="Scenario Switcher">
-      {SIMULATIONS.map((item) => (
+      {allScenarios.map((item) => (
         <a
           href={localizedPath(locale, `/simulasi/${item.slug}/`)}
           class:list={['switcher-chip', { 'is-active': item.slug === scenario.slug }]}

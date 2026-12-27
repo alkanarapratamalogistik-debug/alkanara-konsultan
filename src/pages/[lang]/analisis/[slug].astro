@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleEditorialView from '@/components/ArticleEditorialView.astro';
-import { ARTICLES, getArticleBySlug } from '@/data/articles';
+import { ARTICLES } from '@/data/articles';
+import { getLocalizedArticles, getLocalizedArticleBySlug } from '@/lib/localized-data';
 import { LOCALE_META, SUPPORTED_LOCALES, isValidLocale, type Locale } from '@/lib/i18n';
 
 export const prerender = true;
@@ -16,7 +17,7 @@ export function getStaticPaths() {
 
 const { lang, slug } = Astro.params;
 const locale: Locale = isValidLocale(lang) ? lang : 'id';
-const article = getArticleBySlug(slug || '') || ARTICLES[0];
+const article = getLocalizedArticleBySlug(locale, slug || '') || getLocalizedArticles(locale)[0];
 const meta = LOCALE_META[locale];
 
 const articleSchema = {

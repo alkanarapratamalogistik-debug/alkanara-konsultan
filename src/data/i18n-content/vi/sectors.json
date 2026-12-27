@@ -1,0 +1,158 @@
+[
+  {
+    "id": "kelautan-perikanan",
+    "legalBasis": "Nghị định PP 28/2025 (15 Lĩnh vực chính)",
+    "name": "1. Biển và Thủy sản",
+    "notes": "Khu vực P3K (đảo nhỏ và ven biển), Phê duyệt phù hợp hoạt động sử dụng không gian biển KKPRL (SLA 31 ngày theo cơ chế mặc nhiên chấp thuận), Giấy phép SIUP/SIPI."
+  },
+  {
+    "id": "pertanian",
+    "legalBasis": "Nghị định PP 28/2025 • PP 7/2026",
+    "name": "2. Nông nghiệp",
+    "notes": "Giấy phép lưu hành phân bón & thuốc bảo vệ thực vật, kiểm dịch thực vật & thực phẩm tươi nguồn gốc thực vật PSAT (AROPT/Thông báo trước Prior Notice)."
+  },
+  {
+    "id": "kehutanan",
+    "legalBasis": "Nghị định PP 28/2025",
+    "name": "3. Lâm nghiệp",
+    "notes": "Giấy phép kinh doanh sử dụng rừng (PBPH), hệ thống xác minh tính hợp pháp gỗ (SVLK) và Chấp thuận nhập khẩu (PI) lâm sản."
+  },
+  {
+    "id": "esdm",
+    "legalBasis": "Nghị định PP 28/2025 • PP 39/2025",
+    "name": "4. Năng lượng và Tài nguyên Khoáng sản (ESDM)",
+    "notes": "Giấy phép khai thác khoáng sản (IUP), giấy phép dịch vụ khai mỏ (IUJP) và giấy phép dịch vụ hỗ trợ điện lực (IUJPTL)."
+  },
+  {
+    "id": "ketenaganukliran",
+    "legalBasis": "Nghị định PP 28/2025",
+    "name": "5. Năng lượng Hạt nhân",
+    "notes": "Giấy phép sử dụng nguồn bức xạ trong y tế/kiểm tra không phá hủy (NDT) công nghiệp & chứng nhận Nhân viên an toàn bức xạ (PPR)."
+  },
+  {
+    "id": "perindustrian",
+    "legalBasis": "Nghị định PP 28/2025 • Thông tư Bộ Công nghiệp (Permenperin) 37/2025",
+    "name": "6. Công nghiệp",
+    "notes": "Thay thế giấy phép công nghiệp IUI cũ, tài khoản & báo cáo hệ thống SIINas, miễn trừ tại Khu công nghiệp, tỷ lệ nội địa hóa (TKDN)."
+  },
+  {
+    "id": "perdagangan-metrologi",
+    "legalBasis": "Nghị định PP 28/2025 • Thông tư Bộ Thương mại (Permendag) 33/2025",
+    "name": "7. Thương mại & Đo lường Pháp định",
+    "notes": "Giấy đăng ký nhà phân phối (STP), Giấy đăng ký nhượng quyền thương mại (STPW), Giấy đăng ký kho bãi (TDG), giấy phép SIUP3A/văn phòng đại diện KP3A, kiểm định/tái kiểm định đo lường, Chấp thuận nhập khẩu/xuất khẩu (PI/PE)."
+  },
+  {
+    "id": "pupr",
+    "legalBasis": "Nghị định PP 28/2025 Điều 13",
+    "name": "8. Công trình Công cộng & Nhà ở Dân cư",
+    "notes": "Phê duyệt phù hợp quy hoạch sử dụng đất (KKPR), Giấy phép xây dựng (PBG), Chứng nhận công trình đủ điều kiện vận hành (SLF), Chứng chỉ năng lực tổ chức xây dựng (SBUJK), Chứng chỉ hành nghề xây dựng (SKK) và văn phòng đại diện nhà thầu nước ngoài (BUJKA)."
+  },
+  {
+    "id": "transportasi",
+    "legalBasis": "Nghị định PP 28/2025 • Thông tư Bộ Giao thông Vận tải (Permenhub) PM 1/2026",
+    "name": "9. Giao thông Vận tải",
+    "notes": "Giấy phép kinh doanh dịch vụ giao nhận vận tải (SIUJPT - KBLI 52311), Giấy phép vận tải biển (SIUPAL - từ 175 GT), vận chuyển hàng nguy hiểm độc hại (B3), Đánh giá tác động giao thông (Andalalin), Bến cảng chuyên dùng (Tersus)."
+  },
+  {
+    "id": "kesehatan",
+    "legalBasis": "Nghị định PP 28/2025",
+    "name": "10. Y tế",
+    "notes": "Bệnh viện, Phòng khám, giấy phép lưu hành Thiết bị y tế (Alkes) & Chế phẩm gia dụng y tế (PKRT), chứng nhận cơ sở đạt chuẩn phân phối/sản xuất thiết bị y tế (CDAKB/CPAKB)."
+  },
+  {
+    "id": "obat-makanan",
+    "legalBasis": "Nghị định PP 28/2025 • PP 15/2026 • PP 40/2026",
+    "name": "11. Dược phẩm và Thực phẩm",
+    "notes": "Đăng ký lưu hành BPOM (mã MD/ML), công bố mỹ phẩm/thực phẩm bổ sung, Giấy xác nhận nhập khẩu/xuất khẩu (SKI/SKE), chứng nhận Halal BPJPH."
+  },
+  {
+    "id": "pendidikan-kebudayaan",
+    "legalBasis": "Nghị định PP 28/2025",
+    "name": "12. Giáo dục và Văn hóa",
+    "notes": "Cơ sở Đào tạo Nghề (LPK mã KBLI 78421 / mã số VIN) và Cơ sở giáo dục kỹ năng phi chính quy (LKP)."
+  },
+  {
+    "id": "pariwisata",
+    "legalBasis": "Nghị định PP 28/2025 • Thông tư Bộ Du lịch (Permenpar) 6/2025",
+    "name": "13. Du lịch",
+    "notes": "Khách sạn, biệt thự nghỉ dưỡng, nhà hàng và công ty lữ hành (KBLI 79110) kèm chứng nhận tiêu chuẩn kinh doanh du lịch (LSUP)."
+  },
+  {
+    "id": "keagamaan",
+    "legalBasis": "Nghị định PP 28/2025",
+    "name": "14. Tôn giáo (Tổ chức Hành hương Tôn giáo)",
+    "notes": "Đơn vị tổ chức hành hương Umrah (PPIU)/Hành hương Hajj đặc biệt (PIHK) được xếp vào danh mục 15 lĩnh vực chính theo Nghị định PP 28/2025 qua hệ thống OSS-RBA."
+  },
+  {
+    "id": "postel-pse",
+    "legalBasis": "Nghị định PP 28/2025 • Thông tư Bộ Truyền thông và Kỹ thuật số (Permenkomdigi) 15/2025",
+    "name": "15. Bưu chính, Viễn thông, Phát thanh Truyền hình & Hệ thống Điện tử",
+    "notes": "Giấy chứng nhận đăng ký Nhà cung cấp Hệ thống Điện tử khu vực tư nhân (TDPSE), chứng nhận hợp quy thiết bị vô tuyến Postel/DJID & Nhãn mã QR, Nhà cung cấp dịch vụ Internet (ISP)."
+  },
+  {
+    "id": "penanaman-modal",
+    "legalBasis": "Nghị định PP 28/2025 Khoản 2 Điều 5 • Thông tư Bộ Đầu tư (Permeninves) 5/2025",
+    "name": "16. Đầu tư",
+    "notes": "Công ty có vốn đầu tư nước ngoài PT PMA (vốn điều lệ thực góp 2,5 tỷ IDR so với tổng vốn đầu tư >10 tỷ IDR), Văn phòng đại diện KPPA, Danh mục miễn thuế nhập khẩu máy móc thiết bị (Masterlist), Báo cáo hoạt động đầu tư định kỳ (LKPM)."
+  },
+  {
+    "id": "lingkungan-hidup",
+    "legalBasis": "Nghị định PP 28/2025 Khoản 2 Điều 5",
+    "name": "17. Môi trường",
+    "notes": "Cam kết bảo vệ môi trường (SPPL), Kế hoạch quản lý/giám sát môi trường (UKL-UPL/PKPLH), Đánh giá tác động môi trường (AMDAL/SKKL), Kế hoạch RKL-RPL chi tiết, Phê duyệt kỹ thuật (Pertek) song song & Chi tiết kỹ thuật chất thải nguy hại (Rintek B3)."
+  },
+  {
+    "id": "ketenagakerjaan",
+    "legalBasis": "Nghị định PP 28/2025 Khoản 2 Điều 5 • Luật (UU) 27/2026",
+    "name": "18. Lao động",
+    "notes": "Báo cáo tình hình sử dụng lao động bắt buộc (WLKP), Nội quy lao động công ty, Tổ chức dịch vụ việc làm tư nhân (LPTKS), Kiểm định an toàn vệ sinh lao động (K3) thiết bị hạng nặng, Kế hoạch sử dụng lao động nước ngoài (RPTKA) & Thẻ tạm trú điện tử (e-ITAS)."
+  },
+  {
+    "id": "pertahanan-keamanan",
+    "legalBasis": "Nghị định PP 28/2025 Khoản 2 Điều 5",
+    "name": "19. Quốc phòng và An ninh",
+    "notes": "Giấy phép hoạt động (SIO) Doanh nghiệp dịch vụ bảo vệ (BUJP mã KBLI 80110) & công nghiệp quốc phòng."
+  },
+  {
+    "id": "perkoperasian",
+    "legalBasis": "Nghị định PP 28/2025 Khoản 2 Điều 5 • Thông tư Bộ Hợp tác xã (Permenkop) 4/2025",
+    "name": "20. Hợp tác xã",
+    "notes": "Phân tách Hợp tác xã hoạt động khép kín nội bộ (Close Loop qua OSS) và Hợp tác xã hoạt động mở (Open Loop do Cơ quan Dịch vụ Tài chính OJK cấp phép)."
+  },
+  {
+    "id": "ekonomi-kreatif",
+    "legalBasis": "Nghị định PP 28/2025 Khoản 2 Điều 5",
+    "name": "21. Kinh tế Sáng tạo",
+    "notes": "Các phân ngành sáng tạo, Sở hữu trí tuệ (HAKI) về Nhãn hiệu/Sáng chế/Quyền tác giả (Nghị định PP 30/2026)."
+  },
+  {
+    "id": "informasi-geospasial",
+    "legalBasis": "Nghị định PP 28/2025 Khoản 2 Điều 5",
+    "name": "22. Thông tin Địa không gian",
+    "notes": "Cung cấp dịch vụ thông tin địa không gian và khảo sát đo đạc lập bản đồ."
+  },
+  {
+    "id": "ojk-keuangan",
+    "legalBasis": "Luật Phát triển và Củng cố Khu vực Tài chính (UU P2SK) • Ngoài hệ thống OSS",
+    "name": "23. Lĩnh vực Tài chính, Fintech & Bảo hiểm (OJK)",
+    "notes": "Giấy phép hoạt động dịch vụ tài chính, cho vay ngang hàng fintech P2P, bảo hiểm và hợp tác xã hoạt động mở (open loop)."
+  },
+  {
+    "id": "bi-sistem-pembayaran",
+    "legalBasis": "Quy định Ngân hàng Trung ương Indonesia (PBI) số 10/2025 • Ngoài hệ thống OSS",
+    "name": "24. Hệ thống Thanh toán & Ngoại hối (Ngân hàng Trung ương Indonesia)",
+    "notes": "Đơn vị Cung ứng Dịch vụ Thanh toán (PJP) Gói hoạt động 1A, 1B, 2, 3 & Đơn vị Vận hành Hạ tầng Hệ thống Thanh toán (PIP)."
+  },
+  {
+    "id": "bappebti-berjangka",
+    "legalBasis": "Quy định Cơ quan Quản lý Giao dịch Hàng hóa Kỳ hạn (Perbappebti) số 2/2026 • Ngoài hệ thống OSS",
+    "name": "25. Giao dịch Hàng hóa Kỳ hạn (Bappebti)",
+    "notes": "Công ty môi giới, sở giao dịch, tổ chức thanh toán bù trừ hàng hóa kỳ hạn và tài sản hàng hóa."
+  },
+  {
+    "id": "bappebti-srg",
+    "legalBasis": "Quy định Cơ quan Quản lý Giao dịch Hàng hóa Kỳ hạn (Perbappebti) số 2/2026 • Ngoài hệ thống OSS",
+    "name": "26. Hệ thống Chứng từ Kho & Sàn Đấu giá Hàng hóa (Bappebti)",
+    "notes": "Đơn vị quản lý kho chứng từ kho (SRG), tổ chức đánh giá sự phù hợp và sàn đấu giá hàng hóa."
+  }
+]
