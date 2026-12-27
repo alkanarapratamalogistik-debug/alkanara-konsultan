@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EditableMediaSlot from '@/components/EditableMediaSlot.astro';
 import DarkBand from '@/components/DarkBand.astro';
-import { localizedPath, type Locale } from '@/lib/i18n';
+import { LOCALE_META, SUPPORTED_LOCALES, localizedPath, type Locale } from '@/lib/i18n';
 import { TRANSLATIONS } from '@/data/translations';
 
 interface Props {
@@ -44,6 +44,23 @@ const t = TRANSLATIONS[locale];
             <span class="amber-dot" aria-hidden="true"></span>
             <span>{t.hero.ctaSecondary}</span>
           </a>
+        </div>
+      </div>
+
+      <!-- Explicit 9-Language Flag Strip -->
+      <div class="lang-bar" aria-label="Choose Your Language">
+        <span class="lang-bar__label">Choose Your Language:</span>
+        <div class="lang-bar__flags">
+          {SUPPORTED_LOCALES.map((code) => (
+            <a
+              href={localizedPath(code, '/')}
+              class:list={['lang-flag-pill', { 'is-active': code === locale }]}
+              hreflang={LOCALE_META[code].hreflang}
+            >
+              <span class="lang-flag-pill__flag" aria-hidden="true">{LOCALE_META[code].flag}</span>
+              <span class="lang-flag-pill__name">{LOCALE_META[code].nativeLabel}</span>
+            </a>
+          ))}
         </div>
       </div>
 
@@ -248,6 +265,65 @@ const t = TRANSLATIONS[locale];
     justify-content: center;
     gap: 0.875rem;
     margin-top: 0.65rem;
+  }
+
+  .lang-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem 1rem;
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-hairline);
+    border-radius: var(--radius-bento);
+    padding: 0.85rem 1.25rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .lang-bar__label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+    white-space: nowrap;
+  }
+
+  .lang-bar__flags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .lang-flag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.78rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-hairline);
+    background-color: var(--color-bg-primary);
+    color: var(--color-ink-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .lang-flag-pill:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-ink-primary);
+  }
+
+  .lang-flag-pill.is-active {
+    background-color: var(--color-ink-primary);
+    border-color: var(--color-ink-primary);
+    color: var(--color-ink-inverse);
+  }
+
+  .lang-flag-pill__flag {
+    font-size: 1rem;
+    line-height: 1;
   }
 
   .hero-bento {
