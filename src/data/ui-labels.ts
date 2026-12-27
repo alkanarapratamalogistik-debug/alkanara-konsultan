@@ -5,6 +5,12 @@ export interface UiLabels {
   navAnalysis: string;
   heroSimLink: string;
   pillarCta: string;
+  homeAllServices: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    segmentsLabel: string;
+  };
   footer: {
     sinceBadge: string;
     fourNosBadge: string;
@@ -158,6 +164,12 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
     navAnalysis: 'Analisis',
     heroSimLink: "Atau coba Simulasi Alur Izin Mandiri",
     pillarCta: "Lihat Cakupan Jasa & Dokumen",
+    homeAllServices: {
+      badge: "Cakupan Lengkap • 14 Klaster Jasa (00–13)",
+      title: "Seluruh Jasa Pengurusan Dokumen Perizinan yang Kami Tangani.",
+      subtitle: "Selain 4 layanan prioritas di atas, tim CV Alkanara mendampingi penyusunan berkas dan pengurusan izin resmi untuk seluruh 14 klaster regulasi berikut. Klik klaster untuk melihat cakupan dokumen.",
+      segmentsLabel: "Mewakili Seluruh 22 Sektor PP 28/2025 & 4 Sektor Non-OSS (Klik Sektor):",
+    },
     footer: {
       sinceBadge: 'Sejak April 2015',
       fourNosBadge: "4 No's Policy",
@@ -309,6 +321,12 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
     navAnalysis: 'Analysis',
     heroSimLink: "Or try the Self-Serve Permit Simulator",
     pillarCta: "View Service Scope & Documents",
+    homeAllServices: {
+      badge: "Full Scope • All 14 Service Clusters (00–13)",
+      title: "Every Business Licensing & Permit Service We Handle.",
+      subtitle: "Beyond the 4 priority pillars above, CV Alkanara prepares dossiers and manages official filings across all 14 regulatory clusters below. Click any cluster to view deliverables.",
+      segmentsLabel: "Covering All 22 PP 28/2025 Sectors & 4 Non-OSS Sectors (Click Sector):",
+    },
     footer: {
       sinceBadge: 'Since April 2015',
       fourNosBadge: "4 No's Policy",
@@ -460,6 +478,12 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
     navAnalysis: '深度分析',
     heroSimLink: "或先体验自助许可流程模拟器",
     pillarCta: "查看代办范围与文件清单",
+    homeAllServices: {
+      badge: "全范围覆盖 • 14 大许可代办集群 (00–13)",
+      title: "我们承接的全部企业证照与许可代办服务。",
+      subtitle: "除上述 4 项核心优先业务外，CV Alkanara 团队全面承接以下全部 14 个监管集群的文件编制与官方申报代办。点击任意集群查看具体办理清单。",
+      segmentsLabel: "全面覆盖 22 个 PP 28/2025 行业及 4 个非 OSS 金融行业（点击行业）：",
+    },
     footer: {
       sinceBadge: '始于 2015年4月',
       fourNosBadge: '四不反腐准则',
@@ -611,6 +635,12 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
     navAnalysis: 'التحليلات',
     heroSimLink: "أو جرّب محاكي مسار التراخيص الذاتي",
     pillarCta: "عرض نطاق الخدمة والمستندات",
+    homeAllServices: {
+      badge: "نطاق شامل • جميع المجموعات التنظيمية الـ 14 (00–13)",
+      title: "جميع خدمات إعداد وتخليص التراخيص التي نتولاها.",
+      subtitle: "بالإضافة إلى الركائز الأربع ذات الأولوية أعلاه، يتولى فريق CV Alkanara إعداد الملفات واستخراج التراخيص الرسمية عبر جميع المجموعات الـ 14 التالية. انقر على أي مجموعة لعرض التفاصيل.",
+      segmentsLabel: "تغطية جميع القطاعات الـ 22 في PP 28/2025 والقطاعات الـ 4 خارج OSS (انقر على القطاع):",
+    },
     footer: {
       sinceBadge: 'منذ أبريل 2015',
       fourNosBadge: 'سياسة اللاءات الأربع',
@@ -762,6 +792,12 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
     navAnalysis: '規制分析',
     heroSimLink: "セルフ許認可シミュレーターを試す",
     pillarCta: "代行範囲と必要書類を見る",
+    homeAllServices: {
+      badge: "全対応範囲 • 全14許認可クラスター (00–13)",
+      title: "当社が対応する全事業許認可・書類作成代行サービス。",
+      subtitle: "上記の主要4分野に加え、CV Alkanaraは以下14クラスターすべての申請書類作成から許認可取得まで一貫代行します。各クラスターをクリックして詳細をご確認ください。",
+      segmentsLabel: "PP 28/2025 全22業種および非OSS 4業種を完全網羅（業種をクリック）：",
+    },
     footer: {
       sinceBadge: '2015年4月設立',
       fourNosBadge: '4 No’s 腐敗防止方針',
@@ -913,6 +949,12 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
     navAnalysis: '규제 분석',
     heroSimLink: "또는 셀프 인허가 시뮬레이터 체험하기",
     pillarCta: "대행 범위 및 구비서류 보기",
+    homeAllServices: {
+      badge: "전체 서비스 범위 • 14개 인허가 클러스터 (00–13)",
+      title: "당사가 전담 대행하는 모든 사업 인허가 및 서류 작성 서비스.",
+      subtitle: "위 4대 핵심 분야 외에도 CV Alkanara는 아래 14개 규제 클러스터 전체의 서류 작성 및 공식 허가 접수를 대행합니다. 클러스터를 클릭하여 상세 범위를 확인하세요.",
+      segmentsLabel: "PP 28/2025 22개 업종 및 비OSS 4개 업종 전체 지원 (업종 클릭):",
+    },
     footer: {
       sinceBadge: '2015년 4월 설립',
       fourNosBadge: '4 No’s 반부패 정책',
@@ -1064,6 +1106,12 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
     navAnalysis: 'Phân tích',
     heroSimLink: "Hoặc thử Công cụ Mô phỏng Quy trình Giấy phép",
     pillarCta: "Xem Phạm vi Dịch vụ & Hồ sơ",
+    homeAllServices: {
+      badge: "Phạm vi Đầy đủ • Tất cả 14 Cụm Dịch vụ (00–13)",
+      title: "Toàn bộ Dịch vụ Soạn hồ sơ & Xin cấp Giấy phép Chúng tôi Thực hiện.",
+      subtitle: "Ngoài 4 trụ cột ưu tiên trên, đội ngũ CV Alkanara trực tiếp soạn thảo hồ sơ và thực hiện thủ tục cấp phép cho toàn bộ 14 cụm quy định dưới đây. Nhấp vào từng cụm để xem chi tiết.",
+      segmentsLabel: "Đại diện Đầy đủ 22 Ngành PP 28/2025 & 4 Ngành Ngoài OSS (Nhấp vào Ngành):",
+    },
     footer: {
       sinceBadge: 'Từ tháng 4/2015',
       fourNosBadge: "Chính sách 4 Không",
@@ -1215,6 +1263,12 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
     navAnalysis: 'Análisis',
     heroSimLink: "O pruebe el Simulador de Permisos",
     pillarCta: "Ver Alcance y Documentos",
+    homeAllServices: {
+      badge: "Alcance Completo • Los 14 Clústeres de Servicio (00–13)",
+      title: "Todos los Servicios de Gestión de Licencias que Realizamos.",
+      subtitle: "Además de los 4 pilares prioritarios anteriores, CV Alkanara prepara expedientes y tramita permisos oficiales en los 14 clústeres regulatorios siguientes. Haga clic en cualquier clúster para ver el detalle.",
+      segmentsLabel: "Cobertura de los 22 Sectores PP 28/2025 y 4 Sectores Fuera de OSS (Clic en Sector):",
+    },
     footer: {
       sinceBadge: 'Desde abril de 2015',
       fourNosBadge: "Política de 4 No's",
@@ -1366,6 +1420,12 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
     navAnalysis: 'Análise',
     heroSimLink: "Ou experimente o Simulador de Licenças",
     pillarCta: "Ver Escopo e Documentos",
+    homeAllServices: {
+      badge: "Escopo Completo • Todos os 14 Clusters de Serviço (00–13)",
+      title: "Todos os Serviços de Licenciamento e Documentação que Executamos.",
+      subtitle: "Além dos 4 pilares prioritários acima, a CV Alkanara elabora dossiês e protocola licenças oficiais em todos os 14 clusters regulatórios abaixo. Clique em qualquer cluster para ver os detalhes.",
+      segmentsLabel: "Cobrindo Todos os 22 Setores PP 28/2025 e 4 Setores Fora do OSS (Clique no Setor):",
+    },
     footer: {
       sinceBadge: 'Desde abril de 2015',
       fourNosBadge: "Política dos 4 Nãos",

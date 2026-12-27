@@ -5,6 +5,7 @@ import DarkBand from '@/components/DarkBand.astro';
 import { LOCALE_META, SUPPORTED_LOCALES, localizedPath, type Locale } from '@/lib/i18n';
 import { TRANSLATIONS } from '@/data/translations';
 import { UI_LABELS } from '@/data/ui-labels';
+import { getLocalizedClusters, getLocalizedSectors } from '@/lib/localized-data';
 
 interface Props {
   locale: Locale;
@@ -13,6 +14,8 @@ interface Props {
 const { locale } = Astro.props;
 const t = TRANSLATIONS[locale];
 const ui = UI_LABELS[locale];
+const allClusters = getLocalizedClusters(locale);
+const allSectors = getLocalizedSectors(locale);
 ---
 
 <BaseLayout locale={locale} title={t.metaTitle} description={t.metaDescription}>
@@ -153,6 +156,46 @@ const ui = UI_LABELS[locale];
     </div>
   </section>
 
+  <!-- Complete 14-Cluster Service Matrix -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill-badge">
+          <span class="amber-dot" aria-hidden="true"></span>
+          <span>{ui.homeAllServices.badge}</span>
+        </span>
+        <h2 class="section-title display-text">{ui.homeAllServices.title}</h2>
+        <p class="section-subtitle">{ui.homeAllServices.subtitle}</p>
+      </div>
+
+      <div class="all-clusters-grid">
+        {allClusters.map((cluster) => (
+          <a
+            href={localizedPath(locale, `/layanan/${cluster.slug}/`)}
+            class="bento-card bento-card--interactive mini-cluster-card"
+          >
+            <div class="mini-cluster-card__top">
+              <span class="mini-cluster-card__code num-tabular">
+                {ui.servicesHub.clusterPrefix} {cluster.code}
+              </span>
+              <span class="mini-cluster-card__tag">{cluster.layerTag}</span>
+            </div>
+            <h3 class="mini-cluster-card__title">{cluster.title[locale]}</h3>
+            <p class="mini-cluster-card__desc">{cluster.shortDesc}</p>
+            <div class="mini-cluster-card__footer">
+              <div class="mini-cluster-card__portals">
+                {cluster.portals.slice(0, 2).map((portal) => (
+                  <span class="portal-tag">{portal}</span>
+                ))}
+              </div>
+              <span class="dir-flip mini-cluster-card__arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Four Sequential Legal Layers (PP 28/2025) -->
   <section class="section section--tinted">
     <div class="container">
@@ -200,6 +243,19 @@ const ui = UI_LABELS[locale];
           </span>
           <h2 class="section-title display-text">{t.ecosystem.title}</h2>
           <p class="section-subtitle">{t.ecosystem.subtitle}</p>
+          <div class="sector-segments-wrap">
+            <p class="sector-segments-label">{ui.homeAllServices.segmentsLabel}</p>
+            <div class="sector-segments-pills">
+              {allSectors.map((sector) => (
+                <a
+                  href={localizedPath(locale, `/layanan/${sector.clusterSlug}/`)}
+                  class="sector-seg-pill"
+                >
+                  <span>{sector.name}</span>
+                </a>
+              ))}
+            </div>
+          </div>
           <div class="ecosystem-bento__actions">
             <a href={localizedPath(locale, '/direktori-sektor/')} class="btn btn--primary">
               <span>{t.ecosystem.cta}</span>
@@ -571,6 +627,126 @@ const ui = UI_LABELS[locale];
     margin-top: 0.5rem;
   }
 
+  .all-clusters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--bento-gap);
+  }
+
+  .mini-cluster-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: clamp(1rem, 1.5vw, 1.35rem);
+  }
+
+  .mini-cluster-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .mini-cluster-card__code {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--color-amber-text);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .mini-cluster-card__tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    background-color: var(--color-bg-subtle);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .mini-cluster-card__title {
+    font-size: 1rem;
+    line-height: 1.32;
+    color: var(--color-ink-primary);
+  }
+
+  .mini-cluster-card__desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--color-ink-body);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-grow: 1;
+  }
+
+  .mini-cluster-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--color-border-hairline);
+  }
+
+  .mini-cluster-card__portals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .mini-cluster-card__portals .portal-tag {
+    font-size: 0.7rem;
+    padding: 0.18rem 0.5rem;
+  }
+
+  .mini-cluster-card__arrow {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+    flex-shrink: 0;
+  }
+
+  .sector-segments-wrap {
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .sector-segments-label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+    margin-bottom: 0.6rem;
+  }
+
+  .sector-segments-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .sector-seg-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.68rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--color-ink-body);
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-hairline);
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .sector-seg-pill:hover {
+    border-color: var(--color-ink-primary);
+    background-color: var(--color-ink-primary);
+    color: var(--color-ink-inverse);
+  }
+
   @media (max-width: 1024px) {
     .hero-bento,
     .pillars-bento,
@@ -583,7 +759,8 @@ const ui = UI_LABELS[locale];
       max-height: 440px;
     }
 
-    .layers-grid {
+    .layers-grid,
+    .all-clusters-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -591,7 +768,8 @@ const ui = UI_LABELS[locale];
   @media (max-width: 640px) {
     .hero-bento__stats,
     .pillars-bento__cards,
-    .layers-grid {
+    .layers-grid,
+    .all-clusters-grid {
       grid-template-columns: 1fr;
     }
   }
