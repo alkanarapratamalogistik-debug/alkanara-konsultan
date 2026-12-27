@@ -37,7 +37,7 @@ const l3Roadmap = localizedRoadmap.filter((a) => a.layer === 3);
       <section class="flagship-articles">
         <h2 class="group-heading">{ui.analisisHub.flagshipHeading}</h2>
         <div class="flagship-grid">
-          {localizedArticles.map((art) => (
+          {localizedArticles.slice(0, 3).map((art) => (
             <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="bento-card bento-card--interactive art-card">
               <div class="art-card__top">
                 <span class="pill-badge">
