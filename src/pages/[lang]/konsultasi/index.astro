@@ -15,7 +15,7 @@ const locale: Locale = isValidLocale(lang) ? lang : 'id';
 const ui = UI_LABELS[locale];
 ---
 
-<BaseLayout locale={locale} title={ui.consult.metaTitle} description={ui.consult.metaDesc}>
+<BaseLayout locale={locale} title={ui.consult.metaTitle} description={ui.consult.metaDesc} showPreFooter={false}>
   <section class="consult-page">
     <div class="container">
       <div class="consult-grid">

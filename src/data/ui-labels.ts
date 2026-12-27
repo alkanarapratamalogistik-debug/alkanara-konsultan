@@ -140,6 +140,14 @@ export interface UiLabels {
     notesPlaceholder: string;
     submitBtn: string;
   };
+  preFooter: {
+    eyebrow: string;
+    title: string;
+    desc: string;
+    primaryBtn: string;
+    secondaryBtn: string;
+    trustLine: string;
+  };
 }
 
 export const UI_LABELS: Record<Locale, UiLabels> = {
@@ -283,6 +291,14 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesPlaceholder: 'Contoh: Impor mesin bekas BMTB dari Jepang, atau pendirian pabrik PMA di Jawa Barat...',
       submitBtn: 'Kirim ke WhatsApp (+62 851-0433-0000)',
     },
+    preFooter: {
+      eyebrow: 'MULAI TANPA KOMITMEN AWAL',
+      title: 'Siap Menguji Kepatuhan Izin & Regulasi Perusahaan Anda?',
+      desc: 'Jadwalkan Konsultasi 30 Menit Gratis untuk diagnosa KBLI 2025, PT PMA, Izin Impor PI/Lartas, serta simulasi 3-Lapis Biaya tanpa markup PNBP.',
+      primaryBtn: 'Konsultasi 30 Menit Gratis',
+      secondaryBtn: 'Hubungi Kami via WhatsApp',
+      trustLine: "Kantor Pusat Bandung & Operasional Jakarta Utara • Struktur 3-Lapis Biaya • Kebijakan 4 No's Anti-Suap • Ekosistem Alkanara Logistik",
+    },
   },
   en: {
     home: 'Home',
@@ -423,6 +439,14 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesLabel: 'Summary of Needs / HS Code / KBLI (Optional)',
       notesPlaceholder: 'e.g. Importing used machinery (BMTB) from Japan, or setting up a PMA factory in West Java...',
       submitBtn: 'Send via WhatsApp (+62 851-0433-0000)',
+    },
+    preFooter: {
+      eyebrow: 'START WITH ZERO COMMITMENT',
+      title: 'Ready to Audit Your Indonesian Licensing & Trade Compliance?',
+      desc: 'Book a Free 30-Minute Consultation to diagnose KBLI 2025, PT PMA setup, Import Approvals (PI/Lartas), and our 3-Tier Fee Structure with 0% PNBP markup.',
+      primaryBtn: 'Free 30-Min Consultation',
+      secondaryBtn: 'Contact Us via WhatsApp',
+      trustLine: "Bandung HQ & North Jakarta Operations • 3-Tier Fee Transparency • 4 No's Anti-Bribery Policy • Alkanara Logistics Ecosystem",
     },
   },
   zh: {
@@ -565,6 +589,14 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesPlaceholder: '例如：从中国进口二手机械 (BMTB)，或在西爪哇设立 PMA 工厂...',
       submitBtn: '发送至 WhatsApp (+62 851-0433-0000)',
     },
+    preFooter: {
+      eyebrow: '无需前期承诺，即可开启',
+      title: '准备好全面核验您的印尼商业许可与进出口合规了吗？',
+      desc: '预约免费 30 分钟专家咨询，诊断 KBLI 2025、PT PMA 设立、进口配额批文 (PI/Lartas) 及零加价的三层透明费用方案。',
+      primaryBtn: '免费预约 30 分钟咨询',
+      secondaryBtn: '通过 WhatsApp 联系我们',
+      trustLine: '万隆总部与雅加达北区运营 • 三层透明费用结构 • 四不反腐准则 • Alkanara 物流生态协同',
+    },
   },
   ar: {
     home: 'الرئيسية',
@@ -705,6 +737,14 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesLabel: 'ملخص الاحتياجات / رمز HS / KBLI (اختياري)',
       notesPlaceholder: 'مثال: استيراد آلات أو تأسيس مصنع PT PMA في جاوة الغربية...',
       submitBtn: 'إرسال عبر واتساب (+62 851-0433-0000)',
+    },
+    preFooter: {
+      eyebrow: 'ابدأ دون أي التزام مسبق',
+      title: 'هل أنت مستعد لفحص امتثال التراخيص والاستيراد لشركتك في إندونيسيا؟',
+      desc: 'احجز استشارة مجانية لمدة 30 دقيقة لتشخيص KBLI 2025 وتأسيس PT PMA وموافقات الاستيراد (PI) وهيكل الرسوم الشفاف من 3 طبقات.',
+      primaryBtn: 'استشارة مجانية 30 دقيقة',
+      secondaryBtn: 'تواصل معنا عبر واتساب',
+      trustLine: 'المقر الرئيسي باندونغ وعمليات شمال جاكرتا • شفافية 3 طبقات للرسوم • سياسة اللاءات الأربع • منظومة Alkanara',
     },
   },
   ja: {
@@ -847,6 +887,14 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesPlaceholder: '例：日本からの工作機械輸入 (BMTB)、西ジャワでのPMA工場設立など...',
       submitBtn: 'WhatsApp で送信 (+62 851-0433-0000)',
     },
+    preFooter: {
+      eyebrow: '初期コミットメント不要で開始',
+      title: '貴社のインドネシア許認可・輸出入コンプライアンスを検証しませんか？',
+      desc: '30分無料コンサルテーションをご予約ください。KBLI 2025、PT PMA設立、輸入承認 (PI/Lartas)、実費ベースの3層料金を診断します。',
+      primaryBtn: '30分無料相談を予約',
+      secondaryBtn: 'WhatsApp で問い合わせる',
+      trustLine: 'バンドン本社・北ジャカルタ拠点 • 3層透明料金体系 • 4 No’s 腐敗防止方針 • Alkanara 物流エコシステム',
+    },
   },
   ko: {
     home: '홈',
@@ -987,6 +1035,14 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesLabel: '요청 사항 / HS 코드 / KBLI (선택)',
       notesPlaceholder: '예: 한국발 중고기계(BMTB) 수입 또는 서부자바 PMA 공장 설립...',
       submitBtn: 'WhatsApp으로 전송 (+62 851-0433-0000)',
+    },
+    preFooter: {
+      eyebrow: '부담 없는 사전 진단 시작',
+      title: '귀사의 인도네시아 인허가 및 수출입 컴플라이언스를 점검할 준비가 되셨나요?',
+      desc: '30분 무료 상담을 예약하여 KBLI 2025, PT PMA 설립, 수입승인 (PI/Lartas) 및 마크업 0% 3단계 투명 비용 구조를 진단받으세요.',
+      primaryBtn: '30분 무료 상담 신청',
+      secondaryBtn: 'WhatsApp으로 문의하기',
+      trustLine: '반둥 본사 및 북자카르타 운영 • 3단계 투명 비용 • 4 No’s 반부패 정책 • Alkanara 물류 생태계',
     },
   },
   vi: {
@@ -1129,6 +1185,14 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesPlaceholder: 'VD: Nhập khẩu máy móc đã qua sử dụng (BMTB) hoặc thành lập nhà máy PMA tại Tây Java...',
       submitBtn: 'Gửi qua WhatsApp (+62 851-0433-0000)',
     },
+    preFooter: {
+      eyebrow: 'BẮT ĐẦU KHÔNG CẦN CAM KẾT TRƯỚC',
+      title: 'Sẵn sàng Kiểm tra Tuân thủ Giấy phép & Xuất nhập khẩu cho Doanh nghiệp?',
+      desc: 'Đặt lịch Tư vấn Miễn phí 30 Phút để chẩn đoán mã KBLI 2025, thành lập PT PMA, Giấy phép nhập khẩu (PI/Lartas) và Cơ cấu Phí 3 Tầng.',
+      primaryBtn: 'Tư vấn Miễn phí 30 Phút',
+      secondaryBtn: 'Liên hệ qua WhatsApp',
+      trustLine: 'Trụ sở Bandung & Văn phòng Bắc Jakarta • Phí 3 Tầng Minh bạch • Chính sách 4 Không • Hệ sinh thái Alkanara',
+    },
   },
   es: {
     home: 'Inicio',
@@ -1270,6 +1334,14 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesPlaceholder: 'Ej.: Importación de maquinaria usada (BMTB) o apertura de fábrica PMA en Java Occidental...',
       submitBtn: 'Enviar por WhatsApp (+62 851-0433-0000)',
     },
+    preFooter: {
+      eyebrow: 'COMIENCE SIN COMPROMISO PREVIO',
+      title: '¿Listo para Evaluar el Cumplimiento Regulatorio de su Empresa en Indonesia?',
+      desc: 'Agende una Consulta Gratuita de 30 Minutos para diagnosticar KBLI 2025, constitución PT PMA, licencias PI/Lartas y tarifas transparentes de 3 niveles.',
+      primaryBtn: 'Consulta Gratuita de 30 Minutos',
+      secondaryBtn: 'Contáctenos por WhatsApp',
+      trustLine: "Sede Bandung y Yakarta Norte • Estructura de Tarifas en 3 Niveles • Política de 4 No's • Ecosistema Alkanara",
+    },
   },
   pt: {
     home: 'Início',
@@ -1410,6 +1482,14 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
       notesLabel: 'Resumo / Código HS / KBLI (Opcional)',
       notesPlaceholder: 'Ex.: Importação de maquinaria usada (BMTB) ou abertura de fábrica PMA em Java Ocidental...',
       submitBtn: 'Enviar via WhatsApp (+62 851-0433-0000)',
+    },
+    preFooter: {
+      eyebrow: 'COMECE SEM COMPROMISSO INICIAL',
+      title: 'Pronto para Testar a Conformidade Regulatória da Sua Empresa na Indonésia?',
+      desc: 'Agende uma Consultoria Gratuita de 30 Minutos para diagnosticar KBLI 2025, abertura PT PMA, licenças PI/Lartas e taxas transparentes em 3 níveis.',
+      primaryBtn: 'Consultoria Gratuita 30 Min',
+      secondaryBtn: 'Fale Connosco via WhatsApp',
+      trustLine: 'Sede Bandung e Jacarta Norte • Transparência em 3 Níveis • Política dos 4 Nãos • Ecossistema Alkanara',
     },
   },
 };

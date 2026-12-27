@@ -1,0 +1,140 @@
+---
+import { localizedPath, type Locale } from '@/lib/i18n';
+import { UI_LABELS } from '@/data/ui-labels';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const cta = UI_LABELS[locale].preFooter;
+---
+
+<section class="pre-footer-wrap">
+  <div class="container">
+    <div class="pre-footer-banner">
+      <span class="pre-footer-banner__eyebrow">{cta.eyebrow}</span>
+      <h2 class="pre-footer-banner__title display-text">{cta.title}</h2>
+      <p class="pre-footer-banner__desc">{cta.desc}</p>
+
+      <div class="pre-footer-banner__actions">
+        <a href={localizedPath(locale, '/konsultasi/')} class="pre-footer-btn pre-footer-btn--amber">
+          <span>{cta.primaryBtn}</span>
+          <span class="dir-flip" aria-hidden="true">→</span>
+        </a>
+        <a
+          href="https://wa.me/6285104330000"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pre-footer-btn pre-footer-btn--ghost"
+        >
+          <span class="amber-dot" aria-hidden="true"></span>
+          <span>{cta.secondaryBtn}</span>
+        </a>
+      </div>
+
+      <p class="pre-footer-banner__trust">{cta.trustLine}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pre-footer-wrap {
+    padding-top: clamp(1rem, 2.5vw, 2rem);
+    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .pre-footer-banner {
+    background-color: var(--color-ink-primary);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--color-ink-inverse);
+    border-radius: var(--radius-bento-lg);
+    padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1.5rem, 4vw, 3rem);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+    border: 1px solid var(--color-border-dark);
+    box-shadow: var(--shadow-pill);
+  }
+
+  .pre-footer-banner__eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-amber-bright);
+  }
+
+  .pre-footer-banner__title {
+    color: var(--color-ink-inverse);
+    font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+    line-height: 1.14;
+    max-width: 24ch;
+  }
+
+  .pre-footer-banner__desc {
+    color: var(--color-ink-inverse-muted);
+    font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+    line-height: 1.6;
+    max-width: 58ch;
+  }
+
+  .pre-footer-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 0.45rem;
+  }
+
+  .pre-footer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-block: 0.85rem;
+    padding-inline: 1.65rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .pre-footer-btn--amber {
+    background-color: var(--color-amber-bright);
+    color: var(--color-ink-primary);
+  }
+
+  .pre-footer-btn--amber:hover {
+    background-color: #fbbf24;
+    transform: translateY(-1px);
+  }
+
+  .pre-footer-btn--ghost {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--color-ink-inverse);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .pre-footer-btn--ghost:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .pre-footer-banner__trust {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: #9ca3af;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 520px) {
+    .pre-footer-btn {
+      width: 100%;
+    }
+  }
+</style>
