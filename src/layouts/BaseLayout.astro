@@ -1,0 +1,131 @@
+---
+import '@/styles/global.css';
+import FloatingNavbar from '@/components/FloatingNavbar.astro';
+import Footer from '@/components/Footer.astro';
+import {
+  LOCALE_META,
+  SUPPORTED_LOCALES,
+  localizedPath,
+  stripLocalePrefix,
+  type Locale,
+} from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const { locale, title, description, jsonLd } = Astro.props;
+const meta = LOCALE_META[locale];
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://alkanarakonsultan.com';
+const currentPath = Astro.url.pathname;
+const subPath = stripLocalePrefix(currentPath);
+const canonicalUrl = `${siteOrigin}${localizedPath(locale, subPath)}`;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'ProfessionalService'],
+  name: 'Alkanara Konsultan (CV Alkanara)',
+  url: siteOrigin,
+  foundingDate: '2015-04',
+  inLanguage: meta.schemaLang,
+  telephone: '+62-851-0433-0000',
+  areaServed: 'ID',
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'Jl. Merkuri Selatan XVI No. 16B, Manjahlega, Rancasari',
+      addressLocality: 'Bandung',
+      addressRegion: 'Jawa Barat',
+      addressCountry: 'ID',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'Komplek Walikota Sukapura, Jl. Merak Blok Q4 No. 10',
+      addressLocality: 'Jakarta Utara',
+      addressRegion: 'DKI Jakarta',
+      addressCountry: 'ID',
+    },
+  ],
+  sameAs: [
+    'https://www.linkedin.com/company/alkanara-konsultan-perijinan/',
+    'https://alkanaralogistik.com',
+    'https://www.linkedin.com/company/alkanara-logistik/',
+    'https://www.youtube.com/@ALKANARALOGISTIK_YT',
+    'https://muc.co.id',
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  inLanguage: meta.schemaLang,
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Alkanara Konsultan',
+      item: `${siteOrigin}${localizedPath(locale, '/')}`,
+    },
+  ],
+};
+
+const schemas = [
+  organizationSchema,
+  breadcrumbSchema,
+  ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+];
+
+const googleFontHref = (() => {
+  if (locale === 'zh') {
+    return 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap';
+  }
+  if (locale === 'ja') {
+    return 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap';
+  }
+  if (locale === 'ko') {
+    return 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap';
+  }
+  if (locale === 'ar') {
+    return 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
+  }
+  return 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
+})();
+---
+
+<!doctype html>
+<html lang={meta.schemaLang} dir={meta.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="canonical" href={canonicalUrl} />
+    {SUPPORTED_LOCALES.map((code) => (
+      <link
+        rel="alternate"
+        hreflang={LOCALE_META[code].hreflang}
+        href={`${siteOrigin}${localizedPath(code, subPath)}`}
+      />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${localizedPath('en', subPath)}`} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={googleFontHref} />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <FloatingNavbar locale={locale} currentPath={currentPath} />
+    <main>
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

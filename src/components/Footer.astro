@@ -1,0 +1,197 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { localizedPath, type Locale } from '@/lib/i18n';
+import { TRANSLATIONS } from '@/data/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = TRANSLATIONS[locale];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bento">
+      <div class="footer-col footer-col--brand">
+        <a href={localizedPath(locale, '/')} aria-label="Alkanara Konsultan">
+          <BrandLogo variant="light" />
+        </a>
+        <p class="footer-tagline">{t.footer.tagline}</p>
+        <div class="footer-badges">
+          <span class="pill-badge">
+            <span class="amber-dot" aria-hidden="true"></span>
+            <span>Sejak April 2015</span>
+          </span>
+          <span class="pill-badge">4 No's Policy</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">{t.footer.bandungTitle}</h3>
+        <p class="footer-text">{t.footer.bandungAddr}</p>
+        <h3 class="footer-heading footer-heading--spaced">{t.footer.jakartaTitle}</h3>
+        <p class="footer-text">{t.footer.jakartaAddr}</p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">{t.footer.navTitle}</h3>
+        <ul class="footer-links">
+          <li><a href={localizedPath(locale, '/layanan/')}>{t.nav.services}</a></li>
+          <li><a href={localizedPath(locale, '/layanan/ekspor-impor-lartas/')}>{t.nav.flagship}</a></li>
+          <li><a href={localizedPath(locale, '/direktori-sektor/')}>{t.nav.directory}</a></li>
+          <li><a href={localizedPath(locale, '/simulasi/')}>{t.nav.simulation}</a></li>
+          <li><a href={localizedPath(locale, '/analisis/')}>Analisis Regulasi (68 Artikel)</a></li>
+          <li><a href={localizedPath(locale, '/tentang-kami/')}>{t.nav.about}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">{t.footer.contactTitle}</h3>
+        <ul class="footer-links">
+          <li>
+            <a
+              href="https://wa.me/6285104330000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="num-tabular"
+            >
+              WhatsApp: +62 851-0433-0000
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/company/alkanara-konsultan-perijinan/" target="_blank" rel="noopener noreferrer">
+              LinkedIn Alkanara Konsultan ↗
+            </a>
+          </li>
+          <li><a href={localizedPath(locale, '/konsultasi/')}>{t.nav.consult}</a></li>
+        </ul>
+
+        <h3 class="footer-heading footer-heading--spaced">{t.footer.ecosystemTitle}</h3>
+        <ul class="footer-links">
+          <li>
+            <a href="https://alkanaralogistik.com" target="_blank" rel="noopener noreferrer">
+              PT Alkanara Pratama Logistik ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@ALKANARALOGISTIK_YT" target="_blank" rel="noopener noreferrer">
+              YouTube Alkanara Logistik ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/company/alkanara-logistik/" target="_blank" rel="noopener noreferrer">
+              LinkedIn Alkanara Logistik ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://muc.co.id" target="_blank" rel="noopener noreferrer">
+              MUC Consulting ↗
+            </a>
+          </li>
+          <li>
+            <span>Finder U-CoE Universitas Padjadjaran</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{t.footer.copyright}</p>
+      <p class="num-tabular">alkanarakonsultan.com • CV Alkanara</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .footer-bento {
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--radius-bento-lg);
+    padding: clamp(1.75rem, 3.5vw, 3rem);
+    display: grid;
+    grid-template-columns: 1.3fr 1.2fr 0.9fr 1fr;
+    gap: 2rem;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.9rem;
+    color: var(--color-ink-body);
+    max-width: 34ch;
+  }
+
+  .footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+  }
+
+  .footer-heading {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+  }
+
+  .footer-heading--spaced {
+    margin-top: 0.75rem;
+  }
+
+  .footer-text {
+    font-size: 0.85rem;
+    color: var(--color-ink-body);
+    line-height: 1.55;
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--color-ink-body);
+  }
+
+  .footer-links a:hover {
+    color: var(--color-ink-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    padding-inline: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink-muted);
+  }
+
+  @media (max-width: 960px) {
+    .footer-bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-bento {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

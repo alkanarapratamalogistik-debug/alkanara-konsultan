@@ -1,0 +1,578 @@
+---
+import { SIMULATIONS, type SimulationScenario } from '@/data/simulations';
+import { localizedPath, type Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  scenario: SimulationScenario;
+}
+
+const { locale, scenario } = Astro.props;
+---
+
+<div class="sim-shell" id="bento-simulator" data-total-steps={scenario.steps.length}>
+  <!-- Scenario Switcher & Metadata Header -->
+  <div class="bento-card sim-header">
+    <div class="sim-header__top">
+      <div class="sim-header__badges">
+        <span class="pill-badge">
+          <span class="amber-dot" aria-hidden="true"></span>
+          <span class="num-tabular">Skenario {scenario.code}</span>
+        </span>
+        <span class="pill-badge">{scenario.complexity}</span>
+        <span class="pill-badge num-tabular">SLA: {scenario.totalTime}</span>
+      </div>
+      <a href={localizedPath(locale, `/layanan/${scenario.relatedClusterSlug}/`)} class="sim-cluster-link">
+        <span>{scenario.relatedClusterLabel}</span>
+        <span class="dir-flip" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <h1 class="sim-header__title display-text">{scenario.title}</h1>
+    <p class="sim-header__summary">{scenario.focusSummary}</p>
+
+    <div class="scenario-switcher" aria-label="Pilih Skenario Simulasi">
+      {SIMULATIONS.map((item) => (
+        <a
+          href={localizedPath(locale, `/simulasi/${item.slug}/`)}
+          class:list={['switcher-chip', { 'is-active': item.slug === scenario.slug }]}
+        >
+          <span class="num-tabular">{item.code}</span>
+          <span>{item.title.replace(/^Simulasi\s+/i, '').split('(')[0].trim()}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Control Tower Progress Bar -->
+  <div class="control-tower-bar" role="tablist" aria-label="Tahapan Control Tower">
+    {scenario.steps.map((step, idx) => (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        class:list={['ct-step', { 'is-active': idx === 0 }]}
+        data-step-trigger={idx}
+      >
+        <span class="ct-step__num num-tabular">{step.num}</span>
+        <span class="ct-step__label">{step.shortLabel}</span>
+      </button>
+    ))}
+  </div>
+
+  <!-- Main 60 / 40 Bento Training Workspace -->
+  <div class="sim-workspace">
+    {scenario.steps.map((step, idx) => (
+      <div class:list={['sim-step-panel', { 'is-active': idx === 0 }]} data-step-panel={idx}>
+        <!-- Left Panel (60%): Lead Regulatory Trainer Narrative & Decision Points -->
+        <div class="bento-card sim-panel-left">
+          <div class="sim-step-eyebrow">
+            <span class="pill-badge">
+              <span class="amber-dot" aria-hidden="true"></span>
+              <span class="num-tabular">Tahap {step.num} dari {scenario.steps.length}</span>
+            </span>
+          </div>
+
+          <h2 class="sim-step-title">{step.title}</h2>
+          <p class="sim-step-narrative">{step.narrative}</p>
+
+          {step.decision && (
+            <div class="decision-box" data-decision-box>
+              <p class="decision-box__prompt">{step.decision.prompt}</p>
+              <div class="decision-chips">
+                {step.decision.options.map((opt, optIdx) => (
+                  <button
+                    type="button"
+                    class:list={['decision-chip', { 'is-selected': optIdx === 0 }]}
+                    data-decision-btn
+                    data-outcome-title={opt.outcomeTitle}
+                    data-outcome-text={opt.outcomeText}
+                    data-extra-sla={opt.extraSla || ''}
+                    data-blocked={opt.isBlocked ? 'true' : 'false'}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+
+              <div
+                class:list={['decision-outcome', { 'is-blocked': step.decision.options[0].isBlocked }]}
+                data-decision-outcome
+              >
+                <strong data-outcome-title-el>{step.decision.options[0].outcomeTitle}</strong>
+                <p data-outcome-text-el>{step.decision.options[0].outcomeText}</p>
+                {step.decision.options[0].extraSla && (
+                  <span class="decision-outcome__sla" data-outcome-sla-el>
+                    {step.decision.options[0].extraSla}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
+          <!-- Red-Flag Field Alert -->
+          <div class="red-flag-box">
+            <div class="red-flag-box__head">
+              <span class="amber-dot" aria-hidden="true"></span>
+              <strong>Catatan Mentor & Jebakan Lapangan (Red-Flag Alert)</strong>
+            </div>
+            <p>{step.redFlag}</p>
+          </div>
+        </div>
+
+        <!-- Right Panel (40%): Portal, Regulation, SLA & Interactive Checklist -->
+        <aside class="bento-card bento-card--subtle sim-panel-right">
+          <div class="tech-meta">
+            <div class="tech-meta__row">
+              <span class="tech-meta__label">Portal Resmi</span>
+              <a href={step.portalUrl} target="_blank" rel="noopener noreferrer" class="tech-meta__portal">
+                <span>{step.portalName}</span>
+                <span class="dir-flip" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="tech-meta__row">
+              <span class="tech-meta__label">Dasar Regulasi</span>
+              <span class="tech-meta__val">{step.regulation}</span>
+            </div>
+            <div class="tech-meta__row">
+              <span class="tech-meta__label">SLA / Fiktif Positif</span>
+              <span class="tech-meta__val num-tabular">{step.sla}</span>
+            </div>
+          </div>
+
+          <div class="checklist-box">
+            <h3 class="checklist-box__title">Checklist Dokumen & Output</h3>
+            <ul class="checklist-list">
+              {step.checklist.map((item) => (
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" />
+                    <span>{item}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="sim-actions">
+            {idx < scenario.steps.length - 1 ? (
+              <button type="button" class="btn btn--primary" data-next-step={idx + 1} style="width: 100%;">
+                <span>Lanjut ke Tahap Berikutnya</span>
+                <span class="dir-flip" aria-hidden="true">→</span>
+              </button>
+            ) : (
+              <a
+                href={localizedPath(locale, '/konsultasi/')}
+                class="btn btn--primary"
+                style="width: 100%;"
+              >
+                <span>Selesai — Uji Dokumen Bersama Tim Alkanara</span>
+                <span class="dir-flip" aria-hidden="true">↗</span>
+              </a>
+            )}
+
+            <a
+              href="https://wa.me/6285104330000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+              style="width: 100%;"
+            >
+              <span class="amber-dot" aria-hidden="true"></span>
+              <span>Uji Dokumen via WhatsApp (+62 851-0433-0000)</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const shell = document.getElementById('bento-simulator');
+  if (shell) {
+    const triggers = shell.querySelectorAll<HTMLButtonElement>('[data-step-trigger]');
+    const panels = shell.querySelectorAll<HTMLElement>('[data-step-panel]');
+
+    const activateStep = (targetIdx: number) => {
+      triggers.forEach((btn, idx) => {
+        btn.classList.toggle('is-active', idx === targetIdx);
+        btn.classList.toggle('is-done', idx < targetIdx);
+        btn.setAttribute('aria-selected', idx === targetIdx ? 'true' : 'false');
+      });
+
+      panels.forEach((panel, idx) => {
+        panel.classList.toggle('is-active', idx === targetIdx);
+      });
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.stepTrigger || 0);
+        activateStep(idx);
+      });
+    });
+
+    shell.querySelectorAll<HTMLButtonElement>('[data-next-step]').forEach((nextBtn) => {
+      nextBtn.addEventListener('click', () => {
+        const idx = Number(nextBtn.dataset.nextStep || 0);
+        activateStep(idx);
+        shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    shell.querySelectorAll<HTMLElement>('[data-decision-box]').forEach((box) => {
+      const buttons = box.querySelectorAll<HTMLButtonElement>('[data-decision-btn]');
+      const outcomeEl = box.querySelector<HTMLElement>('[data-decision-outcome]');
+      const titleEl = box.querySelector<HTMLElement>('[data-outcome-title-el]');
+      const textEl = box.querySelector<HTMLElement>('[data-outcome-text-el]');
+      const slaEl = box.querySelector<HTMLElement>('[data-outcome-sla-el]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+
+          if (titleEl) titleEl.textContent = btn.dataset.outcomeTitle || '';
+          if (textEl) textEl.textContent = btn.dataset.outcomeText || '';
+          if (slaEl) slaEl.textContent = btn.dataset.extraSla || '';
+          if (outcomeEl) {
+            outcomeEl.classList.toggle('is-blocked', btn.dataset.blocked === 'true');
+          }
+        });
+      });
+    });
+  }
+</script>
+
+<style>
+  .sim-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .sim-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .sim-header__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .sim-header__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .sim-cluster-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .sim-header__title {
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    line-height: 1.15;
+  }
+
+  .sim-header__summary {
+    font-size: 0.98rem;
+    color: var(--color-ink-body);
+    max-width: 72ch;
+  }
+
+  .scenario-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border-hairline);
+  }
+
+  .switcher-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-hairline);
+    background-color: var(--color-bg-subtle);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-ink-body);
+  }
+
+  .switcher-chip:hover {
+    border-color: var(--color-ink-primary);
+    color: var(--color-ink-primary);
+  }
+
+  .switcher-chip.is-active {
+    background-color: var(--color-ink-primary);
+    border-color: var(--color-ink-primary);
+    color: var(--color-ink-inverse);
+  }
+
+  /* Control Tower 5-Step Progress Bar */
+  .control-tower-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.6rem;
+  }
+
+  .ct-step {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-bento-sm);
+    border: 1px solid var(--color-border-hairline);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-ink-body);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: start;
+    transition: all 0.15s ease;
+  }
+
+  .ct-step__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: var(--color-ink-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .ct-step.is-done {
+    background-color: var(--color-ink-primary);
+    border-color: var(--color-ink-primary);
+    color: var(--color-ink-inverse);
+  }
+
+  .ct-step.is-active {
+    background-color: var(--color-ink-primary);
+    border-color: var(--color-amber);
+    color: var(--color-ink-inverse);
+    box-shadow: 0 0 0 2px var(--color-amber-soft);
+  }
+
+  .ct-step.is-active .ct-step__num {
+    background-color: var(--color-amber);
+    color: #FFFFFF;
+  }
+
+  /* 60/40 Bento Training Workspace */
+  .sim-step-panel {
+    display: none;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .sim-step-panel.is-active {
+    display: grid;
+  }
+
+  .sim-panel-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .sim-step-title {
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+
+  .sim-step-narrative {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--color-ink-body);
+  }
+
+  .decision-box {
+    border: 1px solid var(--color-border-hairline);
+    border-radius: var(--radius-bento-sm);
+    padding: 1.1rem;
+    background-color: var(--color-bg-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .decision-box__prompt {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+  }
+
+  .decision-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .decision-chip {
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-hairline);
+    background-color: #FFFFFF;
+    color: var(--color-ink-primary);
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .decision-chip.is-selected {
+    background-color: var(--color-ink-primary);
+    border-color: var(--color-ink-primary);
+    color: #FFFFFF;
+  }
+
+  .decision-outcome {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border-hairline);
+    border-inline-start: 3px solid var(--color-ink-primary);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.875rem;
+  }
+
+  .decision-outcome.is-blocked {
+    border-inline-start-color: var(--color-amber);
+    background-color: rgba(245, 158, 11, 0.06);
+  }
+
+  .decision-outcome__sla {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-amber);
+  }
+
+  .red-flag-box {
+    border: 1px solid var(--color-border-hairline);
+    border-inline-start: 3px solid var(--color-amber);
+    border-radius: 14px;
+    padding: 1rem 1.15rem;
+    background-color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+  }
+
+  .red-flag-box__head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-ink-primary);
+  }
+
+  .sim-panel-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .tech-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border-hairline);
+  }
+
+  .tech-meta__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .tech-meta__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+
+  .tech-meta__val {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-primary);
+  }
+
+  .tech-meta__portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .checklist-box__title {
+    font-size: 0.9rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .checklist-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+    color: var(--color-ink-body);
+    cursor: pointer;
+  }
+
+  .check-item input {
+    margin-top: 0.2rem;
+    accent-color: var(--color-ink-primary);
+  }
+
+  .sim-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  @media (max-width: 960px) {
+    .sim-step-panel.is-active {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BentoTrainingSimulator from '@/components/BentoTrainingSimulator.astro';
+import { SIMULATIONS, getSimulationBySlug } from '@/data/simulations';
+import { LOCALE_META, SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
+import { TRANSLATIONS } from '@/data/translations';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.flatMap((lang) =>
+    SIMULATIONS.map((sim) => ({
+      params: { lang, slug: sim.slug },
+    }))
+  );
+}
+
+const { lang, slug } = Astro.params;
+const locale: Locale = isValidLocale(lang) ? lang : 'id';
+const scenario = getSimulationBySlug(slug || '') || SIMULATIONS[0];
+const t = TRANSLATIONS[locale];
+const meta = LOCALE_META[locale];
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: scenario.title,
+  description: scenario.focusSummary,
+  totalTime: scenario.isoDuration,
+  inLanguage: meta.schemaLang,
+  step: scenario.steps.map((s, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: s.title,
+    text: s.narrative,
+    url: s.portalUrl,
+  })),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${scenario.title} | Alkanara Konsultan`}
+  description={scenario.focusSummary}
+  jsonLd={howToSchema}
+>
+  <section class="sim-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={localizedPath(locale, '/')}>{t.nav.about === 'About Us' ? 'Home' : 'Beranda'}</a>
+        <span aria-hidden="true">/</span>
+        <a href={localizedPath(locale, '/simulasi/')}>{t.nav.simulation}</a>
+        <span aria-hidden="true">/</span>
+        <span class="num-tabular">Skenario {scenario.code}</span>
+      </nav>
+
+      <BentoTrainingSimulator locale={locale} scenario={scenario} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sim-page {
+    padding-block: clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-ink-primary);
+  }
+</style>

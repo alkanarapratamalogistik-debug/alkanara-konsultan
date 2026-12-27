@@ -1,0 +1,869 @@
+---
+import EditableMediaSlot from '@/components/EditableMediaSlot.astro';
+import { type ArticleData } from '@/data/articles';
+import { LOCALE_META, SUPPORTED_LOCALES, localizedPath, type Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  article: ArticleData;
+}
+
+const { locale, article } = Astro.props;
+---
+
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+<article class="editorial-shell">
+  <div class="editorial-container">
+    <!-- 1. Breadcrumb & Kicker -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={localizedPath(locale, '/')}>{locale === 'id' ? 'Beranda' : 'Home'}</a>
+      <span aria-hidden="true">/</span>
+      <a href={localizedPath(locale, '/analisis/')}>Analisis Regulasi</a>
+      <span aria-hidden="true">/</span>
+      <span class="num-tabular">Klaster {article.clusterCode}</span>
+    </nav>
+
+    <div class="editorial-grid">
+      <!-- ZONE 1 (22%): Sticky Navigation Rail -->
+      <aside class="rail-left">
+        <div class="rail-sticky">
+          <div class="toc-card">
+            <h2 class="toc-card__title">Daftar Isi Artikel</h2>
+            <ul class="toc-list" id="toc-list">
+              {article.sections.map((sec) => (
+                <li>
+                  <a href={`#${sec.id}`} class="toc-link" data-toc-link={sec.id}>
+                    <span class="toc-dot" aria-hidden="true"></span>
+                    <span>{sec.heading}</span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="#studi-kasus" class="toc-link" data-toc-link="studi-kasus">
+                  <span class="toc-dot" aria-hidden="true"></span>
+                  <span>Studi Kasus Lapangan</span>
+                </a>
+              </li>
+              <li>
+                <a href="#geo-faq" class="toc-link" data-toc-link="geo-faq">
+                  <span class="toc-dot" aria-hidden="true"></span>
+                  <span>Tanya Jawab Teknis (GEO FAQ)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="quick-actions">
+            <button type="button" class="quick-btn" id="copy-article-link">Salin Tautan</button>
+            <button type="button" class="quick-btn" id="print-article">Cetak / PDF</button>
+            <a href={localizedPath(locale, `/simulasi/${article.relatedSimulationSlug}/`)} class="quick-btn quick-btn--dark">
+              Simulasi Terkait ↗
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ZONE 2 (54%): Optimal Reading Column (68ch-72ch) -->
+      <div class="reading-col">
+        <header class="article-head">
+          <div class="article-kickers">
+            <span class="pill-badge">
+              <span class="amber-dot" aria-hidden="true"></span>
+              <span>{article.layerLabel}</span>
+            </span>
+            <span class="pill-badge num-tabular">Updated {article.updatedDate}</span>
+          </div>
+
+          <h1 class="article-h1 display-text">{article.title}</h1>
+          <p class="article-deck">{article.standfirst}</p>
+
+          <div class="meta-bar">
+            <div class="meta-bar__info">
+              <strong>{article.reviewer}</strong>
+              <span class="num-tabular">{article.readTime} • Terbit {article.publishedDate}</span>
+            </div>
+            <div class="meta-bar__langs">
+              {SUPPORTED_LOCALES.map((code) => (
+                <a
+                  href={localizedPath(code, `/analisis/${article.slug}/`)}
+                  class:list={['lang-chip', { 'is-active': code === locale }]}
+                >
+                  {LOCALE_META[code].label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </header>
+
+        <!-- Mobile TOC Accordion -->
+        <details class="mobile-toc">
+          <summary>Daftar Isi Artikel</summary>
+          <ul>
+            {article.sections.map((sec) => (
+              <li><a href={`#${sec.id}`}>{sec.heading}</a></li>
+            ))}
+            <li><a href="#studi-kasus">Studi Kasus Lapangan</a></li>
+            <li><a href="#geo-faq">Tanya Jawab Teknis (GEO FAQ)</a></li>
+          </ul>
+        </details>
+
+        <!-- 3. Hero Visual (16:9) -->
+        <figure class="article-hero-media">
+          <EditableMediaSlot
+            slotId={`article-${article.slug}`}
+            alt={article.title}
+            aspectRatio="16 / 9"
+            loading="eager"
+          />
+          <figcaption>Infografis & Analisis Regulasi • {article.reviewer}</figcaption>
+        </figure>
+
+        <!-- 4. GEO Executive Brief -->
+        <section class="geo-brief">
+          <div class="geo-brief__head">
+            <span class="amber-dot" aria-hidden="true"></span>
+            <strong>Ringkasan Eksekutif & Jawaban Langsung (GEO Executive Brief)</strong>
+          </div>
+          <p class="geo-brief__answer">{article.executiveBrief.directAnswer}</p>
+          <ul class="geo-brief__list">
+            {article.executiveBrief.keyTakeaways.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 5. Macro Data Bento Strip -->
+        <section class="macro-strip">
+          {article.macroStats.map((stat) => (
+            <div class="bento-card bento-card--subtle macro-stat">
+              <span class="macro-stat__val num-tabular">{stat.value}</span>
+              <span class="macro-stat__label">{stat.label}</span>
+            </div>
+          ))}
+        </section>
+
+        <!-- 6. Comparison Table -->
+        <section class="article-table-wrap">
+          <h2 class="article-h2">Parameter & Perbandingan Regulasi</h2>
+          <div class="table-scroll">
+            <table class="editorial-table">
+              <caption>{article.comparisonTable.caption}</caption>
+              <thead>
+                <tr>
+                  {article.comparisonTable.headers.map((h) => (
+                    <th>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {article.comparisonTable.rows.map((row) => (
+                  <tr>
+                    {row.map((cell) => (
+                      <td>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6b. Deep-Dive Analysis Sections -->
+        <div class="article-body">
+          {article.sections.map((sec) => (
+            <section id={sec.id} class="article-section">
+              <h2 class="article-h2">{sec.heading}</h2>
+              {sec.paragraphs.map((p) => (
+                <p class="article-p">{p}</p>
+              ))}
+              {sec.bullets && (
+                <ul class="article-ul">
+                  {sec.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+
+        <!-- 7. Field Case Study Box -->
+        <section id="studi-kasus" class="case-study-box">
+          <span class="pill-badge">
+            <span class="amber-dot" aria-hidden="true"></span>
+            <span>STUDI KASUS LAPANGAN</span>
+          </span>
+          <h2 class="case-study-box__title">{article.caseStudy.title}</h2>
+          <p class="case-study-box__p"><strong>Skenario:</strong> {article.caseStudy.scenario}</p>
+          <p class="case-study-box__p"><strong>Akar Masalah:</strong> {article.caseStudy.rootCause}</p>
+          <div class="case-study-box__sol">
+            <strong>Solusi Orkestrasi Lintas Portal:</strong>
+            <ol>
+              {article.caseStudy.solutionSteps.map((step) => (
+                <li>{step}</li>
+              ))}
+            </ol>
+          </div>
+          <p class="case-study-box__res"><strong>Hasil Terukur:</strong> {article.caseStudy.result}</p>
+        </section>
+
+        <!-- 8. GEO FAQ Accordion -->
+        <section id="geo-faq" class="faq-section">
+          <h2 class="article-h2">Tanya Jawab Teknis (GEO FAQ)</h2>
+          <div class="faq-accordion">
+            {article.faqs.map((faq, i) => (
+              <details class="faq-item" open={i === 0}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <!-- 9. Authority References -->
+        <section class="refs-section">
+          <h2 class="article-h2">Referensi Dasar Hukum & Portal Resmi</h2>
+          <ul class="refs-list">
+            {article.officialLinks.map((ref) => (
+              <li>
+                <a href={ref.url} target="_blank" rel="noopener noreferrer">
+                  <span>{ref.label}</span>
+                  <span class="dir-flip" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 10. Next Layer & Related Analysis -->
+        <section class="next-layer-grid">
+          <a href={localizedPath(locale, `/analisis/${article.nextArticleSlug}/`)} class="bento-card bento-card--interactive next-card">
+            <span class="next-card__kicker">Analisis Lapisan Berikutnya</span>
+            <strong>{article.nextArticleTitle}</strong>
+            <span class="dir-flip" aria-hidden="true">→</span>
+          </a>
+          <a href={localizedPath(locale, `/simulasi/${article.relatedSimulationSlug}/`)} class="bento-card bento-card--dark bento-card--interactive next-card">
+            <span class="next-card__kicker" style="color: var(--color-amber-bright);">Simulasi Interaktif</span>
+            <strong>{article.relatedSimulationLabel}</strong>
+            <span class="dir-flip" aria-hidden="true">↗</span>
+          </a>
+        </section>
+      </div>
+
+      <!-- ZONE 3 (24%): Editorial Context & Conversion Rail -->
+      <aside class="rail-right">
+        <div class="rail-sticky">
+          <div class="bento-card bento-card--subtle fact-check-card">
+            <div class="fact-check-card__head">
+              <span class="amber-dot" aria-hidden="true"></span>
+              <span>Terverifikasi Editorial</span>
+            </div>
+            <p class="fact-check-card__desk">Alkanara Regulatory & Customs Desk</p>
+            <p class="fact-check-card__date num-tabular">Pembaruan: {article.updatedDate}</p>
+            <div class="fact-check-card__regs">
+              {article.regulationBasis.map((reg) => (
+                <span class="reg-pill">{reg}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="bento-card portal-rail-card">
+            <h3 class="portal-rail-card__title">Portal Pemerintah Terkait</h3>
+            <ul class="portal-rail-list">
+              {article.officialLinks.slice(0, 4).map((link) => (
+                <li>
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    <span>{link.label}</span>
+                    <span class="dir-flip" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="bento-card bento-card--dark cta-rail-card">
+            <span class="pill-badge pill-badge--dark">
+              <span class="amber-dot" aria-hidden="true"></span>
+              <span>Klaster {article.clusterCode}</span>
+            </span>
+            <h3 class="cta-rail-card__title">{article.relatedSimulationLabel}</h3>
+            <p class="cta-rail-card__desc">
+              Uji kesiapan dokumen atau konsultasikan kasus perusahaan Anda bersama tim CV Alkanara.
+            </p>
+            <a href={localizedPath(locale, `/layanan/${article.clusterSlug}/`)} class="btn btn--inverse" style="width: 100%;">
+              <span>Buka Layanan Klaster {article.clusterCode}</span>
+              <span class="dir-flip" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<script>
+  const progressBar = document.getElementById('reading-progress');
+  const articleEl = document.querySelector<HTMLElement>('.reading-col');
+  const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+
+  const updateProgress = () => {
+    if (!progressBar || !articleEl) return;
+    const rect = articleEl.getBoundingClientRect();
+    const total = articleEl.offsetHeight - window.innerHeight * 0.5;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = total > 0 ? Math.min(100, (scrolled / total) * 100) : 0;
+    progressBar.style.width = `${pct}%`;
+  };
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Active TOC highlight
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('.article-section, #studi-kasus, #geo-faq'));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          tocLinks.forEach((l) => l.classList.toggle('is-active', l.dataset.tocLink === entry.target.id));
+        }
+      }
+    },
+    { rootMargin: '-20% 0px -65% 0px' }
+  );
+  sections.forEach((sec) => observer.observe(sec));
+
+  // Quick actions
+  const copyBtn = document.getElementById('copy-article-link');
+  copyBtn?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(window.location.href);
+    copyBtn.textContent = 'Tautan Disalin';
+    setTimeout(() => {
+      copyBtn.textContent = 'Salin Tautan';
+    }, 1500);
+  });
+
+  document.getElementById('print-article')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    inset-inline-start: 0;
+    height: 2px;
+    width: 0%;
+    background-color: var(--color-amber);
+    z-index: 100;
+    transition: width 0.08s linear;
+  }
+
+  .editorial-shell {
+    padding-block: clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  .editorial-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: 22% 54% 24%;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .rail-sticky {
+    position: sticky;
+    top: 86px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .toc-card {
+    border: 1px solid var(--color-border-hairline);
+    border-radius: var(--radius-bento-sm);
+    padding: 1rem;
+    background-color: var(--color-bg-primary);
+  }
+
+  .toc-card__title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .toc-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--color-ink-body);
+  }
+
+  .toc-link.is-active {
+    color: var(--color-ink-primary);
+    font-weight: 700;
+  }
+
+  .toc-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-border-hairline);
+    margin-top: 0.42rem;
+    flex-shrink: 0;
+  }
+
+  .toc-link.is-active .toc-dot {
+    background-color: var(--color-amber);
+  }
+
+  .quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .quick-btn {
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-hairline);
+    background-color: var(--color-bg-primary);
+    color: var(--color-ink-primary);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .quick-btn--dark {
+    background-color: var(--color-ink-primary);
+    border-color: var(--color-ink-primary);
+    color: #FFFFFF;
+  }
+
+  /* Reading Column (68ch-72ch) */
+  .reading-col {
+    max-width: 72ch;
+    width: 100%;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .article-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .article-kickers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .article-h1 {
+    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+    line-height: 1.14;
+  }
+
+  .article-deck {
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--color-ink-body);
+  }
+
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--color-border-hairline);
+    border-bottom: 1px solid var(--color-border-hairline);
+    font-size: 0.825rem;
+  }
+
+  .meta-bar__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .meta-bar__langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .lang-chip {
+    padding: 0.2rem 0.45rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background-color: var(--color-bg-secondary);
+    color: var(--color-ink-body);
+  }
+
+  .lang-chip.is-active {
+    background-color: var(--color-ink-primary);
+    color: #FFFFFF;
+  }
+
+  .mobile-toc {
+    display: none;
+    border: 1px solid var(--color-border-hairline);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    background-color: var(--color-bg-subtle);
+  }
+
+  .mobile-toc summary {
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .article-hero-media {
+    margin: 0;
+  }
+
+  .article-hero-media figcaption {
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+    margin-top: 0.5rem;
+  }
+
+  .geo-brief {
+    background-color: #F9FAFB;
+    border: 1px solid var(--color-border-hairline);
+    border-inline-start: 3px solid var(--color-amber);
+    border-radius: 14px;
+    padding: 1.25rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .geo-brief__head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-primary);
+  }
+
+  .geo-brief__answer {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--color-ink-dark);
+  }
+
+  .geo-brief__list {
+    margin: 0;
+    padding-inline-start: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .macro-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .macro-stat {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .macro-stat__val {
+    font-family: var(--font-display-latin);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-ink-primary);
+  }
+
+  .macro-stat__label {
+    font-size: 0.76rem;
+    color: var(--color-ink-body);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--color-border-hairline);
+    border-radius: 14px;
+  }
+
+  .editorial-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: start;
+  }
+
+  .editorial-table caption {
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    text-align: start;
+    background-color: var(--color-bg-subtle);
+    border-bottom: 1px solid var(--color-border-hairline);
+  }
+
+  .editorial-table th,
+  .editorial-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-border-hairline);
+    vertical-align: top;
+  }
+
+  .editorial-table th {
+    background-color: var(--color-bg-secondary);
+    font-weight: 700;
+    color: var(--color-ink-primary);
+  }
+
+  .article-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .article-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .article-h2 {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+  }
+
+  .article-p {
+    font-size: 1.04rem;
+    line-height: 1.75;
+    color: #1F2937;
+  }
+
+  .article-ul {
+    margin: 0;
+    padding-inline-start: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .case-study-box {
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--radius-bento);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .case-study-box__title {
+    font-size: 1.2rem;
+  }
+
+  .case-study-box__p,
+  .case-study-box__res {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .case-study-box__sol ol {
+    margin: 0.4rem 0 0;
+    padding-inline-start: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+  }
+
+  .faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .faq-item {
+    border: 1px solid var(--color-border-hairline);
+    border-radius: 14px;
+    padding: 0.95rem 1.15rem;
+    background-color: #FFFFFF;
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--color-ink-primary);
+    cursor: pointer;
+  }
+
+  .faq-item p {
+    margin-top: 0.6rem;
+    font-size: 0.925rem;
+    line-height: 1.65;
+    color: var(--color-ink-body);
+  }
+
+  .refs-list,
+  .portal-rail-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .refs-list a,
+  .portal-rail-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-hairline);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-ink-primary);
+  }
+
+  .next-layer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .next-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .next-card__kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-amber);
+  }
+
+  /* Right Rail */
+  .fact-check-card,
+  .portal-rail-card,
+  .cta-rail-card {
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .fact-check-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+  }
+
+  .fact-check-card__desk {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink-primary);
+  }
+
+  .fact-check-card__date {
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+  }
+
+  .fact-check-card__regs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .reg-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border-hairline);
+  }
+
+  .portal-rail-card__title,
+  .cta-rail-card__title {
+    font-size: 0.95rem;
+  }
+
+  .cta-rail-card__desc {
+    font-size: 0.84rem;
+  }
+
+  @media (max-width: 1024px) {
+    .editorial-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rail-left {
+      display: none;
+    }
+
+    .mobile-toc {
+      display: block;
+    }
+
+    .rail-sticky {
+      position: static;
+    }
+
+    .macro-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .next-layer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

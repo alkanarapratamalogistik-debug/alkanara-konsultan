@@ -1,0 +1,286 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ARTICLES, ARTICLE_ROADMAP_68 } from '@/data/articles';
+import { SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const locale: Locale = isValidLocale(lang) ? lang : 'id';
+
+const l1Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 1);
+const l2Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 2);
+const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
+---
+
+<BaseLayout
+  locale={locale}
+  title="Pusat Analisis & Wawasan Regulasi (68 Artikel A-to-Z) | Alkanara Konsultan"
+  description="Portal analisis regulasi Think-Tank & Newsroom Grade: 3 artikel flagship Lapisan 1–3 dan peta populasi lengkap 68 artikel A-to-Z PP 28/2025, KBLI 2025, Impor PI, dan Setup Pabrik PMA."
+>
+  <section class="analisis-hub">
+    <div class="container">
+      <div class="analisis-head">
+        <span class="pill-badge">
+          <span class="amber-dot" aria-hidden="true"></span>
+          <span>Newsroom & Think-Tank Grade • 3 Lapisan • 68 Artikel A-to-Z</span>
+        </span>
+        <h1 class="analisis-title display-text">Pusat Analisis & Wawasan Regulasi</h1>
+        <p class="analisis-sub">
+          Kajian mendalam berbasis regulasi 2025–2026 dengan standar editorial 3-zona, jawaban langsung GEO, studi kasus lapangan, dan tautan dasar hukum resmi.
+        </p>
+      </div>
+
+      <!-- 3 Published Flagship Articles -->
+      <section class="flagship-articles">
+        <h2 class="group-heading">Artikel Analisis Unggulan (Terbit Penuh)</h2>
+        <div class="flagship-grid">
+          {ARTICLES.map((art) => (
+            <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="bento-card bento-card--interactive art-card">
+              <div class="art-card__top">
+                <span class="pill-badge">
+                  <span class="amber-dot" aria-hidden="true"></span>
+                  <span>{art.layerLabel}</span>
+                </span>
+                <span class="num-tabular art-card__time">{art.readTime}</span>
+              </div>
+              <h3 class="art-card__title">{art.title}</h3>
+              <p class="art-card__deck">{art.standfirst}</p>
+              <div class="art-card__foot">
+                <span>Baca Analisis Lengkap</span>
+                <span class="dir-flip" aria-hidden="true">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- 68-Article Complete A-to-Z Roadmap -->
+      <section class="roadmap-section">
+        <div class="roadmap-head">
+          <h2 class="group-heading">Peta Populasi Lengkap: 68 Artikel Analisis A-to-Z</h2>
+          <span class="pill-badge num-tabular">14 Lapisan 1 • 44 Lapisan 2 • 10 Lapisan 3</span>
+        </div>
+
+        <div class="roadmap-layers">
+          <div class="bento-card bento-card--subtle roadmap-box">
+            <h3 class="roadmap-box__title">Lapisan 1: Makro & Fondasi Regulasi (14 Artikel Pilar)</h3>
+            <ul class="roadmap-list">
+              {l1Roadmap.map((item) => (
+                <li>
+                  <span class="num-tabular roadmap-num">{String(item.num).padStart(2, '0')}</span>
+                  {item.publishedSlug ? (
+                    <a href={localizedPath(locale, `/analisis/${item.publishedSlug}/`)} class="roadmap-link">
+                      {item.title} <span class="badge-live">Terbit</span>
+                    </a>
+                  ) : (
+                    <span>{item.title}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="bento-card roadmap-box">
+            <h3 class="roadmap-box__title">Lapisan 3: Industry Playbook & Studi Kasus Lintas Sektor (10 Playbook)</h3>
+            <ul class="roadmap-list">
+              {l3Roadmap.map((item) => (
+                <li>
+                  <span class="num-tabular roadmap-num">{String(item.num).padStart(2, '0')}</span>
+                  {item.publishedSlug ? (
+                    <a href={localizedPath(locale, `/analisis/${item.publishedSlug}/`)} class="roadmap-link">
+                      {item.title} <span class="badge-live">Terbit</span>
+                    </a>
+                  ) : (
+                    <span>{item.title}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="bento-card roadmap-box" style="margin-top: 1rem;">
+          <h3 class="roadmap-box__title">Lapisan 2: Analisis Subjek Tunggal A-to-Z (44 Artikel Spesifik)</h3>
+          <ul class="roadmap-list roadmap-list--two-col">
+            {l2Roadmap.map((item) => (
+              <li>
+                <span class="num-tabular roadmap-num">{String(item.num).padStart(2, '0')}</span>
+                {item.publishedSlug ? (
+                  <a href={localizedPath(locale, `/analisis/${item.publishedSlug}/`)} class="roadmap-link">
+                    {item.title} <span class="badge-live">Terbit</span>
+                  </a>
+                ) : (
+                  <span>{item.title}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .analisis-hub {
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .analisis-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 800px;
+    margin-bottom: 2.5rem;
+  }
+
+  .analisis-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.12;
+  }
+
+  .analisis-sub {
+    font-size: 1.02rem;
+    color: var(--color-ink-body);
+  }
+
+  .group-heading {
+    font-size: 1.35rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .flagship-articles {
+    margin-bottom: 3rem;
+  }
+
+  .flagship-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .art-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .art-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .art-card__time {
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+    font-weight: 600;
+  }
+
+  .art-card__title {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .art-card__deck {
+    font-size: 0.9rem;
+    color: var(--color-ink-body);
+    flex-grow: 1;
+  }
+
+  .art-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border-hairline);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-ink-primary);
+  }
+
+  .roadmap-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .roadmap-layers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .roadmap-box__title {
+    font-size: 1.05rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .roadmap-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+  }
+
+  .roadmap-list--two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1.5rem;
+  }
+
+  .roadmap-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .roadmap-num {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--color-amber);
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+  }
+
+  .roadmap-link {
+    font-weight: 700;
+    color: var(--color-ink-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .badge-live {
+    display: inline-block;
+    margin-inline-start: 0.35rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-ink-primary);
+    color: var(--color-amber-bright);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (max-width: 960px) {
+    .flagship-grid,
+    .roadmap-layers,
+    .roadmap-list--two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

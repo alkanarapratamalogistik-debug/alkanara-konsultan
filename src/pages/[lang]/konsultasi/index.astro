@@ -1,0 +1,187 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CLUSTERS } from '@/data/clusters';
+import { SUPPORTED_LOCALES, isValidLocale, type Locale } from '@/lib/i18n';
+import { TRANSLATIONS } from '@/data/translations';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const locale: Locale = isValidLocale(lang) ? lang : 'id';
+const t = TRANSLATIONS[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.nav.consult} | Alkanara Konsultan`}
+  description="Formulir diagnosa kebutuhan izin usaha PP 28/2025, PT PMA, atau Ekspor-Impor Lartas terhubung langsung ke WhatsApp resmi Alkanara (+62 851-0433-0000)."
+>
+  <section class="consult-page">
+    <div class="container">
+      <div class="consult-grid">
+        <div class="consult-intro">
+          <span class="pill-badge">
+            <span class="amber-dot" aria-hidden="true"></span>
+            <span>Respon Cepat • WhatsApp +62 851-0433-0000</span>
+          </span>
+          <h1 class="consult-title display-text">Diagnosa Kebutuhan Izin & Konsultasi</h1>
+          <p class="consult-sub">
+            Pilih profil entitas dan klaster layanan Anda. Sistem akan menyusun ringkasan teknis untuk langsung dikirim ke tim konsultan CV Alkanara melalui WhatsApp resmi.
+          </p>
+
+          <div class="bento-card bento-card--dark" style="width: 100%; margin-top: 0.75rem;">
+            <h2 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Komitmen Layanan</h2>
+            <p style="font-size: 0.9rem;">
+              4 No’s Policy (anti-suap standar korporasi & BUMN) dan Struktur 3 Lapis Biaya transparan (PNBP at-cost tanpa markup).
+            </p>
+          </div>
+        </div>
+
+        <form class="bento-card consult-form" id="consult-form">
+          <div class="form-field">
+            <label for="c-name">Nama & Perusahaan</label>
+            <input id="c-name" type="text" placeholder="Contoh: Budi / PT Nusantara Manufaktur" required />
+          </div>
+
+          <div class="form-field">
+            <label for="c-entity">Status Badan Usaha</label>
+            <select id="c-entity">
+              <option value="PT PMA (Penanaman Modal Asing)">PT PMA (Penanaman Modal Asing)</option>
+              <option value="PT Lokal / PMDN">PT Lokal / PMDN</option>
+              <option value="CV / Perorangan / Koperasi">CV / Perorangan / Koperasi</option>
+              <option value="Perwakilan Asing (KPPA / KP3A / BUJKA)">Perwakilan Asing (KPPA / KP3A / BUJKA)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="c-cluster">Klaster Layanan Utama</label>
+            <select id="c-cluster">
+              {CLUSTERS.map((c) => (
+                <option value={`Klaster ${c.code}: ${c.title.id}`}>
+                  Klaster {c.code}: {c.title.id}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="c-notes">Ringkasan Kebutuhan / Kode HS / KBLI (Opsional)</label>
+            <textarea
+              id="c-notes"
+              rows="3"
+              placeholder="Contoh: Impor mesin bekas BMTB dari Jepang, atau pendirian pabrik PMA di Jawa Barat..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary" style="width: 100%;">
+            <span>Kirim ke WhatsApp (+62 851-0433-0000)</span>
+            <span class="dir-flip" aria-hidden="true">↗</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('consult-form') as HTMLFormElement | null;
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('c-name') as HTMLInputElement).value.trim();
+      const entity = (document.getElementById('c-entity') as HTMLSelectElement).value;
+      const cluster = (document.getElementById('c-cluster') as HTMLSelectElement).value;
+      const notes = (document.getElementById('c-notes') as HTMLTextAreaElement).value.trim();
+
+      const msg = [
+        `Halo Tim Alkanara Konsultan,`,
+        `Nama/Perusahaan: ${name}`,
+        `Entitas: ${entity}`,
+        `Kebutuhan: ${cluster}`,
+        notes ? `Detail: ${notes}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      const waUrl = `https://wa.me/6285104330000?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .consult-page {
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .consult-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .consult-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .consult-title {
+    font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+    line-height: 1.14;
+  }
+
+  .consult-sub {
+    font-size: 1rem;
+    color: var(--color-ink-body);
+  }
+
+  .consult-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink-primary);
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-border-hairline);
+    background-color: var(--color-bg-subtle);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--color-ink-primary);
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: 2px solid var(--color-amber);
+    border-color: transparent;
+    background-color: var(--color-bg-primary);
+  }
+
+  @media (max-width: 860px) {
+    .consult-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

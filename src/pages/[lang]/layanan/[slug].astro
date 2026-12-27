@@ -1,0 +1,385 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EditableMediaSlot from '@/components/EditableMediaSlot.astro';
+import { CLUSTERS, getClusterBySlug } from '@/data/clusters';
+import { LOCALE_META, SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
+import { TRANSLATIONS } from '@/data/translations';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.flatMap((lang) =>
+    CLUSTERS.map((cluster) => ({
+      params: { lang, slug: cluster.slug },
+    }))
+  );
+}
+
+const { lang, slug } = Astro.params;
+const locale: Locale = isValidLocale(lang) ? lang : 'id';
+const cluster = getClusterBySlug(slug || '') || CLUSTERS[0];
+const t = TRANSLATIONS[locale];
+const meta = LOCALE_META[locale];
+
+const relatedClusters = CLUSTERS.filter((c) => cluster.relatedSlugs.includes(c.slug));
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: cluster.title[locale],
+  serviceType: cluster.layerTag,
+  description: cluster.coreService,
+  areaServed: 'ID',
+  inLanguage: meta.schemaLang,
+  provider: {
+    '@type': 'Organization',
+    name: 'Alkanara Konsultan (CV Alkanara)',
+    url: 'https://alkanarakonsultan.com',
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: meta.schemaLang,
+  mainEntity: cluster.qaList.map((qa) => ({
+    '@type': 'Question',
+    name: qa.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: qa.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${cluster.title[locale]} | Alkanara Konsultan`}
+  description={cluster.shortDesc}
+  jsonLd={[serviceSchema, faqSchema]}
+>
+  <article class="cluster-page">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={localizedPath(locale, '/')}>{t.nav.about === 'About Us' ? 'Home' : 'Beranda'}</a>
+        <span aria-hidden="true">/</span>
+        <a href={localizedPath(locale, '/layanan/')}>{t.nav.services}</a>
+        <span aria-hidden="true">/</span>
+        <span class="num-tabular">Klaster {cluster.code}</span>
+      </nav>
+
+      <!-- Header Bento -->
+      <div class="cluster-hero">
+        <div class="cluster-hero__info">
+          <div class="cluster-hero__badges">
+            <span class="pill-badge">
+              <span class="amber-dot" aria-hidden="true"></span>
+              <span class="num-tabular">Klaster {cluster.code}</span>
+            </span>
+            <span class="pill-badge">{cluster.layerTag}</span>
+          </div>
+
+          <h1 class="cluster-hero__title display-text">{cluster.title[locale]}</h1>
+          <p class="cluster-hero__lead">{cluster.coreService}</p>
+
+          <div class="cluster-hero__portals">
+            {cluster.portals.map((p) => (
+              <span class="pill-badge">{p}</span>
+            ))}
+          </div>
+
+          <div class="cluster-hero__actions">
+            <a
+              href="https://wa.me/6285104330000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              <span>{t.hero.ctaSecondary}</span>
+              <span class="dir-flip" aria-hidden="true">↗</span>
+            </a>
+            <a href={localizedPath(locale, `/simulasi/${cluster.simulationSlug}/`)} class="btn btn--outline">
+              <span>{cluster.simulationLabel}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="cluster-hero__media">
+          <EditableMediaSlot
+            slotId={`cluster-${cluster.code}`}
+            alt={cluster.title[locale]}
+            aspectRatio="4 / 3"
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <!-- Technical Points & Regulations Grid -->
+      <div class="cluster-details-grid">
+        <section class="bento-card bento-card--subtle">
+          <h2 class="block-heading">Parameter Teknis & Pembaruan Regulasi</h2>
+          <p class="block-body">{cluster.technicalPoints}</p>
+          <div class="reg-tags">
+            {cluster.regulations.map((reg) => (
+              <span class="pill-badge">{reg}</span>
+            ))}
+          </div>
+        </section>
+
+        <aside class="bento-card bento-card--dark">
+          <span class="pill-badge pill-badge--dark">
+            <span class="amber-dot" aria-hidden="true"></span>
+            <span>Simulasi Proses Interaktif</span>
+          </span>
+          <h2 class="block-heading" style="margin-top: 0.75rem;">{cluster.simulationLabel}</h2>
+          <p class="block-body">
+            Uji alur perizinan langkah demi langkah beserta persyaratan dokumen dan portal pemerintah sebelum mengajukan permohonan resmi.
+          </p>
+          <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            <a href={localizedPath(locale, `/simulasi/${cluster.simulationSlug}/`)} class="btn btn--inverse">
+              <span>Buka Simulasi</span>
+              <span class="dir-flip" aria-hidden="true">↗</span>
+            </a>
+            {cluster.code !== '00' && (
+              <a
+                href={localizedPath(locale, '/layanan/regulasi-oss-kbli-2025/')}
+                class="pill-badge pill-badge--dark"
+              >
+                Fondasi Klaster 00 (PP 28/2025) ↗
+              </a>
+            )}
+          </div>
+        </aside>
+      </div>
+
+      <!-- GEO FAQ Block -->
+      <section class="cluster-section">
+        <div class="section-head-compact">
+          <span class="pill-badge">
+            <span class="amber-dot" aria-hidden="true"></span>
+            <span>Tanya Jawab Teknis (GEO FAQ)</span>
+          </span>
+          <h2 class="block-heading-lg display-text">Pertanyaan Kunci & Jawaban Langsung</h2>
+        </div>
+
+        <div class="faq-grid">
+          {cluster.qaList.map((qa, idx) => (
+            <div class="bento-card faq-card">
+              <span class="faq-card__num num-tabular">Q{idx + 1}</span>
+              <h3 class="faq-card__q">{qa.question}</h3>
+              <p class="faq-card__a">{qa.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Authority & Ecosystem Citations -->
+      <section class="cluster-section">
+        <div class="links-grid">
+          <div class="bento-card">
+            <h2 class="block-heading">Tautan Otoritas Resmi Pemerintah</h2>
+            <p class="block-sub">Rujukan portal resmi dan dasar hukum terverifikasi:</p>
+            <ul class="authority-list">
+              {cluster.officialLinks.map((link) => (
+                <li>
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    <span>{link.label}</span>
+                    <span class="dir-flip" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="bento-card bento-card--subtle">
+            <h2 class="block-heading">Ekosistem & Klaster Terkait</h2>
+            <p class="block-sub">Eksekusi logistik, kepabeanan, pajak & klaster lanjutan:</p>
+            <ul class="authority-list">
+              {cluster.ecosystemLinks.map((link) => (
+                <li>
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    <span>{link.label}</span>
+                    <span class="dir-flip" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+              {relatedClusters.map((rel) => (
+                <li>
+                  <a href={localizedPath(locale, `/layanan/${rel.slug}/`)}>
+                    <span>Klaster {rel.code}: {rel.title[locale]}</span>
+                    <span class="dir-flip" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .cluster-page {
+    padding-block: clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-ink-primary);
+  }
+
+  .cluster-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .cluster-hero__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .cluster-hero__badges,
+  .cluster-hero__portals,
+  .cluster-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cluster-hero__title {
+    font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+    line-height: 1.14;
+  }
+
+  .cluster-hero__lead {
+    font-size: 1rem;
+    color: var(--color-ink-body);
+    line-height: 1.65;
+  }
+
+  .cluster-details-grid,
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .block-heading {
+    font-size: 1.2rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .block-heading-lg {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin-top: 0.5rem;
+  }
+
+  .block-body {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .block-sub {
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 1rem;
+  }
+
+  .reg-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+  }
+
+  .cluster-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .section-head-compact {
+    margin-bottom: 1.25rem;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .faq-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .faq-card__num {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-amber);
+  }
+
+  .faq-card__q {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+
+  .faq-card__a {
+    font-size: 0.925rem;
+    color: var(--color-ink-body);
+    line-height: 1.6;
+  }
+
+  .authority-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .authority-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-border-hairline);
+    background-color: var(--color-bg-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-primary);
+  }
+
+  .authority-list a:hover {
+    border-color: var(--color-ink-primary);
+  }
+
+  @media (max-width: 900px) {
+    .cluster-hero,
+    .cluster-details-grid,
+    .faq-grid,
+    .links-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

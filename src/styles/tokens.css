@@ -1,0 +1,47 @@
+:root {
+  /* Strict Editorial Bento Minimalist Color Tokens
+     White & Light Gray: >80% | Deep Black: ~15% | Amber Gold: 2%-5% max */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F3F4F6;
+  --color-bg-subtle: #F8FAFC;
+
+  --color-ink-primary: #0A0A0A;
+  --color-ink-dark: #111827;
+  --color-ink-body: #4B5563;
+  --color-ink-muted: #6B7280;
+  --color-ink-inverse: #FFFFFF;
+  --color-ink-inverse-muted: #9CA3AF;
+
+  --color-border-hairline: #E5E7EB;
+  --color-border-dark: rgba(255, 255, 255, 0.14);
+
+  /* Amber Gold: strictly 2%-5% micro accents only */
+  --color-amber: #D97706;
+  --color-amber-bright: #F59E0B;
+  --color-amber-soft: rgba(217, 119, 6, 0.1);
+
+  /* Bento Geometry */
+  --radius-bento: 20px;
+  --radius-bento-sm: 16px;
+  --radius-bento-lg: 24px;
+  --radius-media: 22px;
+  --radius-pill: 9999px;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --section-gap: clamp(3.5rem, 6vw, 5.5rem);
+
+  /* Typography */
+  --font-display-latin: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body-latin: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-ja: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-ko: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', 'Tajawal', Tahoma, sans-serif;
+
+  /* Shadows */
+  --shadow-pill: 0 12px 32px -8px rgba(10, 10, 10, 0.28);
+  --shadow-card: 0 1px 2px rgba(10, 10, 10, 0.04);
+  --shadow-card-hover: 0 12px 28px -12px rgba(10, 10, 10, 0.12);
+}

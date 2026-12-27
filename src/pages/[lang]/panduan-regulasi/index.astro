@@ -1,0 +1,6 @@
+---
+import { isValidLocale, localizedPath } from '@/lib/i18n';
+export const prerender = false;
+const locale = isValidLocale(Astro.params.lang) ? Astro.params.lang : 'id';
+return Astro.redirect(localizedPath(locale, '/analisis/'), 301);
+---

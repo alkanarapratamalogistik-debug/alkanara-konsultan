@@ -1,0 +1,128 @@
+---
+interface CardItem {
+  code: string;
+  title: string;
+  desc: string;
+}
+
+interface Props {
+  badge: string;
+  title: string;
+  subtitle: string;
+  cards: CardItem[];
+}
+
+const { badge, title, subtitle, cards } = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <div class="dark-band">
+      <div class="dark-band__intro">
+        <span class="pill-badge pill-badge--dark">
+          <span class="amber-dot" aria-hidden="true"></span>
+          <span>{badge}</span>
+        </span>
+        <h2 class="dark-band__title display-text">{title}</h2>
+        <p class="dark-band__subtitle">{subtitle}</p>
+      </div>
+
+      <div class="dark-band__grid">
+        {cards.map((card) => (
+          <article class="dark-card">
+            <div class="dark-card__top">
+              <span class="dark-card__num num-tabular">{card.code}</span>
+              <span class="amber-dot" aria-hidden="true"></span>
+            </div>
+            <h3 class="dark-card__title">{card.title}</h3>
+            <p class="dark-card__desc">{card.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dark-band {
+    background-color: var(--color-ink-primary);
+    color: var(--color-ink-inverse);
+    border-radius: var(--radius-bento-lg);
+    padding: clamp(2rem, 4.5vw, 3.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .dark-band__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .dark-band__title {
+    color: var(--color-ink-inverse);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  .dark-band__subtitle {
+    color: var(--color-ink-inverse-muted);
+    font-size: 1rem;
+    max-width: 44ch;
+  }
+
+  .dark-band__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .dark-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-bento-sm);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .dark-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dark-card__num {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-amber-bright);
+  }
+
+  .dark-card__title {
+    color: var(--color-ink-inverse);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .dark-card__desc {
+    color: var(--color-ink-inverse-muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 900px) {
+    .dark-band {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dark-band__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

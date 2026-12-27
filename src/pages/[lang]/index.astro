@@ -1,0 +1,15 @@
+---
+import HomePageView from '@/components/HomePageView.astro';
+import { SUPPORTED_LOCALES, isValidLocale, type Locale } from '@/lib/i18n';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const locale: Locale = isValidLocale(lang) ? lang : 'id';
+---
+
+<HomePageView locale={locale} />

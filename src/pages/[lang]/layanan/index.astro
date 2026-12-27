@@ -1,0 +1,166 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CLUSTERS } from '@/data/clusters';
+import { SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
+import { TRANSLATIONS } from '@/data/translations';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const locale: Locale = isValidLocale(lang) ? lang : 'id';
+const t = TRANSLATIONS[locale];
+
+const pageTitle = `${t.nav.services} — 14 Klaster Regulasi | Alkanara Konsultan`;
+const pageDesc =
+  'Indeks lengkap 14 klaster layanan perizinan berusaha PP 28/2025, KBLI 2025, Ekspor-Impor Lartas, PT PMA, BPOM, Halal, SNI, hingga sektor keuangan luar OSS.';
+---
+
+<BaseLayout locale={locale} title={pageTitle} description={pageDesc}>
+  <section class="hub-hero">
+    <div class="container">
+      <div class="hub-head">
+        <span class="pill-badge">
+          <span class="amber-dot" aria-hidden="true"></span>
+          <span>14 Klaster Layanan • PP 28/2025 & Non-OSS</span>
+        </span>
+        <h1 class="hub-title display-text">{t.nav.services} & Direktori 14 Klaster Regulasi</h1>
+        <p class="hub-subtitle">
+          Pilih klaster perizinan di bawah ini untuk melihat cakupan regulasi terbaru, portal pemerintah yang terlibat, tanya jawab teknis GEO, serta tautan otoritas resmi.
+        </p>
+        <div class="hub-actions">
+          <a href={localizedPath(locale, '/direktori-sektor/')} class="btn btn--outline">
+            <span>{t.nav.directory}</span>
+            <span class="dir-flip" aria-hidden="true">↗</span>
+          </a>
+          <a href={localizedPath(locale, '/simulasi/')} class="btn btn--primary">
+            <span>{t.nav.simulation}</span>
+            <span class="dir-flip" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="clusters-grid">
+        {CLUSTERS.map((cluster) => (
+          <a
+            href={localizedPath(locale, `/layanan/${cluster.slug}/`)}
+            class:list={[
+              'bento-card bento-card--interactive cluster-card',
+              { 'bento-card--dark': cluster.isFlagship },
+            ]}
+          >
+            <div class="cluster-card__top">
+              <span class="cluster-card__code num-tabular">Klaster {cluster.code}</span>
+              <span class:list={['pill-badge', { 'pill-badge--dark': cluster.isFlagship }]}>
+                {cluster.isFlagship && <span class="amber-dot" aria-hidden="true"></span>}
+                <span>{cluster.layerTag}</span>
+              </span>
+            </div>
+
+            <h2 class="cluster-card__title">{cluster.title[locale]}</h2>
+            <p class="cluster-card__desc">{cluster.shortDesc}</p>
+
+            <div class="cluster-card__portals">
+              {cluster.portals.map((portal) => (
+                <span class="portal-tag">{portal}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-hero {
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .hub-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 780px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hub-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.12;
+  }
+
+  .hub-subtitle {
+    font-size: 1.05rem;
+    color: var(--color-ink-body);
+  }
+
+  .hub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .clusters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .cluster-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .cluster-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cluster-card__code {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: var(--color-amber);
+  }
+
+  .cluster-card__title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .cluster-card__desc {
+    font-size: 0.925rem;
+    flex-grow: 1;
+  }
+
+  .cluster-card__portals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .portal-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(107, 114, 128, 0.12);
+    color: inherit;
+  }
+
+  @media (max-width: 768px) {
+    .clusters-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

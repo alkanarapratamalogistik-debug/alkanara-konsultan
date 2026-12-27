@@ -1,0 +1,337 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import {
+  LOCALE_META,
+  SUPPORTED_LOCALES,
+  localizedPath,
+  stripLocalePrefix,
+  type Locale,
+} from '@/lib/i18n';
+import { TRANSLATIONS } from '@/data/translations';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = TRANSLATIONS[locale].nav;
+const subPath = stripLocalePrefix(currentPath);
+
+const primaryLangs: Locale[] = ['id', 'en', 'zh', 'ar'];
+const extraLangs: Locale[] = ['es', 'pt', 'vi', 'ko', 'ja'];
+---
+
+<header class="floating-nav-wrap">
+  <nav class="floating-nav" aria-label="Primary Navigation">
+    <a href={localizedPath(locale, '/')} class="floating-nav__brand" aria-label="Alkanara Konsultan Home">
+      <BrandLogo variant="dark" />
+    </a>
+
+    <ul class="floating-nav__links">
+      <li><a href={localizedPath(locale, '/layanan/')}>{t.services}</a></li>
+      <li><a href={localizedPath(locale, '/layanan/ekspor-impor-lartas/')}>{t.flagship}</a></li>
+      <li><a href={localizedPath(locale, '/direktori-sektor/')}>{t.directory}</a></li>
+      <li><a href={localizedPath(locale, '/simulasi/')}>{t.simulation}</a></li>
+      <li><a href={localizedPath(locale, '/analisis/')}>Analisis</a></li>
+      <li><a href={localizedPath(locale, '/tentang-kami/')}>{t.about}</a></li>
+    </ul>
+
+    <div class="floating-nav__actions">
+      <div class="lang-switcher" aria-label="Language Selector">
+        {primaryLangs.map((code) => (
+          <a
+            href={localizedPath(code, subPath)}
+            class:list={['lang-pill', { 'is-active': code === locale }]}
+            hreflang={LOCALE_META[code].hreflang}
+          >
+            {LOCALE_META[code].label}
+          </a>
+        ))}
+        <details class="lang-more">
+          <summary class:list={['lang-pill', { 'is-active': extraLangs.includes(locale) }]}>
+            {extraLangs.includes(locale) ? LOCALE_META[locale].label : t.moreLangs}
+          </summary>
+          <div class="lang-more__menu">
+            {SUPPORTED_LOCALES.map((code) => (
+              <a
+                href={localizedPath(code, subPath)}
+                class:list={['lang-more__item', { 'is-active': code === locale }]}
+                hreflang={LOCALE_META[code].hreflang}
+              >
+                <span>{LOCALE_META[code].nativeLabel}</span>
+                <span class="lang-more__code">{LOCALE_META[code].label}</span>
+              </a>
+            ))}
+          </div>
+        </details>
+      </div>
+
+      <a href={localizedPath(locale, '/konsultasi/')} class="nav-cta">
+        <span>{t.consult}</span>
+        <span class="nav-cta__arrow dir-flip" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <details class="mobile-menu">
+      <summary class="mobile-menu__toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+      </summary>
+      <div class="mobile-menu__panel">
+        <a href={localizedPath(locale, '/layanan/')}>{t.services}</a>
+        <a href={localizedPath(locale, '/layanan/ekspor-impor-lartas/')}>{t.flagship}</a>
+        <a href={localizedPath(locale, '/direktori-sektor/')}>{t.directory}</a>
+        <a href={localizedPath(locale, '/simulasi/')}>{t.simulation}</a>
+        <a href={localizedPath(locale, '/analisis/')}>Analisis</a>
+        <a href={localizedPath(locale, '/tentang-kami/')}>{t.about}</a>
+        <div class="mobile-menu__langs">
+          {SUPPORTED_LOCALES.map((code) => (
+            <a
+              href={localizedPath(code, subPath)}
+              class:list={['lang-pill', { 'is-active': code === locale }]}
+            >
+              {LOCALE_META[code].label}
+            </a>
+          ))}
+        </div>
+        <a href={localizedPath(locale, '/konsultasi/')} class="nav-cta nav-cta--full">
+          <span>{t.consult}</span>
+          <span class="dir-flip" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<style>
+  .floating-nav-wrap {
+    position: sticky;
+    top: 14px;
+    z-index: 50;
+    padding-inline: var(--gutter);
+    margin-bottom: 1rem;
+  }
+
+  .floating-nav {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    background-color: var(--color-ink-primary);
+    color: var(--color-ink-inverse);
+    border-radius: var(--radius-pill);
+    padding-block: 0.55rem;
+    padding-inline: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    box-shadow: var(--shadow-pill);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    position: relative;
+  }
+
+  .floating-nav__brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .floating-nav__links {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #E5E7EB;
+  }
+
+  .floating-nav__links a:hover {
+    color: #FFFFFF;
+  }
+
+  .floating-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 0.2rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .lang-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 0.28rem;
+    padding-inline: 0.55rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #D1D5DB;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .lang-pill:hover {
+    color: #FFFFFF;
+  }
+
+  .lang-pill.is-active {
+    background-color: #FFFFFF;
+    color: var(--color-ink-primary);
+  }
+
+  .lang-more {
+    position: relative;
+  }
+
+  .lang-more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lang-more__menu {
+    position: absolute;
+    inset-block-start: calc(100% + 10px);
+    inset-inline-end: 0;
+    width: 190px;
+    background-color: var(--color-ink-primary);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 0.45rem;
+    box-shadow: var(--shadow-pill);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    z-index: 60;
+  }
+
+  .lang-more__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.65rem;
+    border-radius: 10px;
+    font-size: 0.8125rem;
+    color: #E5E7EB;
+  }
+
+  .lang-more__item:hover,
+  .lang-more__item.is-active {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+  }
+
+  .lang-more__code {
+    font-size: 0.7rem;
+    color: var(--color-amber-bright);
+    font-weight: 700;
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: #FFFFFF;
+    color: var(--color-ink-primary);
+    padding-block: 0.5rem;
+    padding-inline: 1.05rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    transition: background-color 0.15s ease;
+  }
+
+  .nav-cta:hover {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .nav-cta__arrow {
+    color: var(--color-amber);
+    font-weight: 800;
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 1024px) {
+    .floating-nav__links,
+    .floating-nav__actions {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+
+    .mobile-menu__toggle {
+      list-style: none;
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .mobile-menu__toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-menu__toggle span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background-color: #FFFFFF;
+      border-radius: 2px;
+    }
+
+    .mobile-menu__panel {
+      position: absolute;
+      inset-block-start: calc(100% + 10px);
+      inset-inline: 0;
+      background-color: var(--color-ink-primary);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-pill);
+    }
+
+    .mobile-menu__panel > a {
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .mobile-menu__langs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding-block: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-cta--full {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+</style>
