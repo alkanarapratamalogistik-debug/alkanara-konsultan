@@ -4,6 +4,7 @@ import BentoTrainingSimulator from '@/components/BentoTrainingSimulator.astro';
 import { SIMULATIONS, getSimulationBySlug } from '@/data/simulations';
 import { LOCALE_META, SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
 import { TRANSLATIONS } from '@/data/translations';
+import { UI_LABELS } from '@/data/ui-labels';
 
 export const prerender = true;
 
@@ -19,6 +20,7 @@ const { lang, slug } = Astro.params;
 const locale: Locale = isValidLocale(lang) ? lang : 'id';
 const scenario = getSimulationBySlug(slug || '') || SIMULATIONS[0];
 const t = TRANSLATIONS[locale];
+const ui = UI_LABELS[locale];
 const meta = LOCALE_META[locale];
 
 const howToSchema = {
@@ -47,11 +49,11 @@ const howToSchema = {
   <section class="sim-page">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href={localizedPath(locale, '/')}>{t.nav.about === 'About Us' ? 'Home' : 'Beranda'}</a>
+        <a href={localizedPath(locale, '/')}>{ui.home}</a>
         <span aria-hidden="true">/</span>
         <a href={localizedPath(locale, '/simulasi/')}>{t.nav.simulation}</a>
         <span aria-hidden="true">/</span>
-        <span class="num-tabular">Skenario {scenario.code}</span>
+        <span class="num-tabular">{ui.simHub.scenarioPrefix} {scenario.code}</span>
       </nav>
 
       <BentoTrainingSimulator locale={locale} scenario={scenario} />
@@ -61,7 +63,7 @@ const howToSchema = {
 
 <style>
   .sim-page {
-    padding-block: clamp(1.5rem, 3.5vw, 3rem);
+    padding-block: var(--section-gap-tight);
   }
 
   .breadcrumb {

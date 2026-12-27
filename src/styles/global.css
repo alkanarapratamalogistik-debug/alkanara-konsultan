@@ -7,11 +7,12 @@
 }
 
 html {
+  font-size: 16px;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--color-bg-primary);
-  color: var(--color-ink-primary);
+  overflow-x: clip;
 }
 
 body {
@@ -21,100 +22,136 @@ body {
   line-height: 1.55;
   color: var(--color-ink-body);
   background-color: var(--color-bg-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 /* ==========================================================================
-   9-Language :lang() Typography Mapping (01_Master_Setup §4.1)
+   9-Language :lang() Typography Mapping (Scoped to html/body to avoid root rem inflation)
    ========================================================================== */
-:lang(id),
-:lang(en),
-:lang(es),
-:lang(pt) {
+html:lang(id),
+html:lang(en),
+html:lang(es),
+html:lang(pt),
+body:lang(id),
+body:lang(en),
+body:lang(es),
+body:lang(pt) {
   font-family: var(--font-body-latin);
   line-height: 1.55;
 }
 
-:lang(id) h1, :lang(id) h2, :lang(id) h3, :lang(id) .display-text,
-:lang(en) h1, :lang(en) h2, :lang(en) h3, :lang(en) .display-text,
-:lang(es) h1, :lang(es) h2, :lang(es) h3, :lang(es) .display-text,
-:lang(pt) h1, :lang(pt) h2, :lang(pt) h3, :lang(pt) .display-text {
+:lang(id) :is(h1, h2, .display-text),
+:lang(en) :is(h1, h2, .display-text),
+:lang(es) :is(h1, h2, .display-text),
+:lang(pt) :is(h1, h2, .display-text) {
   font-family: var(--font-display-latin);
   letter-spacing: -0.025em;
 }
 
-:lang(vi) {
-  font-family: var(--font-body-latin);
-  line-height: 1.65;
-}
-:lang(vi) h1, :lang(vi) h2, :lang(vi) h3, :lang(vi) .display-text {
+:lang(id) :is(h3, h4),
+:lang(en) :is(h3, h4),
+:lang(es) :is(h3, h4),
+:lang(pt) :is(h3, h4) {
   font-family: var(--font-display-latin);
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-
-:lang(zh) {
-  font-family: var(--font-zh);
-  line-height: 1.7;
-}
-:lang(zh) h1, :lang(zh) h2, :lang(zh) h3, :lang(zh) .display-text {
-  font-family: var(--font-zh);
-  letter-spacing: -0.01em;
-}
-
-:lang(ja) {
-  font-family: var(--font-ja);
-  line-height: 1.75;
-}
-:lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ja) .display-text {
-  font-family: var(--font-ja);
-  letter-spacing: -0.01em;
-}
-
-:lang(ko) {
-  font-family: var(--font-ko);
-  line-height: 1.65;
-}
-:lang(ko) h1, :lang(ko) h2, :lang(ko) h3, :lang(ko) .display-text {
-  font-family: var(--font-ko);
   letter-spacing: -0.015em;
 }
 
-/* Arabic RTL (/ar/): +2px larger body, line-height 1.8, NO letter-spacing, NO italics, NO all-caps */
-:lang(ar) {
+html:lang(vi),
+body:lang(vi) {
+  font-family: var(--font-body-latin);
+  line-height: 1.65;
+}
+:lang(vi) :is(h1, h2, h3, h4, .display-text) {
+  font-family: var(--font-display-latin);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+html:lang(zh),
+body:lang(zh) {
+  font-family: var(--font-zh);
+  line-height: 1.7;
+}
+:lang(zh) :is(h1, h2, h3, h4, .display-text) {
+  font-family: var(--font-zh);
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+html:lang(ja),
+body:lang(ja) {
+  font-family: var(--font-ja);
+  line-height: 1.75;
+}
+:lang(ja) :is(h1, h2, h3, h4, .display-text) {
+  font-family: var(--font-ja);
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+html:lang(ko),
+body:lang(ko) {
+  font-family: var(--font-ko);
+  line-height: 1.65;
+}
+:lang(ko) :is(h1, h2, h3, h4, .display-text) {
+  font-family: var(--font-ko);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* Arabic RTL (/ar/): +2px body on body (NOT html root), line-height 1.8, NO letter-spacing, NO italics, NO all-caps */
+html:lang(ar) {
+  font-family: var(--font-ar);
+}
+body:lang(ar) {
   font-family: var(--font-ar);
   font-size: 1.125rem;
   line-height: 1.8;
 }
-:lang(ar) h1,
-:lang(ar) h2,
-:lang(ar) h3,
-:lang(ar) h4,
-:lang(ar) .display-text,
-:lang(ar) .pill-badge,
-:lang(ar) * {
+:lang(ar),
+:lang(ar)::before,
+:lang(ar)::after {
   letter-spacing: 0 !important;
   font-style: normal !important;
   text-transform: none !important;
 }
-:lang(ar) h1,
-:lang(ar) h2,
-:lang(ar) h3 {
+:lang(ar) :is(h1, h2, h3, h4, .display-text) {
   font-family: var(--font-ar);
   line-height: 1.35;
+}
+:lang(ar) :is(.pill-badge, .btn),
+:lang(vi) :is(.pill-badge, .btn) {
+  line-height: 1.4;
 }
 
 /* ==========================================================================
    RTL Mirroring Rules (CSS Logical Properties + Selective Icon Flip)
    ========================================================================== */
 [dir='rtl'] .dir-flip {
+  display: inline-block;
   transform: scaleX(-1);
+}
+
+[dir='rtl'] .no-flip {
+  transform: none;
 }
 
 .num-tabular {
   font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+
+.ltr-isolate {
   direction: ltr;
-  unicode-bidi: embed;
+  unicode-bidi: isolate;
 }
 
 /* ==========================================================================
@@ -146,14 +183,17 @@ a {
   padding-block: var(--section-gap);
 }
 
+.section + .section {
+  padding-top: 0;
+}
+
 /* Bento Card Primitives */
 .bento-card {
   background-color: var(--color-bg-primary);
   border: 1px solid var(--color-border-hairline);
   border-radius: var(--radius-bento);
-  padding: clamp(1.25rem, 2.5vw, 2rem);
+  padding: var(--card-pad);
   box-shadow: var(--shadow-card);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .bento-card--subtle {
@@ -167,9 +207,7 @@ a {
   border-color: var(--color-border-dark);
 }
 
-.bento-card--dark h2,
-.bento-card--dark h3,
-.bento-card--dark h4 {
+.bento-card--dark :is(h1, h2, h3, h4, .stat-card__val) {
   color: var(--color-ink-inverse);
 }
 
@@ -177,10 +215,18 @@ a {
   color: var(--color-ink-inverse-muted);
 }
 
+.bento-card--dark .stat-card__label {
+  color: #E5E7EB;
+}
+
+.bento-card--interactive {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
 .bento-card--interactive:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-card-hover);
-  border-color: #D1D5DB;
+  border-color: var(--color-border-hover);
 }
 
 /* Pill Badges */
@@ -196,11 +242,12 @@ a {
   color: var(--color-ink-primary);
   font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
+  max-width: 100%;
 }
 
 .pill-badge--dark {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: var(--color-surface-dark-elevated);
   border-color: var(--color-border-dark);
   color: var(--color-ink-inverse);
 }
@@ -219,15 +266,15 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding-block: 0.82rem;
+  padding-block: 0.75rem;
   padding-inline: 1.5rem;
   border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 0.9375rem;
-  line-height: 1.2;
+  line-height: 1.25;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   white-space: nowrap;
 }
 
@@ -237,7 +284,7 @@ a {
 }
 
 .btn--primary:hover {
-  background-color: #1F2937;
+  background-color: var(--color-surface-dark-hover);
   transform: translateY(-1px);
 }
 
@@ -249,7 +296,9 @@ a {
 
 .btn--outline:hover {
   background-color: var(--color-bg-secondary);
-  border-color: #D1D5DB;
+  border-color: var(--color-border-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
 }
 
 .btn--inverse {
@@ -259,6 +308,7 @@ a {
 
 .btn--inverse:hover {
   background-color: var(--color-bg-secondary);
+  transform: translateY(-1px);
 }
 
 /* Focus visibility */

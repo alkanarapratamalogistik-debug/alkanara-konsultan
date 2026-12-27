@@ -4,6 +4,7 @@ import EditableMediaSlot from '@/components/EditableMediaSlot.astro';
 import DarkBand from '@/components/DarkBand.astro';
 import { SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
 import { TRANSLATIONS } from '@/data/translations';
+import { UI_LABELS } from '@/data/ui-labels';
 
 export const prerender = true;
 
@@ -14,38 +15,29 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const locale: Locale = isValidLocale(lang) ? lang : 'id';
 const t = TRANSLATIONS[locale];
+const ui = UI_LABELS[locale];
 ---
 
-<BaseLayout
-  locale={locale}
-  title={`${t.nav.about} — CV Alkanara (Alkanara Konsultan)`}
-  description="Profil resmi CV Alkanara (Alkanara Konsultan) berdiri sejak April 2015 di Bandung, bagian dari ekosistem PT Alkanara Pratama Logistik, MUC Consulting, dan Finder U-CoE Unpad."
->
+<BaseLayout locale={locale} title={ui.about.metaTitle} description={ui.about.metaDesc}>
   <section class="about-hero">
     <div class="container">
       <div class="about-grid">
         <div class="about-info">
           <span class="pill-badge">
             <span class="amber-dot" aria-hidden="true"></span>
-            <span>Berdiri April 2015 • Bandung & Jakarta Utara</span>
+            <span>{ui.about.badge}</span>
           </span>
-          <h1 class="about-title display-text">CV Alkanara (Alkanara Konsultan)</h1>
-          <p class="about-lead">
-            Pilar legalitas dan kepatuhan regulasi dalam ekosistem terpadu PT Alkanara Pratama Logistik (<code>alkanaralogistik.com</code>). Kami menjembatani regulasi pemerintah Indonesia dengan kebutuhan operasional korporasi lokal maupun investor asing (PT PMA).
-          </p>
+          <h1 class="about-title display-text">{ui.about.title}</h1>
+          <p class="about-lead">{ui.about.lead}</p>
 
           <div class="office-cards">
             <div class="bento-card bento-card--subtle">
-              <h2 class="office-title">Kantor Pusat Bandung</h2>
-              <p class="office-addr">
-                Jl. Merkuri Selatan XVI No. 16B, Manjahlega, Rancasari, Kota Bandung (terhubung dengan HQ Logistik di Jl. Kosar No. 150, Ujung Berung, Bandung 40619).
-              </p>
+              <h2 class="office-title">{ui.about.bandungTitle}</h2>
+              <p class="office-addr">{ui.about.bandungAddr}</p>
             </div>
             <div class="bento-card bento-card--subtle">
-              <h2 class="office-title">Operasional Jakarta Utara</h2>
-              <p class="office-addr">
-                Komplek Walikota Sukapura, Jl. Merak Blok Q4 No. 10, Jakarta Utara (Operasional Pelabuhan Tanjung Priok & Bandara Soekarno-Hatta).
-              </p>
+              <h2 class="office-title">{ui.about.jakartaTitle}</h2>
+              <p class="office-addr">{ui.about.jakartaAddr}</p>
             </div>
           </div>
 
@@ -60,7 +52,8 @@ const t = TRANSLATIONS[locale];
               rel="noopener noreferrer"
               class="btn btn--outline"
             >
-              <span>LinkedIn Alkanara Konsultan ↗</span>
+              <span>{ui.footer.linkedInKonsultan}</span>
+              <span class="dir-flip" aria-hidden="true">↗</span>
             </a>
             <a
               href="https://alkanaralogistik.com/"
@@ -68,7 +61,8 @@ const t = TRANSLATIONS[locale];
               rel="noopener noreferrer"
               class="btn btn--outline"
             >
-              <span>alkanaralogistik.com ↗</span>
+              <span>alkanaralogistik.com</span>
+              <span class="dir-flip" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -76,8 +70,9 @@ const t = TRANSLATIONS[locale];
         <div class="about-media">
           <EditableMediaSlot
             slotId="about-team-office"
-            alt="Tim dan Kantor CV Alkanara (Alkanara Konsultan)"
+            alt={ui.about.title}
             aspectRatio="4 / 5"
+            className="about-media-slot"
             loading="eager"
           />
         </div>
@@ -96,41 +91,39 @@ const t = TRANSLATIONS[locale];
     <div class="container">
       <div class="partners-grid">
         <div class="bento-card">
-          <span class="pill-badge">Sister Company</span>
+          <span class="pill-badge">{ui.about.sisterLabel}</span>
           <h2 class="partner-title">PT Alkanara Pratama Logistik</h2>
-          <p class="partner-desc">
-            Eksekusi fisik Sea/Air Freight, PPJK resmi, dan Control Tower Pra-Audit H-5 di Tanjung Priok dan Bandara Soekarno-Hatta.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <p class="partner-desc">{ui.about.sisterDesc}</p>
+          <div class="partner-links">
             <a href="https://alkanaralogistik.com/" target="_blank" rel="noopener noreferrer" class="partner-link">
-              alkanaralogistik.com ↗
+              <span>alkanaralogistik.com</span>
+              <span class="dir-flip" aria-hidden="true">↗</span>
             </a>
             <a href="https://www.youtube.com/@ALKANARALOGISTIK_YT" target="_blank" rel="noopener noreferrer" class="partner-link">
-              YouTube ↗
+              <span>YouTube</span>
+              <span class="dir-flip" aria-hidden="true">↗</span>
             </a>
             <a href="https://www.linkedin.com/company/alkanara-logistik/" target="_blank" rel="noopener noreferrer" class="partner-link">
-              LinkedIn ↗
+              <span>LinkedIn</span>
+              <span class="dir-flip" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
         <div class="bento-card bento-card--subtle">
-          <span class="pill-badge">Mitra Pajak & Hukum</span>
+          <span class="pill-badge">{ui.about.taxLabel}</span>
           <h2 class="partner-title">MUC Consulting</h2>
-          <p class="partner-desc">
-            Dukungan perpajakan korporasi, sinkronisasi Coretax DJP, serta penyusunan Transfer Pricing Documentation (PMK 172/2023).
-          </p>
+          <p class="partner-desc">{ui.about.taxDesc}</p>
           <a href="https://muc.co.id/" target="_blank" rel="noopener noreferrer" class="partner-link">
-            Kunjungi muc.co.id ↗
+            <span>{ui.about.visitLink} muc.co.id</span>
+            <span class="dir-flip" aria-hidden="true">↗</span>
           </a>
         </div>
 
         <div class="bento-card">
-          <span class="pill-badge">Kolaborasi Akademik</span>
-          <h2 class="partner-title">Finder U-CoE Universitas Padjadjaran</h2>
-          <p class="partner-desc">
-            Kolaborasi riset kebijakan industri, tata kelola rantai pasok, dan kajian regulasi berbasis bukti bersama Universitas Padjadjaran.
-          </p>
+          <span class="pill-badge">{ui.about.academicLabel}</span>
+          <h2 class="partner-title">{ui.about.academicTitle}</h2>
+          <p class="partner-desc">{ui.about.academicDesc}</p>
         </div>
       </div>
     </div>
@@ -139,7 +132,7 @@ const t = TRANSLATIONS[locale];
 
 <style>
   .about-hero {
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+    padding-block: var(--section-gap-tight);
   }
 
   .about-grid {
@@ -170,7 +163,7 @@ const t = TRANSLATIONS[locale];
   .office-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: var(--bento-gap);
     width: 100%;
   }
 
@@ -194,7 +187,7 @@ const t = TRANSLATIONS[locale];
   .partners-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    gap: var(--bento-gap-lg);
   }
 
   .partner-title {
@@ -209,7 +202,16 @@ const t = TRANSLATIONS[locale];
     margin-bottom: 0.9rem;
   }
 
+  .partner-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
   .partner-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--color-ink-primary);
@@ -222,6 +224,11 @@ const t = TRANSLATIONS[locale];
     .office-cards,
     .partners-grid {
       grid-template-columns: 1fr;
+    }
+
+    :global(.about-media-slot) {
+      aspect-ratio: 16 / 10 !important;
+      max-height: 440px;
     }
   }
 </style>

@@ -1,6 +1,7 @@
 ---
 import { SIMULATIONS, type SimulationScenario } from '@/data/simulations';
 import { localizedPath, type Locale } from '@/lib/i18n';
+import { UI_LABELS } from '@/data/ui-labels';
 
 interface Props {
   locale: Locale;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { locale, scenario } = Astro.props;
+const ui = UI_LABELS[locale];
 ---
 
 <div class="sim-shell" id="bento-simulator" data-total-steps={scenario.steps.length}>
@@ -17,7 +19,7 @@ const { locale, scenario } = Astro.props;
       <div class="sim-header__badges">
         <span class="pill-badge">
           <span class="amber-dot" aria-hidden="true"></span>
-          <span class="num-tabular">Skenario {scenario.code}</span>
+          <span class="num-tabular">{ui.simHub.scenarioPrefix} {scenario.code}</span>
         </span>
         <span class="pill-badge">{scenario.complexity}</span>
         <span class="pill-badge num-tabular">SLA: {scenario.totalTime}</span>
@@ -31,11 +33,12 @@ const { locale, scenario } = Astro.props;
     <h1 class="sim-header__title display-text">{scenario.title}</h1>
     <p class="sim-header__summary">{scenario.focusSummary}</p>
 
-    <div class="scenario-switcher" aria-label="Pilih Skenario Simulasi">
+    <div class="scenario-switcher" aria-label="Scenario Switcher">
       {SIMULATIONS.map((item) => (
         <a
           href={localizedPath(locale, `/simulasi/${item.slug}/`)}
           class:list={['switcher-chip', { 'is-active': item.slug === scenario.slug }]}
+          aria-current={item.slug === scenario.slug ? 'page' : undefined}
         >
           <span class="num-tabular">{item.code}</span>
           <span>{item.title.replace(/^Simulasi\s+/i, '').split('(')[0].trim()}</span>
@@ -45,11 +48,13 @@ const { locale, scenario } = Astro.props;
   </div>
 
   <!-- Control Tower Progress Bar -->
-  <div class="control-tower-bar" role="tablist" aria-label="Tahapan Control Tower">
+  <div class="control-tower-bar" role="tablist" aria-label="Control Tower">
     {scenario.steps.map((step, idx) => (
       <button
         type="button"
         role="tab"
+        id={`sim-tab-${idx}`}
+        aria-controls={`sim-panel-${idx}`}
         aria-selected={idx === 0 ? 'true' : 'false'}
         class:list={['ct-step', { 'is-active': idx === 0 }]}
         data-step-trigger={idx}
@@ -63,13 +68,19 @@ const { locale, scenario } = Astro.props;
   <!-- Main 60 / 40 Bento Training Workspace -->
   <div class="sim-workspace">
     {scenario.steps.map((step, idx) => (
-      <div class:list={['sim-step-panel', { 'is-active': idx === 0 }]} data-step-panel={idx}>
+      <div
+        role="tabpanel"
+        id={`sim-panel-${idx}`}
+        aria-labelledby={`sim-tab-${idx}`}
+        class:list={['sim-step-panel', { 'is-active': idx === 0 }]}
+        data-step-panel={idx}
+      >
         <!-- Left Panel (60%): Lead Regulatory Trainer Narrative & Decision Points -->
         <div class="bento-card sim-panel-left">
           <div class="sim-step-eyebrow">
             <span class="pill-badge">
               <span class="amber-dot" aria-hidden="true"></span>
-              <span class="num-tabular">Tahap {step.num} dari {scenario.steps.length}</span>
+              <span>{ui.simUI.stepLabel} {step.num} {ui.simUI.ofLabel} {scenario.steps.length}</span>
             </span>
           </div>
 
@@ -83,6 +94,7 @@ const { locale, scenario } = Astro.props;
                 {step.decision.options.map((opt, optIdx) => (
                   <button
                     type="button"
+                    aria-pressed={optIdx === 0 ? 'true' : 'false'}
                     class:list={['decision-chip', { 'is-selected': optIdx === 0 }]}
                     data-decision-btn
                     data-outcome-title={opt.outcomeTitle}
@@ -101,11 +113,13 @@ const { locale, scenario } = Astro.props;
               >
                 <strong data-outcome-title-el>{step.decision.options[0].outcomeTitle}</strong>
                 <p data-outcome-text-el>{step.decision.options[0].outcomeText}</p>
-                {step.decision.options[0].extraSla && (
-                  <span class="decision-outcome__sla" data-outcome-sla-el>
-                    {step.decision.options[0].extraSla}
-                  </span>
-                )}
+                <span
+                  class="decision-outcome__sla"
+                  data-outcome-sla-el
+                  hidden={!step.decision.options[0].extraSla}
+                >
+                  {step.decision.options[0].extraSla || ''}
+                </span>
               </div>
             </div>
           )}
@@ -114,7 +128,7 @@ const { locale, scenario } = Astro.props;
           <div class="red-flag-box">
             <div class="red-flag-box__head">
               <span class="amber-dot" aria-hidden="true"></span>
-              <strong>Catatan Mentor & Jebakan Lapangan (Red-Flag Alert)</strong>
+              <strong>{ui.simUI.redFlagTitle}</strong>
             </div>
             <p>{step.redFlag}</p>
           </div>
@@ -124,24 +138,24 @@ const { locale, scenario } = Astro.props;
         <aside class="bento-card bento-card--subtle sim-panel-right">
           <div class="tech-meta">
             <div class="tech-meta__row">
-              <span class="tech-meta__label">Portal Resmi</span>
+              <span class="tech-meta__label">{ui.simUI.officialPortal}</span>
               <a href={step.portalUrl} target="_blank" rel="noopener noreferrer" class="tech-meta__portal">
                 <span>{step.portalName}</span>
                 <span class="dir-flip" aria-hidden="true">↗</span>
               </a>
             </div>
             <div class="tech-meta__row">
-              <span class="tech-meta__label">Dasar Regulasi</span>
+              <span class="tech-meta__label">{ui.simUI.regBasis}</span>
               <span class="tech-meta__val">{step.regulation}</span>
             </div>
             <div class="tech-meta__row">
-              <span class="tech-meta__label">SLA / Fiktif Positif</span>
+              <span class="tech-meta__label">{ui.simUI.slaLabel}</span>
               <span class="tech-meta__val num-tabular">{step.sla}</span>
             </div>
           </div>
 
           <div class="checklist-box">
-            <h3 class="checklist-box__title">Checklist Dokumen & Output</h3>
+            <h3 class="checklist-box__title">{ui.simUI.checklistTitle}</h3>
             <ul class="checklist-list">
               {step.checklist.map((item) => (
                 <li>
@@ -156,17 +170,13 @@ const { locale, scenario } = Astro.props;
 
           <div class="sim-actions">
             {idx < scenario.steps.length - 1 ? (
-              <button type="button" class="btn btn--primary" data-next-step={idx + 1} style="width: 100%;">
-                <span>Lanjut ke Tahap Berikutnya</span>
+              <button type="button" class="btn btn--primary" data-next-step={idx + 1}>
+                <span>{ui.simUI.nextStep}</span>
                 <span class="dir-flip" aria-hidden="true">→</span>
               </button>
             ) : (
-              <a
-                href={localizedPath(locale, '/konsultasi/')}
-                class="btn btn--primary"
-                style="width: 100%;"
-              >
-                <span>Selesai — Uji Dokumen Bersama Tim Alkanara</span>
+              <a href={localizedPath(locale, '/konsultasi/')} class="btn btn--primary">
+                <span>{ui.simUI.finishCta}</span>
                 <span class="dir-flip" aria-hidden="true">↗</span>
               </a>
             )}
@@ -176,10 +186,9 @@ const { locale, scenario } = Astro.props;
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--outline"
-              style="width: 100%;"
             >
               <span class="amber-dot" aria-hidden="true"></span>
-              <span>Uji Dokumen via WhatsApp (+62 851-0433-0000)</span>
+              <span>{ui.simUI.whatsappCta}</span>
             </a>
           </div>
         </aside>
@@ -191,8 +200,9 @@ const { locale, scenario } = Astro.props;
 <script>
   const shell = document.getElementById('bento-simulator');
   if (shell) {
-    const triggers = shell.querySelectorAll<HTMLButtonElement>('[data-step-trigger]');
+    const triggers = Array.from(shell.querySelectorAll<HTMLButtonElement>('[data-step-trigger]'));
     const panels = shell.querySelectorAll<HTMLElement>('[data-step-panel]');
+    const ctBar = shell.querySelector<HTMLElement>('.control-tower-bar');
 
     const activateStep = (targetIdx: number) => {
       triggers.forEach((btn, idx) => {
@@ -206,10 +216,18 @@ const { locale, scenario } = Astro.props;
       });
     };
 
-    triggers.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.stepTrigger || 0);
-        activateStep(idx);
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateStep(idx));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          const next = (idx + 1) % triggers.length;
+          triggers[next]?.focus();
+          activateStep(next);
+        } else if (e.key === 'ArrowLeft') {
+          const prev = (idx - 1 + triggers.length) % triggers.length;
+          triggers[prev]?.focus();
+          activateStep(prev);
+        }
       });
     });
 
@@ -217,7 +235,7 @@ const { locale, scenario } = Astro.props;
       nextBtn.addEventListener('click', () => {
         const idx = Number(nextBtn.dataset.nextStep || 0);
         activateStep(idx);
-        shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        ctBar?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
 
@@ -230,12 +248,20 @@ const { locale, scenario } = Astro.props;
 
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          buttons.forEach((b) => b.classList.remove('is-selected'));
+          buttons.forEach((b) => {
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-pressed', 'false');
+          });
           btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
 
           if (titleEl) titleEl.textContent = btn.dataset.outcomeTitle || '';
           if (textEl) textEl.textContent = btn.dataset.outcomeText || '';
-          if (slaEl) slaEl.textContent = btn.dataset.extraSla || '';
+          if (slaEl) {
+            const sla = btn.dataset.extraSla || '';
+            slaEl.textContent = sla;
+            slaEl.hidden = !sla;
+          }
           if (outcomeEl) {
             outcomeEl.classList.toggle('is-blocked', btn.dataset.blocked === 'true');
           }
@@ -297,8 +323,9 @@ const { locale, scenario } = Astro.props;
   .scenario-switcher {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    padding-top: 0.5rem;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding-top: 0.9rem;
     border-top: 1px solid var(--color-border-hairline);
   }
 
@@ -306,13 +333,16 @@ const { locale, scenario } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.35rem 0.75rem;
+    min-height: 36px;
+    padding: 0.45rem 0.85rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--color-border-hairline);
     background-color: var(--color-bg-subtle);
     font-size: 0.78rem;
     font-weight: 600;
+    line-height: 1.25;
     color: var(--color-ink-body);
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
   .switcher-chip:hover {
@@ -326,10 +356,10 @@ const { locale, scenario } = Astro.props;
     color: var(--color-ink-inverse);
   }
 
-  /* Control Tower 5-Step Progress Bar */
+  /* Control Tower Progress Bar */
   .control-tower-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 0.6rem;
   }
 
@@ -350,6 +380,11 @@ const { locale, scenario } = Astro.props;
     transition: all 0.15s ease;
   }
 
+  .ct-step:hover:not(.is-active) {
+    border-color: var(--color-ink-primary);
+    color: var(--color-ink-primary);
+  }
+
   .ct-step__num {
     display: inline-flex;
     align-items: center;
@@ -365,9 +400,14 @@ const { locale, scenario } = Astro.props;
   }
 
   .ct-step.is-done {
-    background-color: var(--color-ink-primary);
+    background-color: var(--color-bg-primary);
     border-color: var(--color-ink-primary);
-    color: var(--color-ink-inverse);
+    color: var(--color-ink-primary);
+  }
+
+  .ct-step.is-done .ct-step__num {
+    background-color: var(--color-ink-primary);
+    color: #FFFFFF;
   }
 
   .ct-step.is-active {
@@ -386,7 +426,7 @@ const { locale, scenario } = Astro.props;
   .sim-step-panel {
     display: none;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 1.25rem;
+    gap: var(--bento-gap-lg);
     align-items: start;
   }
 
@@ -434,6 +474,7 @@ const { locale, scenario } = Astro.props;
   }
 
   .decision-chip {
+    min-height: 40px;
     padding: 0.5rem 0.9rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--color-border-hairline);
@@ -442,7 +483,15 @@ const { locale, scenario } = Astro.props;
     font-family: inherit;
     font-size: 0.83rem;
     font-weight: 600;
+    line-height: 1.35;
+    text-align: start;
     cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .decision-chip:hover:not(.is-selected) {
+    border-color: var(--color-ink-primary);
+    background-color: var(--color-bg-secondary);
   }
 
   .decision-chip.is-selected {
@@ -455,7 +504,7 @@ const { locale, scenario } = Astro.props;
     background-color: #FFFFFF;
     border: 1px solid var(--color-border-hairline);
     border-inline-start: 3px solid var(--color-ink-primary);
-    border-radius: 12px;
+    border-radius: var(--radius-bento-sm);
     padding: 0.85rem 1rem;
     display: flex;
     flex-direction: column;
@@ -465,45 +514,55 @@ const { locale, scenario } = Astro.props;
 
   .decision-outcome.is-blocked {
     border-inline-start-color: var(--color-amber);
-    background-color: rgba(245, 158, 11, 0.06);
+    background-color: var(--color-amber-soft);
   }
 
   .decision-outcome__sla {
     font-size: 0.78rem;
     font-weight: 700;
-    color: var(--color-amber);
+    color: var(--color-amber-text);
   }
 
   .red-flag-box {
     border: 1px solid var(--color-border-hairline);
     border-inline-start: 3px solid var(--color-amber);
-    border-radius: 14px;
+    border-radius: var(--radius-bento-sm);
     padding: 1rem 1.15rem;
-    background-color: #FFFFFF;
+    background-color: rgba(217, 119, 6, 0.04);
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
     font-size: 0.88rem;
   }
 
+  .red-flag-box p {
+    line-height: 1.6;
+  }
+
   .red-flag-box__head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.5rem;
     color: var(--color-ink-primary);
   }
 
+  .red-flag-box__head .amber-dot {
+    margin-top: 0.42rem;
+  }
+
   .sim-panel-right {
+    position: sticky;
+    top: 90px;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.15rem;
   }
 
   .tech-meta {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    padding-bottom: 1rem;
+    padding-bottom: 1.15rem;
     border-bottom: 1px solid var(--color-border-hairline);
   }
 
@@ -536,6 +595,11 @@ const { locale, scenario } = Astro.props;
     text-underline-offset: 3px;
   }
 
+  .checklist-box {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border-hairline);
+  }
+
   .checklist-box__title {
     font-size: 0.9rem;
     margin-bottom: 0.65rem;
@@ -547,21 +611,38 @@ const { locale, scenario } = Astro.props;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.4rem;
   }
 
   .check-item {
     display: flex;
     align-items: flex-start;
     gap: 0.55rem;
+    padding: 0.35rem 0.5rem;
+    margin-inline: -0.5rem;
+    border-radius: 10px;
     font-size: 0.85rem;
+    line-height: 1.45;
     color: var(--color-ink-body);
     cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .check-item:hover {
+    background-color: rgba(255, 255, 255, 0.65);
   }
 
   .check-item input {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
     margin-top: 0.2rem;
     accent-color: var(--color-ink-primary);
+  }
+
+  .check-item:has(input:checked) span {
+    color: var(--color-ink-muted);
+    text-decoration: line-through;
   }
 
   .sim-actions {
@@ -570,9 +651,44 @@ const { locale, scenario } = Astro.props;
     gap: 0.6rem;
   }
 
+  .sim-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    padding-block: 0.78rem;
+    padding-inline: 1.1rem;
+  }
+
   @media (max-width: 960px) {
     .sim-step-panel.is-active {
       grid-template-columns: 1fr;
+    }
+
+    .sim-panel-right {
+      position: static;
+    }
+
+    .control-tower-bar {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(150px, 1fr);
+      grid-template-columns: none;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .switcher-chip {
+      min-height: 40px;
+    }
+
+    .sim-step-panel .bento-card {
+      padding: 1.1rem;
+    }
+
+    .decision-box {
+      padding: 0.9rem;
     }
   }
 </style>

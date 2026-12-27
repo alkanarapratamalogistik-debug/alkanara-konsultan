@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ARTICLES, ARTICLE_ROADMAP_68 } from '@/data/articles';
 import { SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
+import { UI_LABELS } from '@/data/ui-labels';
 
 export const prerender = true;
 
@@ -11,33 +12,28 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 const locale: Locale = isValidLocale(lang) ? lang : 'id';
+const ui = UI_LABELS[locale];
 
 const l1Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 1);
 const l2Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 2);
 const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
 ---
 
-<BaseLayout
-  locale={locale}
-  title="Pusat Analisis & Wawasan Regulasi (68 Artikel A-to-Z) | Alkanara Konsultan"
-  description="Portal analisis regulasi Think-Tank & Newsroom Grade: 3 artikel flagship Lapisan 1–3 dan peta populasi lengkap 68 artikel A-to-Z PP 28/2025, KBLI 2025, Impor PI, dan Setup Pabrik PMA."
->
+<BaseLayout locale={locale} title={ui.analisisHub.metaTitle} description={ui.analisisHub.metaDesc}>
   <section class="analisis-hub">
     <div class="container">
       <div class="analisis-head">
         <span class="pill-badge">
           <span class="amber-dot" aria-hidden="true"></span>
-          <span>Newsroom & Think-Tank Grade • 3 Lapisan • 68 Artikel A-to-Z</span>
+          <span>{ui.analisisHub.badge}</span>
         </span>
-        <h1 class="analisis-title display-text">Pusat Analisis & Wawasan Regulasi</h1>
-        <p class="analisis-sub">
-          Kajian mendalam berbasis regulasi 2025–2026 dengan standar editorial 3-zona, jawaban langsung GEO, studi kasus lapangan, dan tautan dasar hukum resmi.
-        </p>
+        <h1 class="analisis-title display-text">{ui.analisisHub.title}</h1>
+        <p class="analisis-sub">{ui.analisisHub.subtitle}</p>
       </div>
 
       <!-- 3 Published Flagship Articles -->
       <section class="flagship-articles">
-        <h2 class="group-heading">Artikel Analisis Unggulan (Terbit Penuh)</h2>
+        <h2 class="group-heading">{ui.analisisHub.flagshipHeading}</h2>
         <div class="flagship-grid">
           {ARTICLES.map((art) => (
             <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="bento-card bento-card--interactive art-card">
@@ -51,7 +47,7 @@ const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
               <h3 class="art-card__title">{art.title}</h3>
               <p class="art-card__deck">{art.standfirst}</p>
               <div class="art-card__foot">
-                <span>Baca Analisis Lengkap</span>
+                <span>{ui.analisisHub.readMore}</span>
                 <span class="dir-flip" aria-hidden="true">→</span>
               </div>
             </a>
@@ -62,20 +58,20 @@ const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
       <!-- 68-Article Complete A-to-Z Roadmap -->
       <section class="roadmap-section">
         <div class="roadmap-head">
-          <h2 class="group-heading">Peta Populasi Lengkap: 68 Artikel Analisis A-to-Z</h2>
-          <span class="pill-badge num-tabular">14 Lapisan 1 • 44 Lapisan 2 • 10 Lapisan 3</span>
+          <h2 class="group-heading">{ui.analisisHub.roadmapHeading}</h2>
+          <span class="pill-badge num-tabular">{ui.analisisHub.roadmapBadge}</span>
         </div>
 
         <div class="roadmap-layers">
           <div class="bento-card bento-card--subtle roadmap-box">
-            <h3 class="roadmap-box__title">Lapisan 1: Makro & Fondasi Regulasi (14 Artikel Pilar)</h3>
+            <h3 class="roadmap-box__title">{ui.analisisHub.l1Heading}</h3>
             <ul class="roadmap-list">
               {l1Roadmap.map((item) => (
                 <li>
                   <span class="num-tabular roadmap-num">{String(item.num).padStart(2, '0')}</span>
                   {item.publishedSlug ? (
                     <a href={localizedPath(locale, `/analisis/${item.publishedSlug}/`)} class="roadmap-link">
-                      {item.title} <span class="badge-live">Terbit</span>
+                      {item.title} <span class="badge-live">{ui.analisisHub.liveBadge}</span>
                     </a>
                   ) : (
                     <span>{item.title}</span>
@@ -86,14 +82,14 @@ const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
           </div>
 
           <div class="bento-card roadmap-box">
-            <h3 class="roadmap-box__title">Lapisan 3: Industry Playbook & Studi Kasus Lintas Sektor (10 Playbook)</h3>
+            <h3 class="roadmap-box__title">{ui.analisisHub.l3Heading}</h3>
             <ul class="roadmap-list">
               {l3Roadmap.map((item) => (
                 <li>
                   <span class="num-tabular roadmap-num">{String(item.num).padStart(2, '0')}</span>
                   {item.publishedSlug ? (
                     <a href={localizedPath(locale, `/analisis/${item.publishedSlug}/`)} class="roadmap-link">
-                      {item.title} <span class="badge-live">Terbit</span>
+                      {item.title} <span class="badge-live">{ui.analisisHub.liveBadge}</span>
                     </a>
                   ) : (
                     <span>{item.title}</span>
@@ -104,15 +100,15 @@ const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
           </div>
         </div>
 
-        <div class="bento-card roadmap-box" style="margin-top: 1rem;">
-          <h3 class="roadmap-box__title">Lapisan 2: Analisis Subjek Tunggal A-to-Z (44 Artikel Spesifik)</h3>
+        <div class="bento-card roadmap-box">
+          <h3 class="roadmap-box__title">{ui.analisisHub.l2Heading}</h3>
           <ul class="roadmap-list roadmap-list--two-col">
             {l2Roadmap.map((item) => (
               <li>
                 <span class="num-tabular roadmap-num">{String(item.num).padStart(2, '0')}</span>
                 {item.publishedSlug ? (
                   <a href={localizedPath(locale, `/analisis/${item.publishedSlug}/`)} class="roadmap-link">
-                    {item.title} <span class="badge-live">Terbit</span>
+                    {item.title} <span class="badge-live">{ui.analisisHub.liveBadge}</span>
                   </a>
                 ) : (
                   <span>{item.title}</span>
@@ -128,7 +124,7 @@ const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
 
 <style>
   .analisis-hub {
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+    padding-block: var(--section-gap-tight);
   }
 
   .analisis-head {
@@ -148,6 +144,7 @@ const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
   .analisis-sub {
     font-size: 1.02rem;
     color: var(--color-ink-body);
+    max-width: 70ch;
   }
 
   .group-heading {
@@ -162,7 +159,8 @@ const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
   .flagship-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    grid-auto-rows: 1fr;
+    gap: var(--bento-gap-lg);
   }
 
   .art-card {
@@ -207,19 +205,28 @@ const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
     color: var(--color-ink-primary);
   }
 
+  .roadmap-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bento-gap);
+  }
+
   .roadmap-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-bottom: 1rem;
+  }
+
+  .roadmap-head .group-heading {
+    margin-bottom: 0;
   }
 
   .roadmap-layers {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: var(--bento-gap);
   }
 
   .roadmap-box__title {
@@ -250,10 +257,12 @@ const l3Roadmap = ARTICLE_ROADMAP_68.filter((a) => a.layer === 3);
   }
 
   .roadmap-num {
+    min-width: 1.35rem;
     font-size: 0.75rem;
     font-weight: 800;
-    color: var(--color-amber);
-    margin-top: 0.15rem;
+    line-height: 1.45;
+    color: var(--color-amber-text);
+    margin-top: 0.1rem;
     flex-shrink: 0;
   }
 

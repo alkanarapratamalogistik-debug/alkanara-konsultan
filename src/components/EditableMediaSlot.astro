@@ -26,6 +26,7 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
   class={`media-slot no-flip ${className}`}
   style={`aspect-ratio: ${aspectRatio};`}
   data-slot-id={slotId}
+  data-aspect={aspectRatio}
 >
   <img
     src={src}
@@ -36,9 +37,16 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
   />
 
   {isDev && (
-    <div class="media-slot__dev-overlay">
-      <label class="media-slot__dev-btn">
-        <span>Ubah Gambar</span>
+    <div class="media-slot__dev-overlay" dir="ltr" lang="en">
+      <label
+        class="media-slot__dev-btn"
+        title={`Ganti foto slot: ${slotId} (${aspectRatio})`}
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+          <circle cx="12" cy="13" r="4" />
+        </svg>
+        <span>Ganti Foto</span>
         <input
           type="file"
           accept=".png,.jpg,.jpeg,.webp,.svg"
@@ -50,7 +58,7 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
   )}
 </div>
 
-{isDev && (
+{isDev ? (
   <script>
     document.querySelectorAll<HTMLInputElement>('.media-slot__file-input').forEach((input) => {
       if (input.dataset.bound === 'true') return;
@@ -63,7 +71,9 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
 
         const container = input.closest<HTMLElement>('.media-slot');
         const img = container?.querySelector<HTMLImageElement>('.media-slot__img');
-        const labelText = input.parentElement?.querySelector('span');
+        const btn = input.closest<HTMLElement>('.media-slot__dev-btn');
+        const labelText = btn?.querySelector('span');
+        if (btn) btn.dataset.state = 'loading';
         if (labelText) labelText.textContent = 'Menyimpan...';
 
         const formData = new FormData();
@@ -80,21 +90,78 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
           if (img && data.url) {
             img.src = `${data.url}?t=${Date.now()}`;
           }
+          if (btn) btn.dataset.state = 'saved';
           if (labelText) labelText.textContent = 'Tersimpan';
           setTimeout(() => {
-            if (labelText) labelText.textContent = 'Ubah Gambar';
+            if (btn) btn.dataset.state = '';
+            if (labelText) labelText.textContent = 'Ganti Foto';
           }, 1500);
         } catch {
+          if (btn) btn.dataset.state = 'error';
           if (labelText) labelText.textContent = 'Gagal — Coba Lagi';
+          setTimeout(() => {
+            if (btn) btn.dataset.state = '';
+            if (labelText) labelText.textContent = 'Ganti Foto';
+          }, 3000);
+        } finally {
+          input.value = '';
         }
       });
     });
+  </script>
+) : (
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('edit') === '1' || params.get('dev') === '1') {
+      document.querySelectorAll<HTMLElement>('.media-slot').forEach((slot) => {
+        const slotId = slot.dataset.slotId;
+        if (!slotId) return;
+        const img = slot.querySelector<HTMLImageElement>('.media-slot__img');
+        const saved = localStorage.getItem(`alkanara_media_${slotId}`);
+        if (img && saved) img.src = saved;
+
+        if (slot.querySelector('.media-slot__dev-overlay')) return;
+        const overlay = document.createElement('div');
+        overlay.className = 'media-slot__dev-overlay';
+        overlay.dir = 'ltr';
+        overlay.lang = 'en';
+
+        const label = document.createElement('label');
+        label.className = 'media-slot__dev-btn';
+        label.title = `Slot: ${slotId}`;
+        label.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Ganti Foto</span>`;
+
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.png,.jpg,.jpeg,.webp,.svg';
+        input.className = 'media-slot__file-input';
+        input.addEventListener('change', () => {
+          const file = input.files?.[0];
+          if (!file || !img) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = String(reader.result || '');
+            img.src = dataUrl;
+            try {
+              localStorage.setItem(`alkanara_media_${slotId}`, dataUrl);
+            } catch {}
+          };
+          reader.readAsDataURL(file);
+        });
+
+        label.appendChild(input);
+        overlay.appendChild(label);
+        slot.appendChild(overlay);
+      });
+    }
   </script>
 )}
 
 <style>
   .media-slot {
     position: relative;
+    display: block;
+    isolation: isolate;
     width: 100%;
     overflow: hidden;
     border-radius: var(--radius-media);
@@ -102,48 +169,71 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
     border: 1px solid var(--color-border-hairline);
   }
 
+  .media-slot.media-slot--nested {
+    border-radius: var(--radius-bento-sm);
+  }
+
   .media-slot__img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: inherit;
+    transform: translateZ(0);
   }
 
-  .media-slot__dev-overlay {
+  :global(.media-slot__dev-overlay) {
     position: absolute;
     inset-block-start: 12px;
     inset-inline-end: 12px;
     z-index: 10;
-    opacity: 0.92;
-    transition: opacity 0.15s ease;
-  }
-
-  .media-slot:hover .media-slot__dev-overlay {
     opacity: 1;
   }
 
-  .media-slot__dev-btn {
+  :global(.media-slot__dev-btn) {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding-block: 0.4rem;
-    padding-inline: 0.8rem;
+    gap: 0.4rem;
+    padding-block: 0.45rem;
+    padding-inline: 0.78rem;
     border-radius: var(--radius-pill);
-    background-color: rgba(10, 10, 10, 0.88);
+    background-color: rgba(10, 10, 10, 0.9);
     color: #ffffff;
+    font-family: var(--font-body-latin);
     font-size: 0.75rem;
     font-weight: 600;
+    line-height: 1.2;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
     backdrop-filter: blur(6px);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
-  .media-slot__dev-btn:hover {
+  :global(.media-slot__dev-btn:hover),
+  :global(.media-slot__dev-btn:focus-within) {
     background-color: #d97706;
     border-color: #f59e0b;
   }
 
-  .media-slot__file-input {
-    display: none;
+  :global(.media-slot__dev-btn[data-state='loading']) {
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  :global(.media-slot__dev-btn[data-state='error']) {
+    background-color: #dc2626;
+    border-color: #ef4444;
+  }
+
+  :global(.media-slot__file-input) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
   }
 </style>

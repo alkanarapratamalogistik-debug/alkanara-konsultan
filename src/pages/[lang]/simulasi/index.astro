@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SIMULATIONS } from '@/data/simulations';
 import { SUPPORTED_LOCALES, isValidLocale, localizedPath, type Locale } from '@/lib/i18n';
-import { TRANSLATIONS } from '@/data/translations';
+import { UI_LABELS } from '@/data/ui-labels';
 
 export const prerender = true;
 
@@ -12,25 +12,19 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 const locale: Locale = isValidLocale(lang) ? lang : 'id';
-const t = TRANSLATIONS[locale];
+const ui = UI_LABELS[locale];
 ---
 
-<BaseLayout
-  locale={locale}
-  title={`${t.nav.simulation} — Bento Training UI | Alkanara Konsultan`}
-  description="Pusat simulasi proses perizinan usaha Indonesia berstandar Lead Regulatory Trainer: Impor Lartas & BMTB, Pendirian PT PMA & Pabrik, BPOM/Halal/SNI, TKA/K3, Digital/PDP, dan Sektor Khusus."
->
+<BaseLayout locale={locale} title={ui.simHub.metaTitle} description={ui.simHub.metaDesc}>
   <section class="sim-hub">
     <div class="container">
       <div class="sim-hub__head">
         <span class="pill-badge">
           <span class="amber-dot" aria-hidden="true"></span>
-          <span>6 Skenario Training-Grade • Control Tower UI</span>
+          <span>{ui.simHub.badge}</span>
         </span>
-        <h1 class="sim-hub__title display-text">Pusat Simulasi Proses Perizinan Interaktif</h1>
-        <p class="sim-hub__sub">
-          Uji alur perizinan langkah demi langkah beserta cabang keputusan, portal resmi pemerintah, batas waktu (SLA), dan jebakan lapangan (Red-Flag Alert) sebelum pengajuan resmi.
-        </p>
+        <h1 class="sim-hub__title display-text">{ui.simHub.title}</h1>
+        <p class="sim-hub__sub">{ui.simHub.subtitle}</p>
       </div>
 
       <div class="sim-hub__grid">
@@ -43,7 +37,7 @@ const t = TRANSLATIONS[locale];
             ]}
           >
             <div class="sim-card__top">
-              <span class="sim-card__num num-tabular">Skenario {sim.code}</span>
+              <span class="sim-card__num num-tabular">{ui.simHub.scenarioPrefix} {sim.code}</span>
               <span class:list={['pill-badge', { 'pill-badge--dark': sim.isFlagship }]}>
                 {sim.isFlagship && <span class="amber-dot" aria-hidden="true"></span>}
                 <span>{sim.complexity}</span>
@@ -66,7 +60,7 @@ const t = TRANSLATIONS[locale];
 
 <style>
   .sim-hub {
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+    padding-block: var(--section-gap-tight);
   }
 
   .sim-hub__head {
@@ -91,7 +85,8 @@ const t = TRANSLATIONS[locale];
   .sim-hub__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    grid-auto-rows: 1fr;
+    gap: var(--bento-gap-lg);
   }
 
   .sim-card {
@@ -111,7 +106,11 @@ const t = TRANSLATIONS[locale];
   .sim-card__num {
     font-size: 0.8125rem;
     font-weight: 800;
-    color: var(--color-amber);
+    color: var(--color-amber-text);
+  }
+
+  .bento-card--dark .sim-card__num {
+    color: var(--color-amber-bright);
   }
 
   .sim-card__title {
