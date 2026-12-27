@@ -27,6 +27,7 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
   style={`aspect-ratio: ${aspectRatio};`}
   data-slot-id={slotId}
   data-aspect={aspectRatio}
+  data-is-dev={isDev ? 'true' : 'false'}
 >
   <img
     src={src}
@@ -36,8 +37,8 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
     class="media-slot__img"
   />
 
-  {isDev && (
-    <div class="media-slot__dev-overlay" dir="ltr" lang="en">
+  <div class="media-slot__dev-overlay" dir="ltr" lang="en">
+    {isDev ? (
       <label
         class="media-slot__dev-btn"
         title={`Ganti foto slot: ${slotId} (${aspectRatio})`}
@@ -54,23 +55,62 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
           data-upload-slot={slotId}
         />
       </label>
-    </div>
-  )}
+    ) : (
+      <details class="media-slot__menu">
+        <summary class="media-slot__dots" aria-label={`Opsi gambar ${slotId}`} title={`Ganti Foto (${slotId})`}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2.2" />
+            <circle cx="12" cy="12" r="2.2" />
+            <circle cx="12" cy="19" r="2.2" />
+          </svg>
+        </summary>
+        <div class="media-slot__popover">
+          <label class="media-slot__popover-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <span>Ganti Foto</span>
+            <input
+              type="file"
+              accept=".png,.jpg,.jpeg,.webp,.svg"
+              class="media-slot__file-input"
+              data-upload-slot={slotId}
+            />
+          </label>
+          <button type="button" class="media-slot__popover-reset" data-reset-slot={slotId}>
+            Reset Placeholder
+          </button>
+        </div>
+      </details>
+    )}
+  </div>
 </div>
 
-{isDev ? (
-  <script>
-    document.querySelectorAll<HTMLInputElement>('.media-slot__file-input').forEach((input) => {
-      if (input.dataset.bound === 'true') return;
-      input.dataset.bound = 'true';
+<script>
+  document.querySelectorAll<HTMLElement>('.media-slot').forEach((slot) => {
+    const slotId = slot.dataset.slotId;
+    const isDev = slot.dataset.isDev === 'true';
+    const img = slot.querySelector<HTMLImageElement>('.media-slot__img');
+    const input = slot.querySelector<HTMLInputElement>('.media-slot__file-input');
+    const resetBtn = slot.querySelector<HTMLButtonElement>('[data-reset-slot]');
+    const details = slot.querySelector<HTMLDetailsElement>('.media-slot__menu');
 
-      input.addEventListener('change', async () => {
-        const file = input.files?.[0];
-        const slotId = input.dataset.uploadSlot;
-        if (!file || !slotId) return;
+    if (!slotId || !img || !input) return;
 
-        const container = input.closest<HTMLElement>('.media-slot');
-        const img = container?.querySelector<HTMLImageElement>('.media-slot__img');
+    if (!isDev) {
+      const saved = localStorage.getItem(`alkanara_media_${slotId}`);
+      if (saved) img.src = saved;
+    }
+
+    if (input.dataset.bound === 'true') return;
+    input.dataset.bound = 'true';
+
+    input.addEventListener('change', async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      if (isDev) {
         const btn = input.closest<HTMLElement>('.media-slot__dev-btn');
         const labelText = btn?.querySelector('span');
         if (btn) btn.dataset.state = 'loading';
@@ -81,15 +121,10 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
         formData.append('file', file);
 
         try {
-          const res = await fetch('/api/dev-upload-image', {
-            method: 'POST',
-            body: formData,
-          });
+          const res = await fetch('/api/dev-upload-image', { method: 'POST', body: formData });
           if (!res.ok) throw new Error('Upload failed');
           const data = (await res.json()) as { url: string };
-          if (img && data.url) {
-            img.src = `${data.url}?t=${Date.now()}`;
-          }
+          if (data.url) img.src = `${data.url}?t=${Date.now()}`;
           if (btn) btn.dataset.state = 'saved';
           if (labelText) labelText.textContent = 'Tersimpan';
           setTimeout(() => {
@@ -106,56 +141,28 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
         } finally {
           input.value = '';
         }
-      });
+      } else {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          img.src = dataUrl;
+          try {
+            localStorage.setItem(`alkanara_media_${slotId}`, dataUrl);
+          } catch {}
+          if (details) details.open = false;
+        };
+        reader.readAsDataURL(file);
+        input.value = '';
+      }
     });
-  </script>
-) : (
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('edit') === '1' || params.get('dev') === '1') {
-      document.querySelectorAll<HTMLElement>('.media-slot').forEach((slot) => {
-        const slotId = slot.dataset.slotId;
-        if (!slotId) return;
-        const img = slot.querySelector<HTMLImageElement>('.media-slot__img');
-        const saved = localStorage.getItem(`alkanara_media_${slotId}`);
-        if (img && saved) img.src = saved;
 
-        if (slot.querySelector('.media-slot__dev-overlay')) return;
-        const overlay = document.createElement('div');
-        overlay.className = 'media-slot__dev-overlay';
-        overlay.dir = 'ltr';
-        overlay.lang = 'en';
-
-        const label = document.createElement('label');
-        label.className = 'media-slot__dev-btn';
-        label.title = `Slot: ${slotId}`;
-        label.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Ganti Foto</span>`;
-
-        const input = document.createElement('input');
-        input.type = 'file';
-        input.accept = '.png,.jpg,.jpeg,.webp,.svg';
-        input.className = 'media-slot__file-input';
-        input.addEventListener('change', () => {
-          const file = input.files?.[0];
-          if (!file || !img) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            const dataUrl = String(reader.result || '');
-            img.src = dataUrl;
-            try {
-              localStorage.setItem(`alkanara_media_${slotId}`, dataUrl);
-            } catch {}
-          };
-          reader.readAsDataURL(file);
-        });
-
-        label.appendChild(input);
-        overlay.appendChild(label);
-        slot.appendChild(overlay);
-      });
-    }
-  </script>
-)}
+    resetBtn?.addEventListener('click', () => {
+      localStorage.removeItem(`alkanara_media_${slotId}`);
+      img.src = '/images/placeholder-alkanara.svg';
+      if (details) details.open = false;
+    });
+  });
+</script>
 
 <style>
   .media-slot {
@@ -182,15 +189,14 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
     transform: translateZ(0);
   }
 
-  :global(.media-slot__dev-overlay) {
+  .media-slot__dev-overlay {
     position: absolute;
     inset-block-start: 12px;
     inset-inline-end: 12px;
     z-index: 10;
-    opacity: 1;
   }
 
-  :global(.media-slot__dev-btn) {
+  .media-slot__dev-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -207,26 +213,93 @@ const src = manifest[slotId] || '/images/placeholder-alkanara.svg';
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
     backdrop-filter: blur(6px);
-    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
-  :global(.media-slot__dev-btn:hover),
-  :global(.media-slot__dev-btn:focus-within) {
+  .media-slot__dev-btn:hover,
+  .media-slot__dev-btn:focus-within {
     background-color: #d97706;
     border-color: #f59e0b;
   }
 
-  :global(.media-slot__dev-btn[data-state='loading']) {
-    pointer-events: none;
-    opacity: 0.85;
+  .media-slot__menu {
+    position: relative;
   }
 
-  :global(.media-slot__dev-btn[data-state='error']) {
-    background-color: #dc2626;
-    border-color: #ef4444;
+  .media-slot__dots {
+    list-style: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(10, 10, 10, 0.85);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.15s ease;
   }
 
-  :global(.media-slot__file-input) {
+  .media-slot__dots::-webkit-details-marker,
+  .media-slot__dots::marker {
+    display: none;
+    content: '';
+  }
+
+  .media-slot__dots:hover {
+    background-color: #d97706;
+  }
+
+  .media-slot__popover {
+    position: absolute;
+    inset-block-start: calc(100% + 6px);
+    inset-inline-end: 0;
+    min-width: 150px;
+    background-color: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    padding: 0.4rem;
+    box-shadow: var(--shadow-pill);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .media-slot__popover-btn,
+  .media-slot__popover-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0.48rem 0.65rem;
+    border-radius: 10px;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-family: var(--font-body-latin);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .media-slot__popover-btn:hover {
+    background-color: #d97706;
+  }
+
+  .media-slot__popover-reset {
+    color: #9ca3af;
+    font-size: 0.74rem;
+  }
+
+  .media-slot__popover-reset:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .media-slot__file-input {
     position: absolute;
     width: 1px;
     height: 1px;

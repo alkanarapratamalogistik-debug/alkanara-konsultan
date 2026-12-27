@@ -1,72 +1,36 @@
 ---
 interface Props {
   variant?: 'light' | 'dark';
-  compact?: boolean;
 }
 
-const { variant = 'light', compact = false } = Astro.props;
-const primaryFill = variant === 'dark' ? '#FFFFFF' : '#0A0A0A';
-const foldFill = variant === 'dark' ? '#F59E0B' : '#D97706';
-const subtitleFill = variant === 'dark' ? '#D1D5DB' : '#4B5563';
+const { variant = 'light' } = Astro.props;
+const src = variant === 'dark' ? '/brand/logo-putih.png' : '/brand/logo-hitam.png';
 ---
 
 <span class="brand-logo no-flip" dir="ltr" lang="en">
-  <svg
-    class="brand-logo__mark"
-    viewBox="2 4 52 48"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-  >
-    <!-- Uniform folded-ribbon geometric 'A' monogram matching sister company Alkanara Logistik -->
-    <polygon points="24,4 34,4 14,52 2,52" fill={primaryFill} />
-    <polygon points="24,4 34,4 54,52 40,52" fill={primaryFill} opacity="0.9" />
-    <polygon points="18,34 46,34 54,52 26,52" fill={foldFill} />
-    <polygon points="24,4 34,4 31,14 21,14" fill={primaryFill} />
-  </svg>
-  {!compact && (
-    <span class="brand-logo__wordmark">
-      <span class="brand-logo__title" style={`color: ${primaryFill};`}>ALKANARA</span>
-      <span class="brand-logo__sub" style={`color: ${subtitleFill};`}>KONSULTAN</span>
-    </span>
-  )}
+  <img
+    src={src}
+    alt="Alkanara Konsultan"
+    class="brand-logo__img"
+    height="32"
+    decoding="async"
+  />
 </span>
 
 <style>
   .brand-logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
     user-select: none;
     direction: ltr;
     unicode-bidi: isolate;
   }
 
-  .brand-logo__mark {
-    width: 30px;
-    height: 28px;
-    flex-shrink: 0;
-  }
-
-  .brand-logo__wordmark {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-end;
-    line-height: 1;
-  }
-
-  .brand-logo__title {
-    font-family: var(--font-display-latin);
-    font-weight: 800;
-    font-size: 1.05rem;
-    letter-spacing: 0.04em;
-  }
-
-  .brand-logo__sub {
-    font-family: var(--font-body-latin);
-    font-weight: 600;
-    font-size: 0.5625rem;
-    margin-top: 3px;
-    letter-spacing: 0.23em;
+  .brand-logo__img {
+    display: block;
+    height: 30px;
+    width: auto;
+    max-width: 170px;
+    object-fit: contain;
   }
 </style>
