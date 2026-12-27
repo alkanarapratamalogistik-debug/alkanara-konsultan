@@ -3,6 +3,7 @@ import EditableMediaSlot from '@/components/EditableMediaSlot.astro';
 import { type ArticleData } from '@/data/articles';
 import { LOCALE_META, SUPPORTED_LOCALES, localizedPath, type Locale } from '@/lib/i18n';
 import { UI_LABELS } from '@/data/ui-labels';
+import { TRANSLATIONS } from '@/data/translations';
 
 interface Props {
   locale: Locale;
@@ -11,6 +12,7 @@ interface Props {
 
 const { locale, article } = Astro.props;
 const ui = UI_LABELS[locale];
+const t = TRANSLATIONS[locale];
 ---
 
 <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
@@ -309,10 +311,14 @@ const ui = UI_LABELS[locale];
               <span class="amber-dot" aria-hidden="true"></span>
               <span class="num-tabular">{ui.servicesHub.clusterPrefix} {article.clusterCode}</span>
             </span>
-            <h3 class="cta-rail-card__title">{article.relatedSimulationLabel}</h3>
+            <h3 class="cta-rail-card__title">{ui.articleUI.openCluster} {article.clusterCode}</h3>
             <p class="cta-rail-card__desc">{ui.articleUI.openClusterDesc}</p>
             <a href={localizedPath(locale, `/layanan/${article.clusterSlug}/`)} class="btn btn--inverse">
               <span>{ui.articleUI.openCluster} {article.clusterCode}</span>
+              <span class="dir-flip" aria-hidden="true">↗</span>
+            </a>
+            <a href={localizedPath(locale, '/konsultasi/')} class="btn btn--outline" style="color: var(--color-ink-inverse); border-color: rgba(255,255,255,0.22); margin-top: 0.5rem;">
+              <span>{t.nav.consult}</span>
               <span class="dir-flip" aria-hidden="true">↗</span>
             </a>
           </div>

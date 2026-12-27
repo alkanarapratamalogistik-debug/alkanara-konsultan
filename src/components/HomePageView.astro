@@ -4,6 +4,7 @@ import EditableMediaSlot from '@/components/EditableMediaSlot.astro';
 import DarkBand from '@/components/DarkBand.astro';
 import { LOCALE_META, SUPPORTED_LOCALES, localizedPath, type Locale } from '@/lib/i18n';
 import { TRANSLATIONS } from '@/data/translations';
+import { UI_LABELS } from '@/data/ui-labels';
 
 interface Props {
   locale: Locale;
@@ -11,6 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = TRANSLATIONS[locale];
+const ui = UI_LABELS[locale];
 ---
 
 <BaseLayout locale={locale} title={t.metaTitle} description={t.metaDescription}>
@@ -31,7 +33,7 @@ const t = TRANSLATIONS[locale];
         <p class="hero-subtitle">{t.hero.subtitle}</p>
 
         <div class="hero-ctas">
-          <a href={localizedPath(locale, '/simulasi/')} class="btn btn--primary">
+          <a href={localizedPath(locale, '/konsultasi/')} class="btn btn--primary">
             <span>{t.hero.ctaPrimary}</span>
             <span class="dir-flip" aria-hidden="true">↗</span>
           </a>
@@ -45,6 +47,10 @@ const t = TRANSLATIONS[locale];
             <span>{t.hero.ctaSecondary}</span>
           </a>
         </div>
+        <a href={localizedPath(locale, '/simulasi/')} class="hero-sim-link">
+          <span>{ui.heroSimLink}</span>
+          <span class="dir-flip" aria-hidden="true">→</span>
+        </a>
       </div>
 
       <!-- Explicit 9-Language Flag Strip -->
@@ -128,6 +134,7 @@ const t = TRANSLATIONS[locale];
               <h3 class="pillar-card__title">{item.title}</h3>
               <p class="pillar-card__desc">{item.desc}</p>
               <span class="pillar-card__link">
+                <span>{ui.pillarCta}</span>
                 <span class="dir-flip" aria-hidden="true">↗</span>
               </span>
             </a>
@@ -257,6 +264,22 @@ const t = TRANSLATIONS[locale];
     line-height: 1.6;
     color: var(--color-ink-body);
     max-width: 58ch;
+  }
+
+  .hero-sim-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+    margin-top: 0.15rem;
+    transition: color 0.15s ease;
+  }
+
+  .hero-sim-link:hover {
+    color: var(--color-ink-primary);
   }
 
   .hero-ctas {
@@ -460,13 +483,14 @@ const t = TRANSLATIONS[locale];
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-pill);
     border: 1px solid var(--color-border-hairline);
     color: var(--color-ink-primary);
-    align-self: flex-end;
-    font-weight: 700;
+    align-self: flex-start;
+    font-size: 0.8125rem;
+    font-weight: 600;
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
 

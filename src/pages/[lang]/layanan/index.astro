@@ -29,12 +29,16 @@ const clusters = getLocalizedClusters(locale);
         <h1 class="hub-title display-text">{ui.servicesHub.title}</h1>
         <p class="hub-subtitle">{ui.servicesHub.subtitle}</p>
         <div class="hub-actions">
-          <a href={localizedPath(locale, '/direktori-sektor/')} class="btn btn--outline">
-            <span>{t.nav.directory}</span>
+          <a href={localizedPath(locale, '/konsultasi/')} class="btn btn--primary">
+            <span>{t.nav.consult}</span>
             <span class="dir-flip" aria-hidden="true">↗</span>
           </a>
-          <a href={localizedPath(locale, '/simulasi/')} class="btn btn--primary">
+          <a href={localizedPath(locale, '/simulasi/')} class="btn btn--outline">
             <span>{t.nav.simulation}</span>
+            <span class="dir-flip" aria-hidden="true">↗</span>
+          </a>
+          <a href={localizedPath(locale, '/direktori-sektor/')} class="btn btn--outline">
+            <span>{t.nav.directory}</span>
             <span class="dir-flip" aria-hidden="true">↗</span>
           </a>
         </div>
