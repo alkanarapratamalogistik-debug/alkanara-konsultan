@@ -177,6 +177,19 @@ export interface UiLabels {
     consultBtn: string;
     articlesHeading: string;
   };
+  navMenu: {
+    allServices: string;
+    groupFoundation: string;
+    groupTrade: string;
+    groupProduct: string;
+    groupSpecial: string;
+    allSims: string;
+    allAnalysis: string;
+    analysisL1: string;
+    analysisL2: string;
+    analysisL3: string;
+    langTitle: string;
+  };
   preFooter: {
     eyebrow: string;
     title: string;
@@ -386,6 +399,19 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "consultBtn": "Ajukan Pengurusan Klaster Ini",
           "articlesHeading": "Artikel Analisis & Playbook Terkait Klaster Ini"
     },
+    navMenu: {
+          "allServices": "Lihat Semua 14 Klaster Layanan",
+          "groupFoundation": "Fondasi, Badan Usaha & Lokasi",
+          "groupTrade": "Ekspor–Impor, Industri & Lingkungan",
+          "groupProduct": "Produk, Perdagangan, Digital & SDM",
+          "groupSpecial": "Sektor Strategis, HAKI & Non-OSS",
+          "allSims": "Semua 6 Skenario Simulasi",
+          "allAnalysis": "Pusat Berita & 61+ Artikel Analisis",
+          "analysisL1": "Lapisan 1: Makro & Fondasi Regulasi",
+          "analysisL2": "Lapisan 2: Analisis Subjek Tunggal",
+          "analysisL3": "Lapisan 3: Industry Playbook",
+          "langTitle": "Bahasa / Language"
+    },
     preFooter: {
       eyebrow: "PENDAMPINGAN PENUH PENGURUSAN IZIN",
       title: "Butuh Tim Profesional Mengurus Perizinan Perusahaan Anda Hingga Terbit?",
@@ -592,6 +618,19 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           ],
           "consultBtn": "Request Handling for This Cluster",
           "articlesHeading": "Related Analysis & Playbooks for This Cluster"
+    },
+    navMenu: {
+          "allServices": "View All 14 Service Clusters",
+          "groupFoundation": "Foundation, Entities & Spatial",
+          "groupTrade": "Trade, Manufacturing & Environment",
+          "groupProduct": "Products, Commerce, Digital & HR",
+          "groupSpecial": "Strategic Sectors, IP & Non-OSS",
+          "allSims": "All 6 Simulation Scenarios",
+          "allAnalysis": "Newsroom & 61+ Analysis Articles",
+          "analysisL1": "Layer 1: Macro & Regulatory Foundation",
+          "analysisL2": "Layer 2: Single-Subject Briefs",
+          "analysisL3": "Layer 3: Industry Playbooks",
+          "langTitle": "Language"
     },
     preFooter: {
       eyebrow: "FULL-SERVICE PERMIT EXECUTION",
@@ -800,6 +839,19 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "consultBtn": "申请本集群许可代办",
           "articlesHeading": "本集群相关深度分析与实操手册"
     },
+    navMenu: {
+          "allServices": "查看全部 14 个许可服务集群",
+          "groupFoundation": "基础法规、外资设厂与空间规划",
+          "groupTrade": "进出口贸易、工业与环境",
+          "groupProduct": "产品合规、商业、数字与用工",
+          "groupSpecial": "战略行业、知识产权与非 OSS 金融",
+          "allSims": "全部 6 个流程模拟场景",
+          "allAnalysis": "新闻中心与 61+ 深度分析文章",
+          "analysisL1": "第1层：宏观与基础法规",
+          "analysisL2": "第2层：单一主题深度解析",
+          "analysisL3": "第3层：行业实操手册",
+          "langTitle": "语言选择"
+    },
     preFooter: {
       eyebrow: "全流程许可代办服务",
       title: "需要专业团队为您准备文件、提交申报并办妥公司证照吗？",
@@ -1006,6 +1058,19 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           ],
           "consultBtn": "اطلب تخليص هذه المجموعة",
           "articlesHeading": "تحليلات وأدلة مرتبطة بهذه المجموعة"
+    },
+    navMenu: {
+          "allServices": "عرض جميع مجموعات الخدمات الـ 14",
+          "groupFoundation": "الأساس والشركات والتخطيط المكاني",
+          "groupTrade": "التجارة والتصنيع والبيئة",
+          "groupProduct": "المنتجات والتجارة والرقمنة والعمالة",
+          "groupSpecial": "القطاعات الاستراتيجية والملكية الفكرية",
+          "allSims": "جميع سيناريوهات المحاكاة الـ 6",
+          "allAnalysis": "غرفة الأخبار وأكثر من 61 مقالاً تحليلياً",
+          "analysisL1": "الطبقة 1: الإطار التنظيمي العام",
+          "analysisL2": "الطبقة 2: تحليلات متخصصة",
+          "analysisL3": "الطبقة 3: أدلة القطاعات",
+          "langTitle": "اللغة"
     },
     preFooter: {
       eyebrow: "تنفيذ متكامل لمعاملات التراخيص",
@@ -1214,6 +1279,19 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "consultBtn": "このクラスターの代行を相談する",
           "articlesHeading": "このクラスターに関連する分析記事・プレイブック"
     },
+    navMenu: {
+          "allServices": "全14サービスクラスターを見る",
+          "groupFoundation": "基盤法規・法人設立・空間許認可",
+          "groupTrade": "輸出入・製造業・環境許認可",
+          "groupProduct": "製品認証・商業・デジタル・労務",
+          "groupSpecial": "戦略分野・知財・非OSS金融",
+          "allSims": "全6シミュレーションシナリオ",
+          "allAnalysis": "ニュースルーム・61本以上の分析記事",
+          "analysisL1": "第1層：マクロ・基盤規制",
+          "analysisL2": "第2層：個別テーマ解説",
+          "analysisL3": "第3層：業界プレイブック",
+          "langTitle": "言語"
+    },
     preFooter: {
       eyebrow: "許認可の書類作成から取得まで一括代行",
       title: "貴社の許認可書類の作成・申請・取得を専任チームに任せませんか？",
@@ -1420,6 +1498,19 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           ],
           "consultBtn": "이 클러스터 대행 신청하기",
           "articlesHeading": "이 클러스터 관련 분석 기사 및 플레이북"
+    },
+    navMenu: {
+          "allServices": "전체 14개 서비스 클러스터 보기",
+          "groupFoundation": "기반 규제·법인 설립·입지 인허가",
+          "groupTrade": "수출입·제조업·환경 인허가",
+          "groupProduct": "제품 인증·유통·디지털·노무",
+          "groupSpecial": "전략 산업·지식재산·비OSS 금융",
+          "allSims": "전체 6개 시뮬레이션 시나리오",
+          "allAnalysis": "뉴스룸 및 61+ 심층 분석 기사",
+          "analysisL1": "1단계: 거시 및 기반 규제",
+          "analysisL2": "2단계: 단일 주제 심층 분석",
+          "analysisL3": "3단계: 산업별 플레이북",
+          "langTitle": "언어"
     },
     preFooter: {
       eyebrow: "인허가 서류 작성 및 발급 전담 대행",
@@ -1628,6 +1719,19 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "consultBtn": "Yêu cầu Xử lý Cụm Này",
           "articlesHeading": "Bài Phân tích & Cẩm nang Liên quan Cụm Này"
     },
+    navMenu: {
+          "allServices": "Xem Tất cả 14 Cụm Dịch vụ",
+          "groupFoundation": "Nền tảng, Pháp nhân & Quy hoạch",
+          "groupTrade": "Xuất nhập khẩu, Công nghiệp & Môi trường",
+          "groupProduct": "Sản phẩm, Thương mại, Số & Nhân sự",
+          "groupSpecial": "Ngành Chiến lược, SHTT & Ngoài OSS",
+          "allSims": "Tất cả 6 Kịch bản Mô phỏng",
+          "allAnalysis": "Tòa soạn & 61+ Bài Phân tích",
+          "analysisL1": "Tầng 1: Vĩ mô & Nền tảng",
+          "analysisL2": "Tầng 2: Chuyên đề Chuyên sâu",
+          "analysisL3": "Tầng 3: Cẩm nang Ngành",
+          "langTitle": "Ngôn ngữ"
+    },
     preFooter: {
       eyebrow: "THỰC HIỆN TRỌN GÓI HỒ SƠ PHÁP LÝ",
       title: "Cần Đội ngũ Chuyên trách Soạn hồ sơ & Xin cấp Giấy phép cho Doanh nghiệp?",
@@ -1835,6 +1939,19 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "consultBtn": "Solicitar Gestión para Este Clúster",
           "articlesHeading": "Análisis y Playbooks Relacionados con Este Clúster"
     },
+    navMenu: {
+          "allServices": "Ver los 14 Clústeres de Servicio",
+          "groupFoundation": "Base Legal, Sociedades y Territorio",
+          "groupTrade": "Comercio Exterior, Industria y Ambiente",
+          "groupProduct": "Productos, Comercio, Digital y RRHH",
+          "groupSpecial": "Sectores Estratégicos, PI y No-OSS",
+          "allSims": "Los 6 Escenarios de Simulación",
+          "allAnalysis": "Sala de Noticias y 61+ Análisis",
+          "analysisL1": "Capa 1: Marco General",
+          "analysisL2": "Capa 2: Temas Específicos",
+          "analysisL3": "Capa 3: Playbooks Sectoriales",
+          "langTitle": "Idioma"
+    },
     preFooter: {
       eyebrow: "GESTIÓN INTEGRAL DE PERMISOS",
       title: "¿Necesita un Equipo Dedicado para Preparar, Tramitar y Obtener sus Licencias?",
@@ -2041,6 +2158,19 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           ],
           "consultBtn": "Solicitar Gestão Deste Cluster",
           "articlesHeading": "Análises e Playbooks Relacionados a Este Cluster"
+    },
+    navMenu: {
+          "allServices": "Ver Todos os 14 Clusters de Serviço",
+          "groupFoundation": "Base Legal, Empresas e Território",
+          "groupTrade": "Comércio Exterior, Indústria e Ambiente",
+          "groupProduct": "Produtos, Comércio, Digital e RH",
+          "groupSpecial": "Setores Estratégicos, PI e Não-OSS",
+          "allSims": "Todos os 6 Cenários de Simulação",
+          "allAnalysis": "Redação e 61+ Análises",
+          "analysisL1": "Camada 1: Macro & Base",
+          "analysisL2": "Camada 2: Temas Específicos",
+          "analysisL3": "Camada 3: Playbooks Setoriais",
+          "langTitle": "Idioma"
     },
     preFooter: {
       eyebrow: "EXECUÇÃO COMPLETA DE LICENCIAMENTO",

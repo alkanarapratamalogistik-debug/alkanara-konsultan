@@ -9,6 +9,11 @@ import {
 } from '@/lib/i18n';
 import { TRANSLATIONS } from '@/data/translations';
 import { UI_LABELS } from '@/data/ui-labels';
+import {
+  getLocalizedClusters,
+  getLocalizedSimulations,
+  getLocalizedArticles,
+} from '@/lib/localized-data';
 
 interface Props {
   locale: Locale;
@@ -22,6 +27,19 @@ const subPath = stripLocalePrefix(currentPath);
 
 const primaryLangs: Locale[] = ['id', 'en', 'zh', 'ar'];
 const extraLangs: Locale[] = ['es', 'pt', 'vi', 'ko', 'ja'];
+
+const clusters = getLocalizedClusters(locale);
+const byCode = (codes: string[]) => clusters.filter((c) => codes.includes(c.code));
+
+const clusterGroups = [
+  { label: ui.navMenu.groupFoundation, items: byCode(['00', '02', '03']) },
+  { label: ui.navMenu.groupTrade, items: byCode(['01', '04', '05']) },
+  { label: ui.navMenu.groupProduct, items: byCode(['06', '07', '08', '09']) },
+  { label: ui.navMenu.groupSpecial, items: byCode(['10', '11', '12', '13']) },
+];
+
+const sims = getLocalizedSimulations(locale);
+const topArticles = getLocalizedArticles(locale).slice(0, 4);
 ---
 
 <header class="floating-nav-wrap">
@@ -31,11 +49,96 @@ const extraLangs: Locale[] = ['es', 'pt', 'vi', 'ko', 'ja'];
     </a>
 
     <ul class="floating-nav__links">
-      <li><a href={localizedPath(locale, '/layanan/')}>{t.services}</a></li>
-      <li><a href={localizedPath(locale, '/layanan/ekspor-impor-lartas/')}>{t.flagship}</a></li>
+      <li>
+        <details class="nav-dropdown nav-dropdown--mega">
+          <summary class="nav-dropdown__trigger">
+            <span>{t.services}</span>
+            <span class="nav-dropdown__chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-dropdown__panel nav-dropdown__panel--mega">
+            <div class="mega-top-bar">
+              <a href={localizedPath(locale, '/layanan/')} class="mega-top-link">
+                <span>{ui.navMenu.allServices}</span>
+                <span class="dir-flip" aria-hidden="true">→</span>
+              </a>
+              <a href={localizedPath(locale, '/direktori-sektor/')} class="mega-top-link mega-top-link--subtle">
+                <span>{t.directory}</span>
+                <span class="dir-flip" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="mega-groups-grid">
+              {clusterGroups.map((grp) => (
+                <div class="mega-group">
+                  <div class="mega-group__title">{grp.label}</div>
+                  <ul class="mega-group__list">
+                    {grp.items.map((c) => (
+                      <li>
+                        <a href={localizedPath(locale, `/layanan/${c.slug}/`)} class="mega-item">
+                          <span class="mega-item__code num-tabular">{c.code}</span>
+                          <span class="mega-item__name">{c.title[locale]}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </details>
+      </li>
+
       <li><a href={localizedPath(locale, '/direktori-sektor/')}>{t.directory}</a></li>
-      <li><a href={localizedPath(locale, '/simulasi/')}>{t.simulation}</a></li>
-      <li><a href={localizedPath(locale, '/analisis/')}>{ui.navAnalysis}</a></li>
+
+      <li>
+        <details class="nav-dropdown">
+          <summary class="nav-dropdown__trigger">
+            <span>{t.simulation}</span>
+            <span class="nav-dropdown__chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-dropdown__panel">
+            <a href={localizedPath(locale, '/simulasi/')} class="dropdown-header-link">
+              <span>{ui.navMenu.allSims}</span>
+              <span class="dir-flip" aria-hidden="true">→</span>
+            </a>
+            <ul class="dropdown-list">
+              {sims.map((s) => (
+                <li>
+                  <a href={localizedPath(locale, `/simulasi/${s.slug}/`)} class="mega-item">
+                    <span class="mega-item__code num-tabular">{s.code}</span>
+                    <span class="mega-item__name">{s.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      </li>
+
+      <li>
+        <details class="nav-dropdown">
+          <summary class="nav-dropdown__trigger">
+            <span>{ui.navAnalysis}</span>
+            <span class="nav-dropdown__chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-dropdown__panel nav-dropdown__panel--wide">
+            <a href={localizedPath(locale, '/analisis/')} class="dropdown-header-link">
+              <span>{ui.navMenu.allAnalysis}</span>
+              <span class="dir-flip" aria-hidden="true">→</span>
+            </a>
+            <ul class="dropdown-list">
+              {topArticles.map((art) => (
+                <li>
+                  <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="mega-item">
+                    <span class="mega-item__code num-tabular">{art.clusterCode}</span>
+                    <span class="mega-item__name">{art.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      </li>
+
       <li><a href={localizedPath(locale, '/tentang-kami/')}>{t.about}</a></li>
     </ul>
 
@@ -82,12 +185,65 @@ const extraLangs: Locale[] = ['es', 'pt', 'vi', 'ko', 'ja'];
         <span></span>
       </summary>
       <div class="mobile-menu__panel">
-        <a href={localizedPath(locale, '/layanan/')}>{t.services}</a>
-        <a href={localizedPath(locale, '/layanan/ekspor-impor-lartas/')}>{t.flagship}</a>
-        <a href={localizedPath(locale, '/direktori-sektor/')}>{t.directory}</a>
-        <a href={localizedPath(locale, '/simulasi/')}>{t.simulation}</a>
-        <a href={localizedPath(locale, '/analisis/')}>{ui.navAnalysis}</a>
-        <a href={localizedPath(locale, '/tentang-kami/')}>{t.about}</a>
+        <a href={localizedPath(locale, '/')} class="mobile-top-link">{ui.home}</a>
+
+        <details class="mobile-acc">
+          <summary class="mobile-acc__head">
+            <span>{t.services} (14)</span>
+            <span aria-hidden="true">▾</span>
+          </summary>
+          <div class="mobile-acc__body">
+            <a href={localizedPath(locale, '/layanan/')} class="mobile-acc__all">{ui.navMenu.allServices} →</a>
+            {clusterGroups.map((grp) => (
+              <div class="mobile-acc__group">
+                <div class="mobile-acc__group-title">{grp.label}</div>
+                {grp.items.map((c) => (
+                  <a href={localizedPath(locale, `/layanan/${c.slug}/`)} class="mobile-acc__link">
+                    <span class="num-tabular mobile-acc__code">{c.code}</span>
+                    <span>{c.title[locale]}</span>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </details>
+
+        <a href={localizedPath(locale, '/direktori-sektor/')} class="mobile-top-link">{t.directory}</a>
+
+        <details class="mobile-acc">
+          <summary class="mobile-acc__head">
+            <span>{t.simulation} (6)</span>
+            <span aria-hidden="true">▾</span>
+          </summary>
+          <div class="mobile-acc__body">
+            <a href={localizedPath(locale, '/simulasi/')} class="mobile-acc__all">{ui.navMenu.allSims} →</a>
+            {sims.map((s) => (
+              <a href={localizedPath(locale, `/simulasi/${s.slug}/`)} class="mobile-acc__link">
+                <span class="num-tabular mobile-acc__code">{s.code}</span>
+                <span>{s.title}</span>
+              </a>
+            ))}
+          </div>
+        </details>
+
+        <details class="mobile-acc">
+          <summary class="mobile-acc__head">
+            <span>{ui.navAnalysis} (61+)</span>
+            <span aria-hidden="true">▾</span>
+          </summary>
+          <div class="mobile-acc__body">
+            <a href={localizedPath(locale, '/analisis/')} class="mobile-acc__all">{ui.navMenu.allAnalysis} →</a>
+            {topArticles.map((art) => (
+              <a href={localizedPath(locale, `/analisis/${art.slug}/`)} class="mobile-acc__link">
+                <span class="num-tabular mobile-acc__code">{art.clusterCode}</span>
+                <span>{art.title}</span>
+              </a>
+            ))}
+          </div>
+        </details>
+
+        <a href={localizedPath(locale, '/tentang-kami/')} class="mobile-top-link">{t.about}</a>
+
         <div class="mobile-menu__langs">
           {SUPPORTED_LOCALES.map((code) => (
             <a
@@ -98,6 +254,7 @@ const extraLangs: Locale[] = ['es', 'pt', 'vi', 'ko', 'ja'];
             </a>
           ))}
         </div>
+
         <a href={localizedPath(locale, '/konsultasi/')} class="nav-cta nav-cta--full">
           <span>{t.consult}</span>
           <span class="nav-cta__arrow dir-flip" aria-hidden="true">↗</span>
@@ -106,6 +263,38 @@ const extraLangs: Locale[] = ['es', 'pt', 'vi', 'ko', 'ja'];
     </details>
   </nav>
 </header>
+
+<script>
+  const nav = document.querySelector('.floating-nav');
+  if (nav) {
+    const desktopDetails = nav.querySelectorAll<HTMLDetailsElement>('.nav-dropdown, .lang-more');
+    desktopDetails.forEach((det) => {
+      det.addEventListener('toggle', () => {
+        if (det.open) {
+          desktopDetails.forEach((other) => {
+            if (other !== det) other.open = false;
+          });
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target as Node)) {
+        desktopDetails.forEach((d) => { d.open = false; });
+        const mob = nav.querySelector<HTMLDetailsElement>('.mobile-menu');
+        if (mob) mob.open = false;
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        desktopDetails.forEach((d) => { d.open = false; });
+        const mob = nav.querySelector<HTMLDetailsElement>('.mobile-menu');
+        if (mob) mob.open = false;
+      }
+    });
+  }
+</script>
 
 <style>
   .floating-nav-wrap {
@@ -152,16 +341,161 @@ const extraLangs: Locale[] = ['es', 'pt', 'vi', 'ko', 'ja'];
     color: #E5E7EB;
   }
 
-  .floating-nav__links a {
+  .floating-nav__links > li > a,
+  .nav-dropdown__trigger {
     display: inline-flex;
     align-items: center;
+    gap: 0.3rem;
     padding-block: 0.35rem;
     line-height: 1.15;
     white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+    color: #E5E7EB;
   }
 
-  .floating-nav__links a:hover {
+  .floating-nav__links > li > a:hover,
+  .nav-dropdown__trigger:hover {
     color: #FFFFFF;
+  }
+
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .nav-dropdown__trigger::-webkit-details-marker,
+  .nav-dropdown__trigger::marker {
+    display: none;
+    content: '';
+  }
+
+  .nav-dropdown__chev {
+    font-size: 0.68rem;
+    opacity: 0.78;
+  }
+
+  .nav-dropdown__panel {
+    position: absolute;
+    inset-block-start: calc(100% + 18px);
+    inset-inline-start: 0;
+    min-width: 310px;
+    max-width: min(92vw, 380px);
+    background-color: var(--color-ink-primary);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-bento-sm);
+    padding: 0.85rem;
+    box-shadow: var(--shadow-pill);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .nav-dropdown__panel--wide {
+    min-width: 360px;
+    max-width: min(92vw, 440px);
+  }
+
+  .nav-dropdown__panel--mega {
+    min-width: min(92vw, 680px);
+    max-width: 720px;
+    padding: 1rem 1.15rem;
+    gap: 0.85rem;
+  }
+
+  .mega-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .mega-top-link,
+  .dropdown-header-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-amber-bright);
+    padding: 0.3rem 0.55rem;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  .mega-top-link:hover,
+  .dropdown-header-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .mega-top-link--subtle {
+    color: #E5E7EB;
+    font-weight: 600;
+  }
+
+  .mega-groups-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1.25rem;
+  }
+
+  .mega-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mega-group__title {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9CA3AF;
+    padding-inline: 0.45rem;
+  }
+
+  .mega-group__list,
+  .dropdown-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .mega-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.38rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    line-height: 1.32;
+    color: #E5E7EB;
+    text-decoration: none;
+    white-space: normal;
+  }
+
+  .mega-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+  }
+
+  .mega-item__code {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--color-amber-bright);
+    flex-shrink: 0;
+    margin-top: 0.12rem;
+  }
+
+  .mega-item__name {
+    flex-grow: 1;
   }
 
   .floating-nav__actions {
@@ -358,27 +692,104 @@ const extraLangs: Locale[] = ['es', 'pt', 'vi', 'ko', 'ja'];
       position: absolute;
       inset-block-start: calc(100% + 12px);
       inset-inline: 0;
+      max-height: calc(100dvh - 96px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background-color: var(--color-ink-primary);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-bento);
-      padding: 1.25rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.65rem;
       box-shadow: var(--shadow-pill);
     }
 
-    .mobile-menu__panel > a {
+    .mobile-top-link {
       color: #FFFFFF;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      padding-block: 0.35rem;
+      text-decoration: none;
+    }
+
+    .mobile-acc {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 0.55rem;
+    }
+
+    .mobile-acc__head {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding-block: 0.25rem;
+    }
+
+    .mobile-acc__head::-webkit-details-marker,
+    .mobile-acc__head::marker {
+      display: none;
+      content: '';
+    }
+
+    .mobile-acc__body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding-top: 0.5rem;
+      padding-inline-start: 0.4rem;
+    }
+
+    .mobile-acc__all {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-amber-bright);
+      padding-block: 0.25rem;
+      text-decoration: none;
+    }
+
+    .mobile-acc__group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: 0.25rem;
+    }
+
+    .mobile-acc__group-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #9CA3AF;
+    }
+
+    .mobile-acc__link {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      color: #E5E7EB;
+      padding-block: 0.25rem;
+      text-decoration: none;
+    }
+
+    .mobile-acc__code {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--color-amber-bright);
+      flex-shrink: 0;
     }
 
     .mobile-menu__langs {
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
-      padding-block: 0.5rem;
+      padding-block: 0.6rem;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
