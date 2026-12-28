@@ -28,6 +28,8 @@ const articleSchema = {
   datePublished: article.publishedDate,
   dateModified: article.updatedDate,
   inLanguage: meta.schemaLang,
+  articleSection: article.layerLabel,
+  keywords: article.regulationBasis.join(', '),
   author: {
     '@type': 'Organization',
     name: article.reviewer,
