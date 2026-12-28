@@ -190,6 +190,16 @@ export interface UiLabels {
     analysisL3: string;
     langTitle: string;
   };
+  waFloat: {
+    btnText: string;
+    title: string;
+    subtitle: string;
+    placeholder: string;
+    sendBtn: string;
+    waCta: string;
+    waDefault: string;
+    chips: Array<{ label: string; href: string }>;
+  };
   preFooter: {
     eyebrow: string;
     title: string;
@@ -412,6 +422,37 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "analysisL3": "Lapisan 3: Industry Playbook",
           "langTitle": "Bahasa / Language"
     },
+    waFloat: {
+          "btnText": "Tanya / WA",
+          "title": "Asisten Perizinan Alkanara",
+          "subtitle": "Tanyakan KBLI 2025, PT PMA, Izin Impor PI/Lartas, atau langsung ke WhatsApp.",
+          "placeholder": "Tulis kebutuhan izin Anda (mis. PT PMA / PI)...",
+          "sendBtn": "Tanya",
+          "waCta": "Hubungi Kami via WhatsApp →",
+          "waDefault": "Halo Tim Alkanara Konsultan, kami ingin berkonsultasi mengenai pendampingan pengurusan dokumen perizinan usaha.",
+          "chips": [
+                {
+                      "label": "PT PMA & NIB",
+                      "href": "/layanan/pendirian-pt-pma-modal/"
+                },
+                {
+                      "label": "Izin Impor PI/Lartas",
+                      "href": "/layanan/ekspor-impor-lartas/"
+                },
+                {
+                      "label": "BPOM / Halal / SNI",
+                      "href": "/layanan/bpom-alkes-halal-sni/"
+                },
+                {
+                      "label": "Simulasi Izin",
+                      "href": "/simulasi/"
+                },
+                {
+                      "label": "Form Scoping",
+                      "href": "/konsultasi/"
+                }
+          ]
+    },
     preFooter: {
       eyebrow: "PENDAMPINGAN PENUH PENGURUSAN IZIN",
       title: "Butuh Tim Profesional Mengurus Perizinan Perusahaan Anda Hingga Terbit?",
@@ -631,6 +672,37 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "analysisL2": "Layer 2: Single-Subject Briefs",
           "analysisL3": "Layer 3: Industry Playbooks",
           "langTitle": "Language"
+    },
+    waFloat: {
+          "btnText": "Ask / WA",
+          "title": "Alkanara Licensing Desk",
+          "subtitle": "Ask about KBLI 2025, PT PMA, Import Permits (PI/Lartas), or chat on WhatsApp.",
+          "placeholder": "Briefly describe your permit need...",
+          "sendBtn": "Ask",
+          "waCta": "Chat with Us on WhatsApp →",
+          "waDefault": "Hello Alkanara Konsultan team, we would like to consult on business licensing and permit preparation.",
+          "chips": [
+                {
+                      "label": "PT PMA & NIB",
+                      "href": "/layanan/pendirian-pt-pma-modal/"
+                },
+                {
+                      "label": "Import PI/Lartas",
+                      "href": "/layanan/ekspor-impor-lartas/"
+                },
+                {
+                      "label": "BPOM / Halal / SNI",
+                      "href": "/layanan/bpom-alkes-halal-sni/"
+                },
+                {
+                      "label": "Permit Simulator",
+                      "href": "/simulasi/"
+                },
+                {
+                      "label": "Scope Form",
+                      "href": "/konsultasi/"
+                }
+          ]
     },
     preFooter: {
       eyebrow: "FULL-SERVICE PERMIT EXECUTION",
@@ -852,6 +924,37 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "analysisL3": "第3层：行业实操手册",
           "langTitle": "语言选择"
     },
+    waFloat: {
+          "btnText": "咨询 / WA",
+          "title": "Alkanara 许可顾问助手",
+          "subtitle": "咨询 KBLI 2025、PT PMA、进口批文 (PI/Lartas) 或直接联系 WhatsApp。",
+          "placeholder": "简述您的许可代办需求...",
+          "sendBtn": "咨询",
+          "waCta": "通过 WhatsApp 联系我们 →",
+          "waDefault": "您好 Alkanara Konsultan 团队，我们希望咨询印尼企业证照与许可代办服务。",
+          "chips": [
+                {
+                      "label": "PT PMA & NIB",
+                      "href": "/layanan/pendirian-pt-pma-modal/"
+                },
+                {
+                      "label": "进口批文 PI",
+                      "href": "/layanan/ekspor-impor-lartas/"
+                },
+                {
+                      "label": "BPOM / 清真 / SNI",
+                      "href": "/layanan/bpom-alkes-halal-sni/"
+                },
+                {
+                      "label": "流程模拟",
+                      "href": "/simulasi/"
+                },
+                {
+                      "label": "需求评估",
+                      "href": "/konsultasi/"
+                }
+          ]
+    },
     preFooter: {
       eyebrow: "全流程许可代办服务",
       title: "需要专业团队为您准备文件、提交申报并办妥公司证照吗？",
@@ -1071,6 +1174,37 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "analysisL2": "الطبقة 2: تحليلات متخصصة",
           "analysisL3": "الطبقة 3: أدلة القطاعات",
           "langTitle": "اللغة"
+    },
+    waFloat: {
+          "btnText": "استفسار / WA",
+          "title": "مساعد التراخيص — Alkanara",
+          "subtitle": "استفسر عن KBLI 2025 وPT PMA وتراخيص الاستيراد أو تواصل مباشرة عبر واتساب.",
+          "placeholder": "اكتب باختصار احتياجك للترخيص...",
+          "sendBtn": "اسأل",
+          "waCta": "تواصل معنا عبر واتساب →",
+          "waDefault": "مرحباً فريق Alkanara Konsultan، نرغب في الاستشارة حول إعداد واستخراج تراخيص الأعمال.",
+          "chips": [
+                {
+                      "label": "PT PMA و NIB",
+                      "href": "/layanan/pendirian-pt-pma-modal/"
+                },
+                {
+                      "label": "تراخيص الاستيراد",
+                      "href": "/layanan/ekspor-impor-lartas/"
+                },
+                {
+                      "label": "BPOM / حلال / SNI",
+                      "href": "/layanan/bpom-alkes-halal-sni/"
+                },
+                {
+                      "label": "محاكاة التراخيص",
+                      "href": "/simulasi/"
+                },
+                {
+                      "label": "نموذج التقييم",
+                      "href": "/konsultasi/"
+                }
+          ]
     },
     preFooter: {
       eyebrow: "تنفيذ متكامل لمعاملات التراخيص",
@@ -1292,6 +1426,37 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "analysisL3": "第3層：業界プレイブック",
           "langTitle": "言語"
     },
+    waFloat: {
+          "btnText": "相談 / WA",
+          "title": "Alkanara 許認可デスク",
+          "subtitle": "KBLI 2025、PT PMA、輸入許可(PI/Lartas)のご質問やWhatsApp直接相談はこちら。",
+          "placeholder": "ご希望の許認可をご入力ください...",
+          "sendBtn": "相談",
+          "waCta": "WhatsAppで相談する →",
+          "waDefault": "Alkanara Konsultanご担当者様、インドネシアの事業許認可・書類作成代行について相談希望です。",
+          "chips": [
+                {
+                      "label": "PT PMA・NIB",
+                      "href": "/layanan/pendirian-pt-pma-modal/"
+                },
+                {
+                      "label": "輸入承認 PI",
+                      "href": "/layanan/ekspor-impor-lartas/"
+                },
+                {
+                      "label": "BPOM・ハラール・SNI",
+                      "href": "/layanan/bpom-alkes-halal-sni/"
+                },
+                {
+                      "label": "シミュレーター",
+                      "href": "/simulasi/"
+                },
+                {
+                      "label": "お見積り依頼",
+                      "href": "/konsultasi/"
+                }
+          ]
+    },
     preFooter: {
       eyebrow: "許認可の書類作成から取得まで一括代行",
       title: "貴社の許認可書類の作成・申請・取得を専任チームに任せませんか？",
@@ -1511,6 +1676,37 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "analysisL2": "2단계: 단일 주제 심층 분석",
           "analysisL3": "3단계: 산업별 플레이북",
           "langTitle": "언어"
+    },
+    waFloat: {
+          "btnText": "문의 / WA",
+          "title": "Alkanara 인허가 데스크",
+          "subtitle": "KBLI 2025, PT PMA, 수입승인(PI/Lartas) 문의 또는 WhatsApp 바로 상담.",
+          "placeholder": "필요한 인허가 내용을 입력하세요...",
+          "sendBtn": "문의",
+          "waCta": "WhatsApp으로 상담하기 →",
+          "waDefault": "안녕하세요 Alkanara Konsultan 팀, 인도네시아 사업 인허가 및 서류 대행 상담을 요청드립니다.",
+          "chips": [
+                {
+                      "label": "PT PMA & NIB",
+                      "href": "/layanan/pendirian-pt-pma-modal/"
+                },
+                {
+                      "label": "수입승인 PI",
+                      "href": "/layanan/ekspor-impor-lartas/"
+                },
+                {
+                      "label": "BPOM / 할랄 / SNI",
+                      "href": "/layanan/bpom-alkes-halal-sni/"
+                },
+                {
+                      "label": "시뮬레이터",
+                      "href": "/simulasi/"
+                },
+                {
+                      "label": "견적 문의",
+                      "href": "/konsultasi/"
+                }
+          ]
     },
     preFooter: {
       eyebrow: "인허가 서류 작성 및 발급 전담 대행",
@@ -1732,6 +1928,37 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "analysisL3": "Tầng 3: Cẩm nang Ngành",
           "langTitle": "Ngôn ngữ"
     },
+    waFloat: {
+          "btnText": "Hỏi / WA",
+          "title": "Trợ lý Pháp lý Alkanara",
+          "subtitle": "Hỏi về KBLI 2025, PT PMA, Giấy phép nhập khẩu (PI/Lartas) hoặc nhắn WhatsApp.",
+          "placeholder": "Nhập nhanh nhu cầu giấy phép...",
+          "sendBtn": "Gửi",
+          "waCta": "Liên hệ qua WhatsApp →",
+          "waDefault": "Xin chào đội ngũ Alkanara Konsultan, chúng tôi muốn tư vấn dịch vụ làm hồ sơ giấy phép kinh doanh.",
+          "chips": [
+                {
+                      "label": "PT PMA & NIB",
+                      "href": "/layanan/pendirian-pt-pma-modal/"
+                },
+                {
+                      "label": "Nhập khẩu PI/Lartas",
+                      "href": "/layanan/ekspor-impor-lartas/"
+                },
+                {
+                      "label": "BPOM / Halal / SNI",
+                      "href": "/layanan/bpom-alkes-halal-sni/"
+                },
+                {
+                      "label": "Mô phỏng",
+                      "href": "/simulasi/"
+                },
+                {
+                      "label": "Biểu mẫu Tư vấn",
+                      "href": "/konsultasi/"
+                }
+          ]
+    },
     preFooter: {
       eyebrow: "THỰC HIỆN TRỌN GÓI HỒ SƠ PHÁP LÝ",
       title: "Cần Đội ngũ Chuyên trách Soạn hồ sơ & Xin cấp Giấy phép cho Doanh nghiệp?",
@@ -1952,6 +2179,37 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "analysisL3": "Capa 3: Playbooks Sectoriales",
           "langTitle": "Idioma"
     },
+    waFloat: {
+          "btnText": "Consulta / WA",
+          "title": "Mesa de Licencias Alkanara",
+          "subtitle": "Consulte sobre KBLI 2025, PT PMA, Permisos de Importación (PI) o WhatsApp.",
+          "placeholder": "Describa su permiso o trámite...",
+          "sendBtn": "Enviar",
+          "waCta": "Chatear por WhatsApp →",
+          "waDefault": "Hola equipo de Alkanara Konsultan, deseamos consultar sobre la gestión de licencias empresariales.",
+          "chips": [
+                {
+                      "label": "PT PMA y NIB",
+                      "href": "/layanan/pendirian-pt-pma-modal/"
+                },
+                {
+                      "label": "Importación PI",
+                      "href": "/layanan/ekspor-impor-lartas/"
+                },
+                {
+                      "label": "BPOM / Halal / SNI",
+                      "href": "/layanan/bpom-alkes-halal-sni/"
+                },
+                {
+                      "label": "Simulador",
+                      "href": "/simulasi/"
+                },
+                {
+                      "label": "Solicitar Alcance",
+                      "href": "/konsultasi/"
+                }
+          ]
+    },
     preFooter: {
       eyebrow: "GESTIÓN INTEGRAL DE PERMISOS",
       title: "¿Necesita un Equipo Dedicado para Preparar, Tramitar y Obtener sus Licencias?",
@@ -2171,6 +2429,37 @@ export const UI_LABELS: Record<Locale, UiLabels> = {
           "analysisL2": "Camada 2: Temas Específicos",
           "analysisL3": "Camada 3: Playbooks Setoriais",
           "langTitle": "Idioma"
+    },
+    waFloat: {
+          "btnText": "Dúvidas / WA",
+          "title": "Central de Licenças Alkanara",
+          "subtitle": "Tire dúvidas sobre KBLI 2025, PT PMA, Licenças de Importação ou WhatsApp.",
+          "placeholder": "Descreva brevemente sua licença...",
+          "sendBtn": "Enviar",
+          "waCta": "Falar no WhatsApp →",
+          "waDefault": "Olá equipe Alkanara Konsultan, gostaríamos de consultar sobre assessoria em licenciamento empresarial.",
+          "chips": [
+                {
+                      "label": "PT PMA e NIB",
+                      "href": "/layanan/pendirian-pt-pma-modal/"
+                },
+                {
+                      "label": "Importação PI",
+                      "href": "/layanan/ekspor-impor-lartas/"
+                },
+                {
+                      "label": "BPOM / Halal / SNI",
+                      "href": "/layanan/bpom-alkes-halal-sni/"
+                },
+                {
+                      "label": "Simulador",
+                      "href": "/simulasi/"
+                },
+                {
+                      "label": "Solicitar Escopo",
+                      "href": "/konsultasi/"
+                }
+          ]
     },
     preFooter: {
       eyebrow: "EXECUÇÃO COMPLETA DE LICENCIAMENTO",

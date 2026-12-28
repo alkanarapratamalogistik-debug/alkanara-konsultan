@@ -1,0 +1,282 @@
+---
+import { localizedPath, type Locale } from '@/lib/i18n';
+import { UI_LABELS } from '@/data/ui-labels';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const w = UI_LABELS[locale].waFloat;
+const waBase = 'https://wa.me/6285104330000';
+const waDefaultHref = `${waBase}?text=${encodeURIComponent(w.waDefault)}`;
+---
+
+<button
+  type="button"
+  id="akAssistToggle"
+  class="wa-float"
+  aria-expanded="false"
+  aria-controls="akAssistPanel"
+  aria-label={`${w.btnText} (+62 851-0433-0000)`}
+>
+  <span class="wa-float__icon" aria-hidden="true">
+    <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+      <path
+        fill="#ffffff"
+        d="M16.02 3.2c-7.07 0-12.82 5.74-12.82 12.82 0 2.26.6 4.46 1.72 6.4L3.1 28.9l6.65-1.74a12.78 12.78 0 0 0 6.27 1.64h.01c7.07 0 12.82-5.74 12.82-12.82 0-3.42-1.33-6.64-3.75-9.06A12.74 12.74 0 0 0 16.02 3.2Zm0 23.43h-.01a10.63 10.63 0 0 1-5.42-1.48l-.39-.23-3.95 1.04 1.05-3.85-.25-.4a10.6 10.6 0 0 1-1.63-5.68c0-5.86 4.77-10.63 10.63-10.63 2.84 0 5.5 1.1 7.51 3.11a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.6-10.65 10.6Zm5.83-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z"
+      />
+    </svg>
+  </span>
+  <span class="wa-float__text">{w.btnText}</span>
+</button>
+
+<div id="akAssistPanel" class="ak-assist-panel" hidden role="dialog" aria-label={w.title}>
+  <div class="ak-assist-head">
+    <div>
+      <strong>{w.title}</strong>
+      <span>{w.subtitle}</span>
+    </div>
+    <button type="button" id="akAssistClose" class="ak-assist-close" aria-label="Close">&times;</button>
+  </div>
+
+  <form id="akAssistForm" class="ak-assist-form">
+    <input
+      type="text"
+      id="akAssistInput"
+      placeholder={w.placeholder}
+      autocomplete="off"
+    />
+    <button type="submit">{w.sendBtn}</button>
+  </form>
+
+  <div class="ak-assist-chips">
+    {w.chips.map((chip) => (
+      <a href={localizedPath(locale, chip.href)}>{chip.label}</a>
+    ))}
+  </div>
+
+  <a
+    id="akAssistWaLink"
+    href={waDefaultHref}
+    data-base={waBase}
+    data-default-text={w.waDefault}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="ak-assist-wa"
+  >
+    <span>{w.waCta}</span>
+  </a>
+</div>
+
+<script>
+  const toggleBtn = document.getElementById('akAssistToggle');
+  const panel = document.getElementById('akAssistPanel');
+  const closeBtn = document.getElementById('akAssistClose');
+  const form = document.getElementById('akAssistForm');
+  const input = document.getElementById('akAssistInput') as HTMLInputElement | null;
+  const waLink = document.getElementById('akAssistWaLink') as HTMLAnchorElement | null;
+
+  function setOpen(open: boolean) {
+    if (!panel || !toggleBtn) return;
+    panel.hidden = !open;
+    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && input) input.focus();
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    setOpen(Boolean(panel?.hidden));
+  });
+
+  closeBtn?.addEventListener('click', () => setOpen(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel && !panel.hidden) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!panel || panel.hidden || !toggleBtn) return;
+    const t = e.target as Node;
+    if (!panel.contains(t) && !toggleBtn.contains(t)) {
+      setOpen(false);
+    }
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!waLink) return;
+    const base = waLink.dataset.base || 'https://wa.me/6285104330000';
+    const def = waLink.dataset.defaultText || '';
+    const q = input?.value.trim() || '';
+    const msg = q ? `${def}\n\n${q}` : def;
+    window.open(`${base}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  });
+
+  input?.addEventListener('input', () => {
+    if (!waLink) return;
+    const base = waLink.dataset.base || 'https://wa.me/6285104330000';
+    const def = waLink.dataset.defaultText || '';
+    const q = input.value.trim();
+    const msg = q ? `${def}\n\n${q}` : def;
+    waLink.href = `${base}?text=${encodeURIComponent(msg)}`;
+  });
+</script>
+
+<style>
+  .wa-float {
+    position: fixed;
+    inset-inline-end: clamp(1rem, 2.2vw, 1.65rem);
+    bottom: clamp(1rem, 2.2vw, 1.65rem);
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.05rem 0.65rem 0.9rem;
+    border-radius: 9999px;
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.22), 0 14px 32px rgba(10, 10, 10, 0.28);
+    transition: transform 0.22s ease, background-color 0.2s ease;
+  }
+
+  .wa-float:hover {
+    transform: translateY(-3px);
+    background: #0a0a0a;
+  }
+
+  .wa-float__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ak-assist-panel {
+    position: fixed;
+    inset-inline-end: clamp(0.75rem, 2.2vw, 1.65rem);
+    bottom: 4.85rem;
+    z-index: 46;
+    width: min(370px, calc(100vw - 1.5rem));
+    background: #ffffff;
+    border: 1px solid var(--color-border-hairline);
+    border-radius: 16px;
+    box-shadow: 0 24px 56px rgba(10, 10, 10, 0.22);
+    padding: 1rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .ak-assist-panel[hidden] {
+    display: none;
+  }
+
+  .ak-assist-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .ak-assist-head strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--color-ink-primary);
+  }
+
+  .ak-assist-head span {
+    display: block;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--color-ink-muted);
+    margin-top: 0.15rem;
+  }
+
+  .ak-assist-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border-hairline);
+    background: var(--color-bg-subtle);
+    color: var(--color-ink-primary);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ak-assist-form {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .ak-assist-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--color-border-hairline);
+    font-size: 0.875rem;
+    color: var(--color-ink-primary);
+    background: var(--color-bg-subtle);
+  }
+
+  .ak-assist-form button {
+    padding: 0 0.9rem;
+    border-radius: 10px;
+    border: 0;
+    background: var(--color-ink-primary);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ak-assist-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .ak-assist-chips a {
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-hairline);
+    color: var(--color-ink-primary);
+    font-size: 0.73rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .ak-assist-chips a:hover {
+    border-color: var(--color-ink-primary);
+  }
+
+  .ak-assist-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.72rem 1rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-amber-bright);
+    color: #0a0a0a;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .ak-assist-wa:hover {
+    background-color: var(--color-amber);
+  }
+</style>
