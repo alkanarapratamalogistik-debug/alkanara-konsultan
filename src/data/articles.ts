@@ -68,7 +68,7 @@ export const ARTICLES: ArticleData[] = [
     title: 'Bedah Tuntas PP No. 28 Tahun 2025 & Transisi Wajib KBLI 2025: Peta Baru Perizinan Berusaha Berbasis Risiko di OSS-RBA',
     standfirst:
       'Bagaimana PP No. 28 Tahun 2025 memperluas cakupan OSS menjadi 22 sektor PBBR + 4 sektor non-OSS, mengunci SLA melalui mekanisme fiktif positif, dan mewajibkan konversi KBLI 2025 sejak 15 Juni 2026.',
-    reviewer: 'Tim Analisis Regulasi CV Alkanara (Sejak 2015)',
+    reviewer: 'Tim Analisis Regulasi Alkanara Konsultan (Sejak 2015)',
     publishedDate: '2026-06-20',
     updatedDate: '2026-12-20',
     readTime: '14 Menit Baca',
@@ -213,7 +213,7 @@ export const ARTICLES: ArticleData[] = [
     title: 'Bedah Tuntas Izin Impor, API-U vs API-P, Persetujuan Impor (PI) & Orkestrasi SINSW–CEISA 4.0',
     standfirst:
       'Memahami tiga lapisan legalitas impor, jebakan perubahan satu arah API-U ke API-P, 6 komoditas PI strategis termasuk mesin bekas (BMTB), kewajiban lapor tanggal 15, dan Pra-Audit H-5.',
-    reviewer: 'Tim Analisis Kepabeanan & Tata Niaga CV Alkanara (Sejak 2015)',
+    reviewer: 'Tim Analisis Kepabeanan & Tata Niaga Alkanara Konsultan (Sejak 2015)',
     publishedDate: '2026-07-05',
     updatedDate: '2026-12-20',
     readTime: '16 Menit Baca',
@@ -344,7 +344,7 @@ export const ARTICLES: ArticleData[] = [
     title: 'Industry Playbook 2026: Panduan A-to-Z Mendirikan Pabrik Manufaktur PT PMA di Indonesia dari Nol hingga Produksi Komersial',
     standfirst:
       'Peta jalan lengkap enam tahap mendirikan pabrik PT PMA di 8 portal pemerintah—dari rekayasa modal Rp2,5M vs >Rp10M, penapisan Kawasan Industri, Amdalnet, Masterlist, hingga SIINas & RPTKA via OSS.',
-    reviewer: 'Tim Setup Investasi, Industri & TKA CV Alkanara (Sejak 2015)',
+    reviewer: 'Tim Setup Investasi, Industri & TKA Alkanara Konsultan (Sejak 2015)',
     publishedDate: '2026-08-10',
     updatedDate: '2026-12-20',
     readTime: '18 Menit Baca',

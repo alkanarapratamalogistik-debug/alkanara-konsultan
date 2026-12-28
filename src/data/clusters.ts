@@ -101,7 +101,7 @@ export const CLUSTERS: ClusterData[] = [
     },
     shortDesc: 'API-U/API-P, 6 jenis Persetujuan Impor (PI), PE, Sinas NK, PKSI, COO/e-SKA, KB/KITE/AEO, dan Pra-Audit H-5.',
     coreService:
-      'Layanan spesialis CV Alkanara sejak 2015 yang mencakup pengurusan 6 jenis Persetujuan Impor (PI) (Kehutanan, TPT, Besi Baja, BMTB/Mesin Bekas, Hortikultura, dan Ban), Persetujuan Ekspor (PE), pengajuan kuota Neraca Komoditas (Sinas NK), Penetapan Klasifikasi Barang Sebelum Impor (PKSI), COO / e-SKA, LHVKI/LHVIU, serta integrasi fasilitas kepabeanan (Kawasan Berikat, KITE, MITA/AEO) dan Pra-Audit H-5.',
+      'Layanan spesialis Alkanara Konsultan sejak 2015 yang mencakup pengurusan 6 jenis Persetujuan Impor (PI) (Kehutanan, TPT, Besi Baja, BMTB/Mesin Bekas, Hortikultura, dan Ban), Persetujuan Ekspor (PE), pengajuan kuota Neraca Komoditas (Sinas NK), Penetapan Klasifikasi Barang Sebelum Impor (PKSI), COO / e-SKA, LHVKI/LHVIU, serta integrasi fasilitas kepabeanan (Kawasan Berikat, KITE, MITA/AEO) dan Pra-Audit H-5.',
     technicalPoints:
       'Mengacu pada Permendag No. 16/2025 jo. No. 18/2026 dan PMK No. 89/2026, perubahan status API hanya satu arah (API-U ke API-P), laporan realisasi wajib tiap tanggal 15, dan koreksi pemberitahuan impor dilakukan lewat Voluntary Declaration/Payment.',
     qaList: [

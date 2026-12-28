@@ -81,7 +81,7 @@ export interface HomeTranslation {
 
 export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
   id: {
-    metaTitle: 'Alkanara Konsultan (CV Alkanara) — Konsultan Perizinan Usaha, PT PMA & Ekspor-Impor Indonesia',
+    metaTitle: 'Alkanara Konsultan — Konsultan Perizinan Usaha, PT PMA & Ekspor-Impor Indonesia',
     metaDescription:
       'Pilar legalitas & kepatuhan regulasi PP 28/2025, KBLI 2025, PT PMA, API-U/API-P, Persetujuan Impor (PI), BPOM, Halal, dan SNI sejak April 2015 di Bandung & Jakarta.',
     nav: {
@@ -177,7 +177,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       ],
     },
     darkBand: {
-      badge: 'Standar Tata Kelola CV Alkanara',
+      badge: 'Standar Tata Kelola Alkanara Konsultan',
       title: 'Mengapa Korporasi & PMA Mempercayai Alkanara Konsultan.',
       subtitle:
         'Dibangun di atas disiplin kepatuhan sejak April 2015, memadukan kejelasan biaya, audit pra-pengajuan, dan integritas anti-suap.',
@@ -208,7 +208,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       badge: 'Ekosistem Terpadu',
       title: 'Satu Ekosistem dari Legalitas hingga Pengiriman Pelabuhan.',
       subtitle:
-        'CV Alkanara terhubung langsung dengan sister company PT Alkanara Pratama Logistik (alkanaralogistik.com), mitra pajak & hukum MUC Consulting, serta kolaborasi riset Finder U-CoE Universitas Padjadjaran.',
+        'Alkanara Konsultan terhubung langsung dengan sister company PT Alkanara Pratama Logistik (alkanaralogistik.com), mitra pajak & hukum MUC Consulting, serta kolaborasi riset Finder U-CoE Universitas Padjadjaran.',
       cta: 'Jelajahi 22+4 Direktori Sektor',
     },
     footer: {
@@ -220,11 +220,11 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       contactTitle: 'Kontak Resmi',
       ecosystemTitle: 'Ekosistem & Mitra',
       navTitle: 'Navigasi Utama',
-      copyright: '© 2026 CV Alkanara (Alkanara Konsultan). Seluruh hak cipta dilindungi.',
+      copyright: '© 2026 Alkanara Konsultan. Seluruh hak cipta dilindungi.',
     },
   },
   en: {
-    metaTitle: 'Alkanara Konsultan (CV Alkanara) — Indonesia Business Licensing, PT PMA & Import-Export Advisory',
+    metaTitle: 'Alkanara Konsultan — Indonesia Business Licensing, PT PMA & Import-Export Advisory',
     metaDescription:
       'End-to-end Indonesian regulatory compliance under PP 28/2025, KBLI 2025, PT PMA Setup, API-U/P, Import Approval (PI), BPOM, Halal, and SNI since April 2015.',
     nav: {
@@ -320,7 +320,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       ],
     },
     darkBand: {
-      badge: 'CV Alkanara Governance',
+      badge: 'Alkanara Konsultan Governance',
       title: 'Why Global Investors & Enterprises Trust Alkanara.',
       subtitle:
         'Built on strict compliance discipline since April 2015—combining transparent pricing, pre-submission audits, and zero-bribery governance.',
@@ -351,7 +351,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       badge: 'Integrated Ecosystem',
       title: 'One Ecosystem from Incorporation to Port Clearance.',
       subtitle:
-        'CV Alkanara operates alongside sister company PT Alkanara Pratama Logistik (alkanaralogistik.com), tax & legal partner MUC Consulting, and academic research partner Finder U-CoE Universitas Padjadjaran.',
+        'Alkanara Konsultan operates alongside sister company PT Alkanara Pratama Logistik (alkanaralogistik.com), tax & legal partner MUC Consulting, and academic research partner Finder U-CoE Universitas Padjadjaran.',
       cta: 'Explore 22+4 Sector Directory',
     },
     footer: {
@@ -363,7 +363,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       contactTitle: 'Official Contact',
       ecosystemTitle: 'Ecosystem & Partners',
       navTitle: 'Main Navigation',
-      copyright: '© 2026 CV Alkanara (Alkanara Konsultan). All rights reserved.',
+      copyright: '© 2026 Alkanara Konsultan. All rights reserved.',
     },
   },
   zh: {
@@ -460,7 +460,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       ],
     },
     darkBand: {
-      badge: 'CV Alkanara 治理标准',
+      badge: 'Alkanara Konsultan 治理标准',
       title: '为什么跨国企业与外资工厂信赖 Alkanara。',
       subtitle: '自 2015 年 4 月起恪守合规纪律，融合透明收费、递交前预审与零贿赂反腐治理。',
       cards: [
@@ -489,7 +489,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
     ecosystem: {
       badge: '一体化协同生态',
       title: '从公司合规设立到港口清关交付的一体化生态。',
-      subtitle: 'CV Alkanara 与姊妹公司 PT Alkanara Pratama Logistik (alkanaralogistik.com)、财税伙伴 MUC Consulting 及巴查查兰大学 Finder U-CoE 深度协同。',
+      subtitle: 'Alkanara Konsultan 与姊妹公司 PT Alkanara Pratama Logistik (alkanaralogistik.com)、财税伙伴 MUC Consulting 及巴查查兰大学 Finder U-CoE 深度协同。',
       cta: '浏览 22+4 行业许可目录',
     },
     footer: {
@@ -501,7 +501,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       contactTitle: '官方联系方式',
       ecosystemTitle: '生态与合作伙伴',
       navTitle: '主要导航',
-      copyright: '© 2026 CV Alkanara (Alkanara Konsultan). 保留所有权利。',
+      copyright: '© 2026 Alkanara Konsultan. 保留所有权利。',
     },
   },
   ar: {
@@ -598,7 +598,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       ],
     },
     darkBand: {
-      badge: 'معايير الحوكمة لدى CV Alkanara',
+      badge: 'معايير الحوكمة لدى Alkanara Konsultan',
       title: 'لماذا تثق الشركات والمستثمرون الدوليون في Alkanara.',
       subtitle: 'منهجية امتثال صارمة منذ أبريل 2015 تجمع بين شفافية الرسوم والتدقيق المسبق وسياسة مكافحة الرشوة.',
       cards: [
@@ -627,7 +627,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
     ecosystem: {
       badge: 'منظومة متكاملة',
       title: 'منظومة موحدة من التأسيس القانوني حتى التخليص في الميناء.',
-      subtitle: 'تعمل CV Alkanara جنباً إلى جنب مع الشركة الشقيقة PT Alkanara Pratama Logistik وشريك الضرائب MUC Consulting وجامعة بادجادجاران.',
+      subtitle: 'تعمل Alkanara Konsultan جنباً إلى جنب مع الشركة الشقيقة PT Alkanara Pratama Logistik وشريك الضرائب MUC Consulting وجامعة بادجادجاران.',
       cta: 'استكشف دليل 22+4 قطاعاً',
     },
     footer: {
@@ -639,7 +639,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       contactTitle: 'التواصل الرسمي',
       ecosystemTitle: 'المنظومة والشركاء',
       navTitle: 'التنقل الرئيسي',
-      copyright: '© 2026 CV Alkanara (Alkanara Konsultan). جميع الحقوق محفوظة.',
+      copyright: '© 2026 Alkanara Konsultan. جميع الحقوق محفوظة.',
     },
   },
   ja: {
@@ -736,7 +736,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       ],
     },
     darkBand: {
-      badge: 'CV Alkanara ガバナンス基準',
+      badge: 'Alkanara Konsultan ガバナンス基準',
       title: '日系企業・外資メーカーが Alkanara を選ぶ理由。',
       subtitle: '2015年4月創業以来の厳格なコンプライアンス規律に基づき、明朗会計と贈収賄ゼロを貫きます。',
       cards: [
@@ -765,7 +765,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
     ecosystem: {
       badge: '統合エコシステム',
       title: '法人設立から港湾通関・物流までの一貫エコシステム。',
-      subtitle: 'CV Alkanara は姉妹会社 PT Alkanara Pratama Logistik、税務パートナー MUC Consulting、パジャジャラン大学 Finder U-CoE と連携しています。',
+      subtitle: 'Alkanara Konsultan は姉妹会社 PT Alkanara Pratama Logistik、税務パートナー MUC Consulting、パジャジャラン大学 Finder U-CoE と連携しています。',
       cta: '22+4業種ディレクトリを見る',
     },
     footer: {
@@ -777,7 +777,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       contactTitle: '公式連絡先',
       ecosystemTitle: 'エコシステム・提携先',
       navTitle: 'メインナビゲーション',
-      copyright: '© 2026 CV Alkanara (Alkanara Konsultan). All rights reserved.',
+      copyright: '© 2026 Alkanara Konsultan. All rights reserved.',
     },
   },
   ko: {
@@ -874,7 +874,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       ],
     },
     darkBand: {
-      badge: 'CV Alkanara 거버넌스 기준',
+      badge: 'Alkanara Konsultan 거버넌스 기준',
       title: '글로벌 기업과 한국 투자자가 Alkanara를 신뢰하는 이유.',
       subtitle: '2015년 4월 설립 이래 투명한 수수료, 사전 서류 감사 및 무관용 반부패 원칙을 지켜왔습니다.',
       cards: [
@@ -903,7 +903,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
     ecosystem: {
       badge: '통합 생태계',
       title: '법인 설립부터 항만 물류·통관까지 하나의 생태계.',
-      subtitle: 'CV Alkanara는 자매회사 PT Alkanara Pratama Logistik, 세무 파트너 MUC Consulting 및 파자자란 대학교 Finder U-CoE와 함께합니다.',
+      subtitle: 'Alkanara Konsultan는 자매회사 PT Alkanara Pratama Logistik, 세무 파트너 MUC Consulting 및 파자자란 대학교 Finder U-CoE와 함께합니다.',
       cta: '22+4 업종 디렉토리 보기',
     },
     footer: {
@@ -915,7 +915,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       contactTitle: '공식 연락처',
       ecosystemTitle: '생태계 및 파트너',
       navTitle: '주요 메뉴',
-      copyright: '© 2026 CV Alkanara (Alkanara Konsultan). All rights reserved.',
+      copyright: '© 2026 Alkanara Konsultan. All rights reserved.',
     },
   },
   vi: {
@@ -1012,7 +1012,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       ],
     },
     darkBand: {
-      badge: 'Chuẩn mực Quản trị CV Alkanara',
+      badge: 'Chuẩn mực Quản trị Alkanara Konsultan',
       title: 'Vì sao doanh nghiệp & nhà đầu tư tin chọn Alkanara.',
       subtitle: 'Xây dựng trên kỷ luật tuân thủ từ tháng 4/2015 — minh bạch chi phí, tiền kiểm hồ sơ và chính sách không hối lộ.',
       cards: [
@@ -1041,7 +1041,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
     ecosystem: {
       badge: 'Hệ sinh thái Tích hợp',
       title: 'Một hệ sinh thái từ pháp lý doanh nghiệp đến thông quan cảng biển.',
-      subtitle: 'CV Alkanara vận hành đồng bộ cùng công ty liên kết PT Alkanara Pratama Logistik, đối tác thuế MUC Consulting và Đại học Padjadjaran.',
+      subtitle: 'Alkanara Konsultan vận hành đồng bộ cùng công ty liên kết PT Alkanara Pratama Logistik, đối tác thuế MUC Consulting và Đại học Padjadjaran.',
       cta: 'Khám phá Danh mục 22+4 ngành',
     },
     footer: {
@@ -1053,7 +1053,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       contactTitle: 'Liên hệ Chính thức',
       ecosystemTitle: 'Hệ sinh thái & Đối tác',
       navTitle: 'Điều hướng Chính',
-      copyright: '© 2026 CV Alkanara (Alkanara Konsultan). Bảo lưu mọi quyền.',
+      copyright: '© 2026 Alkanara Konsultan. Bảo lưu mọi quyền.',
     },
   },
   es: {
@@ -1150,7 +1150,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       ],
     },
     darkBand: {
-      badge: 'Gobernanza CV Alkanara',
+      badge: 'Gobernanza Alkanara Konsultan',
       title: 'Por qué las corporaciones e inversores confían en Alkanara.',
       subtitle: 'Disciplina de cumplimiento desde abril de 2015: tarifas transparentes, auditoría previa y tolerancia cero al soborno.',
       cards: [
@@ -1179,7 +1179,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
     ecosystem: {
       badge: 'Ecosistema Integrado',
       title: 'Un ecosistema integrado desde la constitución hasta el despacho portuario.',
-      subtitle: 'CV Alkanara colabora con su empresa hermana PT Alkanara Pratama Logistik, MUC Consulting en fiscalidad y Finder U-CoE de la Universidad Padjadjaran.',
+      subtitle: 'Alkanara Konsultan colabora con su empresa hermana PT Alkanara Pratama Logistik, MUC Consulting en fiscalidad y Finder U-CoE de la Universidad Padjadjaran.',
       cta: 'Explorar Directorio 22+4 Sectores',
     },
     footer: {
@@ -1191,7 +1191,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       contactTitle: 'Contacto Oficial',
       ecosystemTitle: 'Ecosistema y Socios',
       navTitle: 'Navegación Principal',
-      copyright: '© 2026 CV Alkanara (Alkanara Konsultan). Todos los derechos reservados.',
+      copyright: '© 2026 Alkanara Konsultan. Todos los derechos reservados.',
     },
   },
   pt: {
@@ -1288,7 +1288,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       ],
     },
     darkBand: {
-      badge: 'Governação CV Alkanara',
+      badge: 'Governação Alkanara Konsultan',
       title: 'Porque é que empresas e investidores confiam na Alkanara.',
       subtitle: 'Rigor regulatório desde abril de 2015: honorários transparentes, auditoria prévia e tolerância zero ao suborno.',
       cards: [
@@ -1317,7 +1317,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
     ecosystem: {
       badge: 'Ecossistema Integrado',
       title: 'Um ecossistema único da constituição legal ao desembaraço portuário.',
-      subtitle: 'A CV Alkanara atua em conjunto com a empresa irmã PT Alkanara Pratama Logistik, MUC Consulting e Finder U-CoE da Universidade Padjadjaran.',
+      subtitle: 'A Alkanara Konsultan atua em conjunto com a empresa irmã PT Alkanara Pratama Logistik, MUC Consulting e Finder U-CoE da Universidade Padjadjaran.',
       cta: 'Explorar Diretório 22+4 Setores',
     },
     footer: {
@@ -1329,7 +1329,7 @@ export const TRANSLATIONS: Record<Locale, HomeTranslation> = {
       contactTitle: 'Contacto Oficial',
       ecosystemTitle: 'Ecossistema e Parceiros',
       navTitle: 'Navegação Principal',
-      copyright: '© 2026 CV Alkanara (Alkanara Konsultan). Todos os direitos reservados.',
+      copyright: '© 2026 Alkanara Konsultan. Todos os direitos reservados.',
     },
   },
 };
